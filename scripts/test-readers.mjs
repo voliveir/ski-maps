@@ -27,3 +27,9 @@ g = track(g, rep('2026-12-29', 'A'), at(29, '07:00')); assert.equal(g.day, '2026
 g = track(g, rep('2026-12-29', 'A', 'B', 'D'), at(29, '10:00')); assert.deepEqual([g.open, g.prev, g.prevDay], [['A', 'B', 'D'], ['A', 'B', 'C'], '2026-12-28']);
 g = track(g, rep('2026-12-29', 'A', 'D'), at(29, '13:00')); assert.deepEqual([g.open, g.prev], [['A', 'D'], ['A', 'B', 'C']]);
 assert.equal(track(g, rep('2026-12-28', 'B'), at(29, '14:00')), g); console.log('ok changes');
+// The same for lifts: an overnight zero is not a removal, and a new chair shows up
+const wl = (r, ...l) => ({ ...r, lifts: ['X', 'Y', 'Z'].map(n => [n, l.includes(n) ? 1 : 0, 0]) });
+let k = track(undefined, wl(rep('2026-12-28', 'A'), 'X', 'Y'), at(28, '12:00'));
+k = track(k, wl(rep('2026-12-28', 'A')), at(28, '18:00')); assert.deepEqual(k.lifts, ['X', 'Y']);
+k = track(k, wl(rep('2026-12-29', 'A')), at(29, '07:00')); assert.deepEqual([k.lifts, k.prevLifts], [undefined, ['X', 'Y']]);
+k = track(k, wl(rep('2026-12-29', 'A'), 'X', 'Y', 'Z'), at(29, '10:00')); assert.deepEqual([k.lifts, k.prevLifts], [['X', 'Y', 'Z'], ['X', 'Y']]); console.log('ok lift changes');

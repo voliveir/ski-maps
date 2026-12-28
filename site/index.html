@@ -20,7 +20,7 @@ aside{display:flex;flex-direction:column;height:100%;overflow:hidden;border-inli
 #sum{padding:0 18px 12px}
 #sum .n{display:flex;gap:26px}#sum .n div{font-size:15px;color:var(--dim)}#sum b{font-size:30px;font-weight:800;color:var(--ink);line-height:1.1;display:block}
 #sum p{margin:8px 0 0;font-size:14px;color:var(--dim)}#sum a{color:inherit}
-.chg{margin:12px 0 0;padding:11px 14px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.chg h2{margin:0 0 4px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:12px}.chg h2 small{font-weight:400;font-size:14px;color:var(--dim)}.chg p:first-of-type{margin-top:4px}#sum .up b{color:var(--g)}#sum .down b{color:light-dark(#b3261e,#ff8a80)}
+.chg{margin:12px 0 0;padding:11px 14px 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}.chg h2{margin:0 0 4px;font-size:15px;font-weight:700;display:flex;justify-content:space-between;gap:12px}.chg h2 small{font-weight:400;font-size:14px;color:var(--dim)}.chg p:first-of-type{margin-top:4px}#sum .up{color:var(--g)}#sum .down{color:light-dark(#b3261e,#ff8a80)}
 #sum details{margin:8px 0 0;font-size:14px;color:var(--dim)}#sum summary{cursor:pointer}#sum details div{max-height:130px;overflow:auto}#sum details p{margin:4px 0 0}
 #sum .old{background:var(--warn);color:var(--ink);padding:9px 12px 7px;border-radius:8px}
 .tools{padding:0 18px 12px;display:grid;gap:8px}
@@ -94,19 +94,23 @@ const age=s=>(Date.now()-Date.parse(s.updated||s.checked))/36e5;
 // What the resort says it will open, until 4 PM Eastern on that day
 const soon=s=>{const e=s.expected;if(!e)return;const p=new Date().toLocaleString('sv',{timeZone:'America/New_York'});return p<e.day+' 16'?e:null};
 const day=d=>new Date(d+'T12:00Z').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
-// Trails added or removed between the last two report days
-const change=i=>{const d=D[i];if(!d||!d.prev||Date.now()-Date.parse(d.day+'T12:00Z')>1.6*864e5)return;return{...d,add:d.open.filter(n=>!d.prev.includes(n)),gone:d.prev.filter(n=>!d.open.includes(n))}};
+// Trails and lifts added or removed between the last two report days
+const change=i=>{const d=D[i];if(!d||!d.prev||Date.now()-Date.parse(d.day+'T12:00Z')>1.6*864e5)return;const diff=(a,b)=>a&&b?a.filter(n=>!b.includes(n)):[];return{...d,add:diff(d.open,d.prev),gone:diff(d.prev,d.open),liftAdd:diff(d.lifts,d.prevLifts),liftGone:diff(d.prevLifts,d.lifts)}};
 const vs=(e,d)=>{if(!d)return'';const[n,on]=d.day<e.day?[d.count,d.day]:[d.prevCount,d.prevDay];return n?` (${e.trails===n?'same number of trails as':Math.abs(e.trails-n)+(e.trails>n?' more':' fewer')+' trails than'} ${day(on)})`:''};
+const some=(n,w)=>n+' '+w+(n===1?'':'s');
 function changes(){
- const d=D[id],c=change(id),e=soon(S[id]),names=c?[['Added',c.add],['Removed',c.gone]].filter(x=>x[1].length):[],n=names.reduce((a,x)=>a+x[1].length,0);
- const say=!d?'Tracking starts when this mountain opens trails.':!d.prev?`Tracking started ${day(d.day)}. Changes show up with the next day’s report.`:!c?`No new report since ${day(d.day)}.`:n?'':`Same trails as ${day(c.prevDay)}.`;
- return`<section class="chg"><h2>Trail changes${c?` <small>${day(c.day)}</small>`:''}</h2>`+
- (c?`<div class="n"><div class="${c.add.length?'up':''}"><b>${c.add.length?'+':''}${c.add.length}</b> added</div><div class="${c.gone.length?'down':''}"><b>${c.gone.length?'−':''}${c.gone.length}</b> removed</div></div>`:'')+
+ const s=S[id],d=D[id],c=change(id),e=soon(s),names=c?[['Trails added',c.add],['Trails removed',c.gone],['Lifts added',c.liftAdd],['Lifts removed',c.liftGone]].filter(x=>x[1].length):[],n=names.reduce((a,x)=>a+x[1].length,0);
+ // More trails still to come: the resort's expected count against its own count for the same day
+ const more=e&&s.count&&s.day===e.day?e.trails-s.count:0;
+ const say=!d?'Tracking starts when this mountain opens trails.':!d.prev?`Tracking started ${day(d.day)}. Changes show up with the next day’s report.`:!c?`No new report since ${day(d.day)}.`:n?'':`Same trails and lifts as ${day(c.prevDay)}.`;
+ const num=(a,b,w)=>`<div><b>${a||b?[a&&`<span class="up">+${a}</span>`,b&&`<span class="down">−${b}</span>`].filter(Boolean).join(' '):'0'}</b> ${w}</div>`;
+ return`<section class="chg"><h2>Changes${c?` <small>${day(c.day)}</small>`:''}</h2>`+
+ (c?`<div class="n">${num(c.add.length,c.gone.length,'trails')}${c.lifts&&c.prevLifts?num(c.liftAdd.length,c.liftGone.length,'lifts'):''}${more>0?`<div><b>+${more}</b> trail${more===1?'':'s'} expected</div>`:''}</div>`:'')+
  (say?`<p>${say}</p>`:'')+
- (n?`<details${n<7&&innerWidth>760?' open':''}><summary>Trail names, compared with ${day(c.prevDay)}</summary><div>`+names.map(([t,a])=>`<p><strong>${t}:</strong> ${a.map(esc).join(', ')}</p>`).join('')+'</div></details>':'')+
- (e?`<p><strong>Expected ${day(e.day)}:</strong> ${e.trails} trails and ${e.lifts} lifts${vs(e,d)}</p>`:'')+'</section>';
+ (n?`<details${n<7&&innerWidth>760?' open':''}><summary>Names, compared with ${day(c.prevDay)}</summary><div>`+names.map(([t,a])=>`<p><strong>${t}:</strong> ${a.map(esc).join(', ')}</p>`).join('')+'</div></details>':'')+
+ (e?`<p><strong>Expected ${day(e.day)}:</strong> ${some(e.trails,'trail')} and ${some(e.lifts,'lift')}${more>0?`, ${some(more,'trail')} more than the ${s.count} the resort counts now`:vs(e,d)}</p>`:'')+'</section>';
 }
-const badge=i=>{const c=change(i);return c&&c.add.length+c.gone.length?' · '+[c.add.length&&'+'+c.add.length,c.gone.length&&'−'+c.gone.length].filter(Boolean).join(' '):''};
+const badge=i=>{const c=change(i);if(!c)return'';const f=(a,b)=>[a&&'+'+a,b&&'−'+b].filter(Boolean).join(' '),t=f(c.add.length,c.gone.length),l=f(c.liftAdd.length,c.liftGone.length);return(t?' · '+t:'')+(l?' · '+l+' lift'+(c.liftAdd.length+c.liftGone.length>1?'s':''):'')};
 const count=(a)=>a.filter(t=>t[1]===1).length;
 
 function resorts(){
@@ -143,10 +147,10 @@ function build(){
  list();
 }
 function list(){
- const c=change(id),fresh=new Set(c?c.add:[]);
+ const c=change(id),fresh={t:new Set(c?c.add:[]),l:new Set(c?c.liftAdd:[])};
  const q=$('#q').value.trim().toLowerCase(),hit=r=>!q||r.name.toLowerCase().includes(q);
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
- const row=(r,k,src)=>`<button class="row${r.st==='closed'?' off':''}${sel&&sel===r.o?' on':''}" data-src="${src}" data-k="${k}">${r.kind==='l'?liftIcon:icon(r.d)}<span class="nm">${esc(r.name)}${r.gr||(r.kind==='t'&&fresh.has(r.name))?`<small>${[r.kind==='t'&&fresh.has(r.name)&&'New',r.gr&&'Groomed'].filter(Boolean).join(' · ')}</small>`:''}${r.o?'':'<small>Not drawn on the map</small>'}</span><span class="st ${r.st}">${ST[r.st]}</span></button>`;
+ const row=(r,k,src)=>`<button class="row${r.st==='closed'?' off':''}${sel&&sel===r.o?' on':''}" data-src="${src}" data-k="${k}">${r.kind==='l'?liftIcon:icon(r.d)}<span class="nm">${esc(r.name)}${r.gr||fresh[r.kind].has(r.name)?`<small>${[fresh[r.kind].has(r.name)&&'New',r.gr&&'Groomed'].filter(Boolean).join(' · ')}</small>`:''}${r.o?'':'<small>Not drawn on the map</small>'}</span><span class="st ${r.st}">${ST[r.st]}</span></button>`;
  let h='';
  if(view!=='lifts'||q){
   const a=rows.map((r,k)=>[r,k]).filter(([r])=>hit(r)&&(q||view==='all'||r.st==='open')),g=new Map(),order=['g','b','k','x',''];
