@@ -39,6 +39,10 @@ If one of these sites ever shows a block or a human check in the browser, leave 
 
 When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic reports; mountains without them show fewer names until you zoom.
 
+## Groomed trails
+
+On the map a solid line is groomed and a hollow line is open but not groomed; the list uses solid and hollow symbols. Dashes mean partly open. If a report lists no groomed trails at all, nothing is marked as not groomed.
+
 ## Trails and lifts added and removed
 
 Each update compares a mountain's open trails and lifts with its previous report day and saves both lists under `days` in `site/status.json` (`scripts/changes.mjs`). A mountain that marks everything closed overnight is not counted as removing trails.

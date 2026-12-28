@@ -85,11 +85,13 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'
 const COL={g:'#14913f',b:'#1764dc',k:'#14171a',x:'#14171a','':'#6b4ba1'},DN={g:'Easier',b:'More difficult',k:'Most difficult',x:'Expert only','':'No rating'};
 const ST={open:'Open',part:'Partly open',hold:'On hold',closed:'Closed',none:'No report'};
 const icon=(d,c)=>{c=c||`var(--${{g:'g',b:'b'}[d]||'k'})`;return `<svg viewBox="0 0 18 18" aria-label="${DN[d]}">`+({g:`<circle cx="9" cy="9" r="7" fill="${c}"/>`,b:`<path fill="${c}" d="M2.5 2.5h13v13h-13z"/>`,k:`<path fill="${c}" d="M9 .8 17 9l-8 8.200L1 9z"/>`,x:`<path fill="${c}" d="M5 3l4 6-4 6-4-6zM13 3l4 6-4 6-4-6z"/>`}[d]||`<circle cx="9" cy="9" r="6" fill="none" stroke="var(--dim)" stroke-width="2"/>`)+'</svg>'};
+// Open but not groomed: the same shape, hollow, like the hollow lines on the map
+const hollow=d=>{const c=`var(--${{g:'g',b:'b'}[d]||'k'})`,a=`fill="none" stroke="${c}" stroke-width="2.4"`;return`<svg viewBox="0 0 18 18" aria-label="${DN[d]}, not groomed">`+({g:`<circle cx="9" cy="9" r="5.800" ${a}/>`,b:`<path ${a} d="M3.700 3.700h10.600v10.600H3.700z"/>`,k:`<path ${a} d="M9 2.500 15.300 9 9 15.500 2.700 9z"/>`,x:`<path ${a} stroke-width="1.800" d="M5 4.500l3 4.500-3 4.500-3-4.500zM13 4.500l3 4.500-3 4.500-3-4.500z"/>`}[d]||`<circle cx="9" cy="9" r="6" fill="none" stroke="var(--dim)" stroke-width="2" stroke-dasharray="2 2"/>`)+'</svg>'};
 const liftIcon='<svg viewBox="0 0 18 18" aria-label="Lift"><path d="M1 5 17 1M9 3v5M4 8h10v7H4z" fill="none" stroke="#ff6a21" stroke-width="2.200"/></svg>';
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
 let S={},D={},id,M,trails=[],lifts=[],rows=[],liftRows=[],view=store.get('ski-view')||'open',sel=null,area='';
 const cache={};
-$('#key').innerHTML=['g','b','k'].map(d=>`<span>${icon(d,COL[d]).replace('viewBox="0 0 18 18"','viewBox="0 0 18 18" style="width:15px"')}${DN[d]}</span>`).join('')+`<span><svg viewBox="0 0 22 14"><path d="M2 7h18" stroke="#ff6a21" stroke-width="5"/></svg>Open lift</span><span class="x">Drag to move. Right-drag or two fingers to turn.</span>`;
+$('#key').innerHTML=['g','b','k'].map(d=>`<span>${icon(d,COL[d]).replace('viewBox="0 0 18 18"','viewBox="0 0 18 18" style="width:15px"')}${DN[d]}</span>`).join('')+`<span><svg viewBox="0 0 22 14"><path d="M2 7h18" stroke="#ff6a21" stroke-width="5"/></svg>Open lift</span><span><svg viewBox="0 0 22 14"><path d="M2 7h18" stroke="#1258d0" stroke-width="6" stroke-linecap="round"/></svg>Groomed</span><span><svg viewBox="0 0 22 14"><path d="M3 7h16" stroke="#1258d0" stroke-width="7" stroke-linecap="round"/><path d="M3 7h16" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>Not groomed</span><span class="x">Drag to move. Right-drag or two fingers to turn.</span>`;
 
 const when=t=>{const d=new Date(t);return d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
 const age=s=>(Date.now()-Date.parse(s.updated||s.checked))/36e5;
@@ -140,10 +142,11 @@ async function load(i){
 function build(){
  const s=S[id]||{trails:[],lifts:[]},t=SkiMatch.link(M.trails.map(x=>x[0]),s.trails,false,id),l=SkiMatch.link(M.lifts.map(x=>x[0]),s.lifts,true,id);
  const mk=(x,i,of,src,kind)=>{const seg=x[2].map?x[2]:[x[2]],P=seg.map(pts),long=P.reduce((a,b)=>plen(b)>plen(a)?b:a);return{i,kind,name:x[0]&&of[i].length===1&&!/\(|Lift$|Chair$/.test(src[of[i][0]][0])&&of.filter(q=>q[0]===of[i][0]).length===1?src[of[i][0]][0]:x[0],d:x[1],seg,P:long,all:P,len:plen(long),idx:of[i],st:x[0]?SkiMatch.state(of[i],src):'none'}};
- trails=M.trails.map((x,i)=>{const o=mk(x,i,t.of,s.trails,'t'),r=o.idx.map(k=>s.trails[k][3]).find(Boolean);if(r)o.d=r;o.area=o.idx.map(k=>s.trails[k][4]).find(Boolean)||'';return o});
+ const tells=s.trails.some(t=>t[2]); // some reports never mention grooming
+ trails=M.trails.map((x,i)=>{const o=mk(x,i,t.of,s.trails,'t'),r=o.idx.map(k=>s.trails[k][3]).find(Boolean);if(r)o.d=r;o.raw=tells&&(o.st==='open'||o.st==='part')&&!o.idx.some(k=>s.trails[k][1]===1&&s.trails[k][2]);o.area=o.idx.map(k=>s.trails[k][4]).find(Boolean)||'';return o});
  lifts=M.lifts.map((x,i)=>mk(x,i,l.of,s.lifts,'l'));
  const own=(a,k)=>a.find(o=>o.idx.includes(k));
- rows=s.trails.map((r,k)=>{const o=own(trails,k);return{name:r[0],st:['closed','open','hold'][r[1]],gr:r[2],d:r[3]||(o?o.d:''),area:r[4],o,kind:'t'}});
+ rows=s.trails.map((r,k)=>{const o=own(trails,k);return{name:r[0],st:['closed','open','hold'][r[1]],gr:r[2],raw:tells&&r[1]===1&&!r[2],d:r[3]||(o?o.d:''),area:r[4],o,kind:'t'}});
  liftRows=s.lifts.map((r,k)=>({name:r[0],st:['closed','open','hold'][r[1]],o:own(lifts,k),kind:'l'}));
  const g=new Map();for(const r of rows)if(r.area)g.set(r.area,(g.get(r.area)||0)+(r.st==='open'));
  view3d.show(id,M,trails,lifts,view,g);
@@ -155,7 +158,7 @@ function list(){
  const c=change(id),fresh={t:new Set(c?c.add:[]),l:new Set(c?c.liftAdd:[])};
  const q=$('#q').value.trim().toLowerCase(),hit=r=>!q||r.name.toLowerCase().includes(q);
  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
- const row=(r,k,src)=>`<button class="row${r.st==='closed'?' off':''}${sel&&sel===r.o?' on':''}" data-src="${src}" data-k="${k}">${r.kind==='l'?liftIcon:icon(r.d)}<span class="nm">${esc(r.name)}${r.gr||fresh[r.kind].has(r.name)?`<small>${[fresh[r.kind].has(r.name)&&'New',r.gr&&'Groomed'].filter(Boolean).join(' · ')}</small>`:''}${r.o?'':'<small>Not drawn on the map</small>'}</span><span class="st ${r.st}">${ST[r.st]}</span></button>`;
+ const row=(r,k,src)=>`<button class="row${r.st==='closed'?' off':''}${sel&&sel===r.o?' on':''}" data-src="${src}" data-k="${k}">${r.kind==='l'?liftIcon:r.raw?hollow(r.d):icon(r.d)}<span class="nm">${esc(r.name)}${r.gr||r.raw||fresh[r.kind].has(r.name)?`<small>${[fresh[r.kind].has(r.name)&&'New',r.gr?'Groomed':r.raw&&'Not groomed'].filter(Boolean).join(' · ')}</small>`:''}${r.o?'':'<small>Not drawn on the map</small>'}</span><span class="st ${r.st}">${ST[r.st]}</span></button>`;
  let h='';
  if(view!=='lifts'||q){
   const a=rows.map((r,k)=>[r,k]).filter(([r])=>hit(r)&&(q||!area||r.area===area)&&(q||view==='all'||r.st==='open')),g=new Map(),order=['g','b','k','x',''];
@@ -170,7 +173,7 @@ function list(){
 function choose(o,name){
  sel=o;const c=$('#card');if(!o){c.hidden=true;view3d.select(null);return}
  const s=S[id],src=s?(o.kind==='l'?s.lifts:s.trails):[],parts=o.idx.map(k=>src[k]);
- c.innerHTML=`<button aria-label="Close">×</button><h3>${esc(o.name||name)}</h3><p><strong>${ST[o.st]}</strong>${o.kind==='t'?' · '+DN[o.d]:' · Lift'}${parts.some(p=>p[2])?' · Groomed':''}</p>`+(parts.length>1?'<ul>'+parts.map(p=>`<li><span>${esc(p[0])}</span><b>${['Closed','Open','On hold'][p[1]]}</b></li>`).join('')+'</ul>':'')+(o.st==='none'?'<p>The resort’s report does not list this one.</p>':'');
+ c.innerHTML=`<button aria-label="Close">×</button><h3>${esc(o.name||name)}</h3><p><strong>${ST[o.st]}</strong>${o.kind==='t'?' · '+DN[o.d]:' · Lift'}${parts.some(p=>p[2])?' · Groomed':o.raw?' · Not groomed':''}</p>`+(parts.length>1?'<ul>'+parts.map(p=>`<li><span>${esc(p[0])}</span><b>${['Closed','Open','On hold'][p[1]]}</b></li>`).join('')+'</ul>':'')+(o.st==='none'?'<p>The resort’s report does not list this one.</p>':'');
  c.hidden=false;view3d.select(o);
 }
 function setArea(a){area=a;$('#area').value=a;$('#tilt').textContent='Top';choose(null);view3d.focus(a);list();$('#list').scrollTop=0}

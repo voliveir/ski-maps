@@ -80,10 +80,10 @@ globalThis.view3d = (() => {
     lines.add(strip(it(closed, o => full ? SOFT[o.d] : '#a5b4b8').map(x => [x[0], x[1], false]), full ? 2.6 : 1.4, 2));
     lines.add(strip(solid(lifts.filter(o => !up(o)), '#8b979a'), view === 'lifts' ? 2.4 : 1.2, 3));
     lines.add(strip(it(rest, o => SOFT[o.d]), 2, 3.5));
-    lines.add(strip(solid(T1, '#ffffff'), 10, 4), strip(it(T1, o => COL[o.d]), 6, 5), strip(solid(L1, '#ffffff'), 6.5, 6), strip(solid(L1, '#f0560c'), 3.4, 7));
+    lines.add(strip(solid(T1, '#ffffff'), 10, 4), strip(it(T1, o => COL[o.d]), 6, 5), strip(it(T1.filter(o => o.raw), () => '#ffffff'), 3.01, 5.5), strip(solid(L1, '#ffffff'), 6.5, 6), strip(solid(L1, '#f0560c'), 3.4, 7));
     scene.add(lines); mark();
   }
-  function mark() { drop(hl); hl = null; if (sel) { hl = new T.Group(); hl.add(strip(sel.pts.map(p => [p, '#ffd000', false]), 17, 8), strip(sel.pts.map(p => [p, '#ffffff', false]), 10, 9), strip(sel.pts.map(p => [p, sel.kind === 'l' ? '#f0560c' : COL[sel.d], false]), 6, 10)); scene.add(hl); } render(); }
+  function mark() { drop(hl); hl = null; if (sel) { hl = new T.Group(); hl.add(strip(sel.pts.map(p => [p, '#ffd000', false]), 17, 8), strip(sel.pts.map(p => [p, '#ffffff', false]), 10, 9), strip(sel.pts.map(p => [p, sel.kind === 'l' ? '#f0560c' : COL[sel.d], false]), 6, 10)); if (sel.raw) hl.add(strip(sel.pts.map(p => [p, '#ffffff', false]), 3.01, 11)); scene.add(hl); } render(); }
 
   function place(c = C) { const ty = M ? hAt(c.x + M.w / 2, c.z + M.h / 2) * .55 + mid * .45 : 0, r = Math.cos(c.pitch) * c.d; cam.position.set(c.x + Math.sin(c.yaw) * r, ty + Math.sin(c.pitch) * c.d, c.z + Math.cos(c.yaw) * r); cam.lookAt(c.x, ty, c.z); cam.near = Math.max(2, c.d * .02); cam.far = c.d + 9000; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
   let mid = 0; const v3 = R && new T.Vector3();
@@ -128,7 +128,7 @@ globalThis.view3d = (() => {
 
   function render() { if (R && !raf) raf = requestAnimationFrame(t => { raf = 0; if (!M || !W) return; if (anim) anim(t); paint(); if (anim) render(); }); }
   function paint() {
-    aim(C); place(); const thick = busy ? Math.max(.4, Math.min(1.1, .4 * near() ** .8)) : Math.max(.62, Math.min(1.25, 1500 / C.d));
+    aim(C); place(); const thick = busy ? Math.max(.52, Math.min(1.1, .52 * near() ** .8)) : Math.max(.62, Math.min(1.25, 1500 / C.d));
     for (const g of [lines, hl]) g?.children.forEach(o => { const u = o.material.uniforms; u.size.value.set(W, Hh); u.width.value = o.material.userData.w * (o.material.userData.w > 3 ? thick : 1); u.bias.value = treeH * 3; });
     R.render(scene, cam); labels();
   }
