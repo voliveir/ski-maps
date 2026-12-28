@@ -39,11 +39,17 @@ If one of these sites ever shows a block or a human check in the browser, leave 
 
 When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic reports; mountains without them show fewer names until you zoom.
 
+## Mountains without a map
+
+The list `N` in `site/index.html` holds mountains that have no map or trail report yet; they link to the resort's site. To add one fully, it needs an entry in `scripts/build-maps.py`, `scripts/resorts.mjs`, a reader in `scripts/readers.mjs` (or an Epic feed key), and the lists `R` and `AT` in `site/index.html`.
+
 ## Shortest drives
 
 The mountain list asks for a ZIP code and sorts by drive time, with Colorado in its own group. The ZIP code is saved only in the visitor's browser and looked up in `site/zips.txt`. The browser then sends the ZIP's center point (never an address) to the public OpenStreetMap routing service at routing.openstreetmap.de, with router.project-osrm.org as a backup, and saves the answer. Times don't include traffic. If neither service answers, the list uses straight-line miles.
 
-Don't put a home address in this repository, because it is public. ZIP positions come from the [zipcodes](https://github.com/davglass/zipcodes) package, Copyright (c) 2007 Dav Glass, BSD license.
+You can also paste your own times from a spreadsheet (name first, then a time like "2 hr 20 min"). They replace the estimates, sort mountains into day trips (up to 2 hr 30 min), weekend trips (up to 6 hr) and longer ones, and never leave the browser.
+
+Don't put a home address in this repository or a list of drive times, because it is public. ZIP positions come from the [zipcodes](https://github.com/davglass/zipcodes) package, Copyright (c) 2007 Dav Glass, BSD license.
 
 ## Groomed trails
 
