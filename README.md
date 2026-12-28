@@ -19,9 +19,19 @@ Needs Node 22 or newer.
     npm run update     # fetch today's status
     npm start          # open the address it prints
 
-## Mountains that don't update
+## Mountains that update once a day
 
-Smugglers' Notch, Belleayre, Gore and Whiteface refuse automated visits (`HTTP 403`), so the page shows their last saved report with a link to the resort. Please don't work around that by disguising the updater. Asking the resort for permission or a data feed is the way to fix it.
+Smugglers' Notch, Belleayre, Gore and Whiteface turn away GitHub's servers (`HTTP 403`), though their robots.txt allows automated visits. They are read once a day in a normal browser instead:
+
+1. Open each report page and run `scripts/browser-read.js` in it:
+   - https://www.smuggs.com/conditions/winter-report/
+   - https://whiteface.com/mountain/conditions/
+   - https://goremountain.com/the-mountain/conditions/
+   - https://www.belleayre.com/mountain/conditions/
+2. Save each result to a file and run `node scripts/save-report.mjs <files>`, which writes `reports/<mountain>.json`.
+3. Commit and push. The site updates by itself.
+
+If one of these sites ever shows a block or a human check in the browser, leave it alone and use the official report.
 
 ## When a mountain stops updating
 

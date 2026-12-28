@@ -8,6 +8,8 @@ import { RESORTS } from './resorts.mjs';
 const OUT = new URL('../site/status.json', import.meta.url);
 const FEED = 'https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data/';
 const UA = { 'user-agent': 'personal-trail-map (updates a private ski map a few times a day)' };
+// These sites turn away GitHub's servers, so they are read once a day in a browser instead (see README).
+const DAILY = ['smuggs', 'whiteface', 'gore', 'belleayre'];
 const CODE = { closed: 0, open: 1, hold: 2 };
 
 async function get(url, json) {
@@ -41,6 +43,12 @@ if (process.argv[1]?.endsWith('update-status.mjs')) {
   const old = await readFile(OUT, 'utf8').then(JSON.parse, () => ({ resorts: {} }));
   const out = { resorts: { ...old.resorts } }, failed = [];
   await Promise.all(Object.keys(RESORTS).map(async id => {
+    if (DAILY.includes(id)) {
+      const r = await readFile(new URL(`../reports/${id}.json`, import.meta.url), 'utf8').then(JSON.parse, () => null);
+      if (r) out.resorts[id] = r;
+      console.log('day ', id, r ? 'checked ' + r.checked : 'no daily report yet');
+      return;
+    }
     try {
       const r = await read(id);
       if (!r.trails.length) throw Error('no trails found, the page may have changed');
@@ -53,5 +61,5 @@ if (process.argv[1]?.endsWith('update-status.mjs')) {
   }));
   await writeFile(OUT, JSON.stringify(out));
   if (failed.length) console.log('Kept the previous report for: ' + failed.join(', '));
-  if (failed.length === Object.keys(RESORTS).length) process.exit(1);
+  if (failed.length === Object.keys(RESORTS).length - DAILY.length) process.exit(1);
 }

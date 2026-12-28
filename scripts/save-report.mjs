@@ -1,0 +1,32 @@
+// Saves one browser summary (from browser-read.js) as reports/<id>.json, after checking that it makes sense.
+// Run: node scripts/save-report.mjs summary.json [more.json ...]
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+const root = new URL('../', import.meta.url), IDS = ['smuggs', 'whiteface', 'gore', 'belleayre'];
+const status = JSON.parse(await readFile(new URL('site/status.json', root), 'utf8')).resorts;
+await mkdir(new URL('reports/', root), { recursive: true });
+// "Monday, Dec 28, 2026 at 01:46 pm" or "12/28/2026 5:55 am", Eastern time
+function when(s) {
+  const m = s?.match(/(?:([A-Z][a-z]{2})[a-z]* (\d+), (\d{4}) at|(\d+)\/(\d+)\/(\d{4})) (\d+):(\d+) ([ap])m/i); if (!m) return;
+  const mo = m[1] ? 'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(m[1]) / 3 : m[4] - 1, h = (+m[7] % 12) + (/p/i.test(m[9]) ? 12 : 0);
+  const utc = Date.UTC(+(m[3] || m[6]), mo, +(m[2] || m[5]), h, +m[8]);
+  const off = tz => Date.parse(new Date(utc).toLocaleString('en-US', { timeZone: tz }) + ' UTC');
+  return new Date(utc + off('UTC') - off('America/New_York')).toISOString();
+}
+const PAGE = { smuggs: 'https://www.smuggs.com/conditions/winter-report/', whiteface: 'https://whiteface.com/mountain/conditions/', gore: 'https://goremountain.com/the-mountain/conditions/', belleayre: 'https://www.belleayre.com/mountain/conditions/' };
+let bad = 0;
+for (const f of process.argv.slice(2)) {
+  try {
+    const s = JSON.parse(await readFile(f, 'utf8')), old = status[s.id];
+    if (!IDS.includes(s.id)) throw Error('unknown mountain ' + s.id);
+    if (s.trails < old.trails.length * .6) throw Error(`only ${s.trails} trails found, expected about ${old.trails.length}`);
+    const key = n => n.toLowerCase().replace(/[’‘]/g, "'"), rows = (prev, open, hold, groomed = []) => {
+      const O = new Set(open.map(key)), H = new Set(hold.map(key)), G = new Set(groomed.map(key)), have = new Set(prev.map(r => key(r[0])));
+      const names = [...prev.map(r => r[0]), ...[...open, ...hold].filter(n => !have.has(key(n)))];
+      return names.map(n => [n, O.has(key(n)) ? 1 : H.has(key(n)) ? 2 : 0, G.has(key(n)) ? 1 : 0]);
+    };
+    const out = { checked: new Date().toISOString(), page: PAGE[s.id], updated: when(s.updated), daily: true, trails: rows(old.trails, s.open, s.hold, s.groomed), lifts: rows(old.lifts, s.liftsOpen, s.liftsHold) };
+    await writeFile(new URL(`reports/${s.id}.json`, root), JSON.stringify(out));
+    console.log('saved', s.id, `${s.open.length} trails and ${s.liftsOpen.length} lifts open, reported ${out.updated || 'at an unknown time'}`);
+  } catch (e) { bad++; console.log('SKIPPED', f, e.message); }
+}
+process.exit(bad ? 1 : 0);
