@@ -123,7 +123,8 @@ globalThis.view3d = (() => {
     const ends = [...trails, ...lifts].flatMap(o => o.pts.flat()); peak = ends.reduce((a, b) => b[1] > a[1] ? b : a); base = ends.reduce((a, b) => b[1] < a[1] ? b : a);
     draw(); if (fresh) { Object.assign(C, home()); shown = ''; api.fit(); shown = id; }
   };
-  function size() { const b = gl.parentElement.getBoundingClientRect(); if (!b.width) return; W = b.width; Hh = b.height; R.setSize(W, Hh, false); cam.aspect = W / Hh; const r = Math.min(devicePixelRatio || 1, 2); top.width = W * r; top.height = Hh * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
+  let sized = '';
+  function size() { const b = gl.parentElement.getBoundingClientRect(); const r = Math.min(devicePixelRatio || 1, 2), now = [b.width, b.height, r].join(); if (!b.width || now === sized) return; sized = now; /* setting a size wipes both pictures, so only when it changed */ W = b.width; Hh = b.height; R.setSize(W, Hh, false); cam.aspect = W / Hh; top.width = W * r; top.height = Hh * r; ctx.setTransform(r, 0, 0, r, 0, 0); }
 
   function render() { if (R && !raf) raf = requestAnimationFrame(t => { raf = 0; if (!M || !W) return; if (anim) anim(t); paint(); if (anim) render(); }); }
   function paint() {
@@ -179,7 +180,7 @@ globalThis.view3d = (() => {
     top.addEventListener('pointerup', end); top.addEventListener('pointercancel', end);
     top.addEventListener('pointerleave', () => { if (over) { over = null; render(); } });
     top.addEventListener('keydown', e => { const k = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key]; if (k && M) { e.preventDefault(); slide(...k); render(); } else if (e.key === '+' || e.key === '=') api.zoom(1.4); else if (e.key === '-') api.zoom(1 / 1.4); });
-    let first = true, was = ''; const ro = new ResizeObserver(() => { const b = gl.parentElement.getBoundingClientRect(), n = b.width + 'x' + b.height; if (n === was) return; was = n; size(); if (M && !first) api.fit(); first = false; }); ro.observe(gl.parentElement);
+    let first = true, was = ''; const ro = new ResizeObserver(() => { const b = gl.parentElement.getBoundingClientRect(), n = b.width + 'x' + b.height; if (n === was) return; was = n; size(); if (M) first ? render() : api.fit(); first = false; }); ro.observe(gl.parentElement);
     document.fonts?.ready.then(render);
   }
   return api;
