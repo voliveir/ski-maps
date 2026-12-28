@@ -84,7 +84,7 @@ export const READERS = {
     for (const r of all(d, 'tr')) {
       const n = clean(r.querySelector('th')?.textContent), s = clean(r.querySelector('td')?.textContent);
       if (!n || /^(forecast|snow surface|snowmaking|base depth|recent snowfall)$/i.test(n) || !/^(open|closed|groomed|tbd|first priority|second priority|third priority)/i.test(s)) continue;
-      out[/chair|carpet/i.test(n) ? 'lifts' : 'trails'].push([n, !none && /^(open|groomed)/i.test(s) ? 'open' : 'closed', /groomed/i.test(s)]);
+      out[/(chair|carpet)( \d)?$/i.test(n) && !/ to /i.test(n) ? 'lifts' : 'trails'].push([n, !none && /^(open|groomed)/i.test(s) ? 'open' : 'closed', /groomed/i.test(s)]);
     }
     return out;
   } },

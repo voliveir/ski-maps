@@ -19,6 +19,10 @@ Needs Node 22 or newer.
     npm run update     # fetch today's status
     npm start          # open the address it prints
 
+## Mountains that don't update
+
+Smugglers' Notch, Belleayre, Gore and Whiteface refuse automated visits (`HTTP 403`), so the page shows their last saved report with a link to the resort. Please don't work around that by disguising the updater. Asking the resort for permission or a data feed is the way to fix it.
+
 ## When a mountain stops updating
 
 The page keeps the last good report and shows its date. The log lists the mountain as `FAIL`. Usually the resort changed its web page, and the fix is in that resort's entry in `scripts/readers.mjs`.

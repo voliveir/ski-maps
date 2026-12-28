@@ -46,7 +46,10 @@ if (process.argv[1]?.endsWith('update-status.mjs')) {
       if (!r.trails.length) throw Error('no trails found, the page may have changed');
       out.resorts[id] = { checked: new Date().toISOString(), ...r };
       console.log('ok  ', id, r.trails.filter(t => t[1] === 1).length + '/' + r.trails.length);
-    } catch (e) { failed.push(id); console.log('FAIL', id, e.message); }
+    } catch (e) {
+      // Remember why, so the page can say that this report is not refreshing. A 403 means the resort refuses automated visits.
+      if (out.resorts[id]) out.resorts[id] = { ...out.resorts[id], stuck: /HTTP 40[13]/.test(e.message) ? 'refused' : 'error' };
+      failed.push(id); console.log('FAIL', id, e.message); }
   }));
   await writeFile(OUT, JSON.stringify(out));
   if (failed.length) console.log('Kept the previous report for: ' + failed.join(', '));
