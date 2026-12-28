@@ -25,6 +25,7 @@ aside{display:flex;flex-direction:column;height:100%;overflow:hidden;border-inli
 #sum .old{background:var(--warn);color:var(--ink);padding:9px 12px 7px;border-radius:8px}
 .tools{padding:0 18px 12px;display:grid;gap:8px}
 #q{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:4px 12px 0;font-size:16px}
+#area{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:inherit;font:inherit;font-weight:600;padding:3px 10px 0}#area option{background:var(--bg);color:var(--ink)}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:8px;padding:3px}
 .seg button{height:44px;border:0;border-radius:6px;background:none;font-weight:600;font-size:15px;padding-top:4px}
 .seg [aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -62,6 +63,7 @@ main{position:relative;height:100%;background:linear-gradient(#a9cde2,#dcebf2 45
 <div id="resorts" hidden></div>
 <div id="sum"></div>
 <div class="tools"><input id="q" type="search" placeholder="Find a trail or lift" aria-label="Find a trail or lift">
+<select id="area" aria-label="Part of the mountain" hidden></select>
 <div class="seg" role="group" aria-label="Show"><button data-v="open">Open</button><button data-v="all">All trails</button><button data-v="lifts">Lifts</button></div></div>
 <div id="list"></div>
 </aside>
@@ -85,7 +87,7 @@ const ST={open:'Open',part:'Partly open',hold:'On hold',closed:'Closed',none:'No
 const icon=(d,c)=>{c=c||`var(--${{g:'g',b:'b'}[d]||'k'})`;return `<svg viewBox="0 0 18 18" aria-label="${DN[d]}">`+({g:`<circle cx="9" cy="9" r="7" fill="${c}"/>`,b:`<path fill="${c}" d="M2.5 2.5h13v13h-13z"/>`,k:`<path fill="${c}" d="M9 .8 17 9l-8 8.200L1 9z"/>`,x:`<path fill="${c}" d="M5 3l4 6-4 6-4-6zM13 3l4 6-4 6-4-6z"/>`}[d]||`<circle cx="9" cy="9" r="6" fill="none" stroke="var(--dim)" stroke-width="2"/>`)+'</svg>'};
 const liftIcon='<svg viewBox="0 0 18 18" aria-label="Lift"><path d="M1 5 17 1M9 3v5M4 8h10v7H4z" fill="none" stroke="#ff6a21" stroke-width="2.200"/></svg>';
 const store={get:k=>{try{return localStorage.getItem(k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};
-let S={},D={},id,M,trails=[],lifts=[],rows=[],liftRows=[],view=store.get('ski-view')||'open',sel=null;
+let S={},D={},id,M,trails=[],lifts=[],rows=[],liftRows=[],view=store.get('ski-view')||'open',sel=null,area='';
 const cache={};
 $('#key').innerHTML=['g','b','k'].map(d=>`<span>${icon(d,COL[d]).replace('viewBox="0 0 18 18"','viewBox="0 0 18 18" style="width:15px"')}${DN[d]}</span>`).join('')+`<span><svg viewBox="0 0 22 14"><path d="M2 7h18" stroke="#ff6a21" stroke-width="5"/></svg>Open lift</span><span class="x">Drag to move. Right-drag or two fingers to turn.</span>`;
 
@@ -130,7 +132,7 @@ const pts=d=>d.slice(1).split(' ').map(p=>p.split(',').map(Number));
 const plen=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return l};
 
 async function load(i){
- id=R[i]?i:'okemo';store.set('ski-last',id);sel=null;$('#card').hidden=true;$('#pick h1').textContent=R[id][0];toggle(false);summary();$('aside').scrollTop=0;
+ id=R[i]?i:'okemo';store.set('ski-last',id);sel=null;area='';$('#card').hidden=true;$('#pick h1').textContent=R[id][0];toggle(false);summary();$('aside').scrollTop=0;
  const want=id;
  try{M=cache[id]||(cache[id]=await fetch('maps/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))}catch{if(want===id)$('#list').innerHTML='<p class="empty">This map did not load. Check your connection and pick the mountain again.</p>';return}
  if(want!==id)return;M=cache[id];build();view3d.fit();
@@ -138,12 +140,15 @@ async function load(i){
 function build(){
  const s=S[id]||{trails:[],lifts:[]},t=SkiMatch.link(M.trails.map(x=>x[0]),s.trails,false,id),l=SkiMatch.link(M.lifts.map(x=>x[0]),s.lifts,true,id);
  const mk=(x,i,of,src,kind)=>{const seg=x[2].map?x[2]:[x[2]],P=seg.map(pts),long=P.reduce((a,b)=>plen(b)>plen(a)?b:a);return{i,kind,name:x[0]&&of[i].length===1&&!/\(|Lift$|Chair$/.test(src[of[i][0]][0])&&of.filter(q=>q[0]===of[i][0]).length===1?src[of[i][0]][0]:x[0],d:x[1],seg,P:long,all:P,len:plen(long),idx:of[i],st:x[0]?SkiMatch.state(of[i],src):'none'}};
- trails=M.trails.map((x,i)=>{const o=mk(x,i,t.of,s.trails,'t'),r=o.idx.map(k=>s.trails[k][3]).find(Boolean);if(r)o.d=r;return o});
+ trails=M.trails.map((x,i)=>{const o=mk(x,i,t.of,s.trails,'t'),r=o.idx.map(k=>s.trails[k][3]).find(Boolean);if(r)o.d=r;o.area=o.idx.map(k=>s.trails[k][4]).find(Boolean)||'';return o});
  lifts=M.lifts.map((x,i)=>mk(x,i,l.of,s.lifts,'l'));
  const own=(a,k)=>a.find(o=>o.idx.includes(k));
  rows=s.trails.map((r,k)=>{const o=own(trails,k);return{name:r[0],st:['closed','open','hold'][r[1]],gr:r[2],d:r[3]||(o?o.d:''),area:r[4],o,kind:'t'}});
  liftRows=s.lifts.map((r,k)=>({name:r[0],st:['closed','open','hold'][r[1]],o:own(lifts,k),kind:'l'}));
- view3d.show(id,M,trails,lifts,view);
+ const g=new Map();for(const r of rows)if(r.area)g.set(r.area,(g.get(r.area)||0)+(r.st==='open'));
+ view3d.show(id,M,trails,lifts,view,g);
+ if(!g.has(area))area='';
+ $('#area').hidden=g.size<2;$('#area').innerHTML=`<option value="">Whole mountain</option>`+[...g].sort((a,b)=>a[0].localeCompare(b[0],'en',{numeric:true})).map(([a,n])=>`<option value="${esc(a)}"${a===area?' selected':''}>${esc(a)} (${n?n+' open':'closed'})</option>`).join('');
  list();
 }
 function list(){
@@ -153,7 +158,7 @@ function list(){
  const row=(r,k,src)=>`<button class="row${r.st==='closed'?' off':''}${sel&&sel===r.o?' on':''}" data-src="${src}" data-k="${k}">${r.kind==='l'?liftIcon:icon(r.d)}<span class="nm">${esc(r.name)}${r.gr||fresh[r.kind].has(r.name)?`<small>${[fresh[r.kind].has(r.name)&&'New',r.gr&&'Groomed'].filter(Boolean).join(' · ')}</small>`:''}${r.o?'':'<small>Not drawn on the map</small>'}</span><span class="st ${r.st}">${ST[r.st]}</span></button>`;
  let h='';
  if(view!=='lifts'||q){
-  const a=rows.map((r,k)=>[r,k]).filter(([r])=>hit(r)&&(q||view==='all'||r.st==='open')),g=new Map(),order=['g','b','k','x',''];
+  const a=rows.map((r,k)=>[r,k]).filter(([r])=>hit(r)&&(q||!area||r.area===area)&&(q||view==='all'||r.st==='open')),g=new Map(),order=['g','b','k','x',''];
   const byArea=rows.some(r=>r.area);
   for(const e of a){const key=byArea?e[0].area:e[0].d;g.set(key,[...(g.get(key)||[]),e])}
   const keys=[...g.keys()];if(!byArea)keys.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
@@ -168,8 +173,10 @@ function choose(o,name){
  c.innerHTML=`<button aria-label="Close">×</button><h3>${esc(o.name||name)}</h3><p><strong>${ST[o.st]}</strong>${o.kind==='t'?' · '+DN[o.d]:' · Lift'}${parts.some(p=>p[2])?' · Groomed':''}</p>`+(parts.length>1?'<ul>'+parts.map(p=>`<li><span>${esc(p[0])}</span><b>${['Closed','Open','On hold'][p[1]]}</b></li>`).join('')+'</ul>':'')+(o.st==='none'?'<p>The resort’s report does not list this one.</p>':'');
  c.hidden=false;view3d.select(o);
 }
+function setArea(a){area=a;$('#area').value=a;$('#tilt').textContent='Top';choose(null);view3d.focus(a);list();$('#list').scrollTop=0}
+$('#area').onchange=e=>setArea(e.target.value);view3d.onarea=setArea;
 view3d.onpick=o=>{choose(o);list()};
-$('#in').onclick=()=>view3d.zoom(1.5);$('#out').onclick=()=>view3d.zoom(1/1.5);$('#left').onclick=()=>view3d.turn(-1);$('#right').onclick=()=>view3d.turn(1);$('#fit').onclick=()=>{view3d.fit();$('#tilt').textContent='Top'};$('#tilt').onclick=e=>{e.target.textContent=view3d.tilt()?'Tilt':'Top'};
+$('#in').onclick=()=>view3d.zoom(1.5);$('#out').onclick=()=>view3d.zoom(1/1.5);$('#left').onclick=()=>view3d.turn(-1);$('#right').onclick=()=>view3d.turn(1);$('#fit').onclick=()=>{setArea('');$('#tilt').textContent='Top'};$('#tilt').onclick=e=>{e.target.textContent=view3d.tilt()?'Tilt':'Top'};
 $('#card').onclick=e=>{if(e.target.closest('button')){choose(null);list()}};
 $('#pick').onclick=()=>toggle($('#resorts').hidden);
 $('#resorts').onclick=e=>{const b=e.target.closest('.r');if(!b)return;$('#q').value='';if(location.hash.slice(1)===b.dataset.id)load(b.dataset.id);else location.hash=b.dataset.id};

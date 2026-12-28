@@ -35,6 +35,10 @@ Whiteface and Gore also say how many trails and lifts they expect to open. The s
 
 If one of these sites ever shows a block or a human check in the browser, leave it alone and use the official report.
 
+## Crowded mountains
+
+When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic reports; mountains without them show fewer names until you zoom.
+
 ## Trails and lifts added and removed
 
 Each update compares a mountain's open trails and lifts with its previous report day and saves both lists under `days` in `site/status.json` (`scripts/changes.mjs`). A mountain that marks everything closed overnight is not counted as removing trails.

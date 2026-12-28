@@ -1,7 +1,7 @@
 // The 3D mountain: terrain, trees, trail lines and level labels. Draws only when something changes.
 globalThis.view3d = (() => {
   const gl = document.getElementById('gl'), top = document.getElementById('map'), msg = document.getElementById('msg'), ctx = top.getContext('2d');
-  const api = { onpick() {} }, T = globalThis.THREE;
+  const api = { onpick() {}, onarea() {} }, T = globalThis.THREE;
   const COL = { g: '#0f8a3a', b: '#1258d0', k: '#111416', x: '#111416', '': '#6b4ba1' }, SOFT = { g: '#58ad79', b: '#7aa2e2', k: '#6d777c', x: '#6d777c', '': '#a48fc4' };
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let R, scene, cam, M, H, A, EX, trails = [], lifts = [], view = 'open', sel = null, over = null, shown = '', world, lines, hl, mats = [], box = [], W = 0, Hh = 0, raf = 0, anim = null, floor = 0, treeH = 10, peak, base;
@@ -10,6 +10,9 @@ globalThis.view3d = (() => {
   if (!R) { msg.hidden = false; msg.textContent = 'The 3D map needs graphics support that this browser has turned off. The trail list still works.'; }
   else { cam = new T.PerspectiveCamera(32, 1, 1, 20000); scene = new T.Scene(); scene.add(new T.HemisphereLight('#ffffff', '#8fabba', .60)); const sun = new T.DirectionalLight('#fff6e8', .72); sun.position.set(-.75, .8, .25); scene.add(sun); }
   const up = o => o.st === 'open' || o.st === 'part';
+  // Mountains with many open trails: the full view shows area names, and trail names come in as you zoom.
+  let busy = false, focus = '', fitD = 2600, areas = [], tags = [];
+  const near = () => fitD / C.d, wide = () => busy && !focus && areas.length > 1 && near() < 1.5, lit = o => !focus || o.area === focus;
 
   const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const grid = (a, x, y) => { // smooth lookup in the terrain grid
@@ -71,11 +74,12 @@ globalThis.view3d = (() => {
 
   function draw() { // (re)build the trail lines
     drop(lines); lines = new T.Group();
-    const full = view === 'all', closed = trails.filter(o => o.name && !up(o)), T1 = trails.filter(up), L1 = lifts.filter(up);
+    const full = view === 'all', closed = trails.filter(o => o.name && !up(o)), T1 = trails.filter(o => up(o) && lit(o) && !(busy && view === 'lifts')), rest = trails.filter(o => up(o) && !T1.includes(o)), L1 = lifts.filter(up);
     const it = (a, c) => a.flatMap(o => o.pts.map(p => [p, c(o), o.st === 'part']));
     const solid = (a, c) => a.flatMap(o => o.pts.map(p => [p, c, false]));
     lines.add(strip(it(closed, o => full ? SOFT[o.d] : '#a5b4b8').map(x => [x[0], x[1], false]), full ? 2.6 : 1.4, 2));
     lines.add(strip(solid(lifts.filter(o => !up(o)), '#8b979a'), view === 'lifts' ? 2.4 : 1.2, 3));
+    lines.add(strip(it(rest, o => SOFT[o.d]), 2, 3.5));
     lines.add(strip(solid(T1, '#ffffff'), 10, 4), strip(it(T1, o => COL[o.d]), 6, 5), strip(solid(L1, '#ffffff'), 6.5, 6), strip(solid(L1, '#f0560c'), 3.4, 7));
     scene.add(lines); mark();
   }
@@ -101,18 +105,21 @@ globalThis.view3d = (() => {
     } return c;
   }
   const home = () => ({ x: 0, z: 0, d: 2600, yaw: 0, pitch: M.face > .75 ? .66 : .88 });
-  api.fit = () => { if (!R || !M || !W) return; go(frame([...trails, ...lifts].flatMap(o => o.pts.flat()), home(), 18)); };
+  api.fit = () => { if (!R || !M || !W) return; const c = frame([...trails, ...lifts].flatMap(o => o.pts.flat()), home(), 18); fitD = c.d; go(c); };
+  api.focus = a => { if (!R || !M) return; focus = a; draw(); const t = trails.filter(o => o.area === a), s = t.some(up) ? t.filter(up) : t; if (!a || !s.length) return api.fit(); go(frame(s.flatMap(o => o.pts.flat()), home(), 46, 420)); };
   api.fly = o => { if (!R) return; const c = frame(o.pts.flat(), { ...C, pitch: Math.max(C.pitch, .6) }, 90, 620); go(c); };
   api.zoom = f => R && go({ ...C, d: C.d / f });
   api.turn = s => R && go({ ...C, yaw: C.yaw + s * Math.PI / 6 });
   api.tilt = () => { if (!R) return false; const flat = C.pitch < 1.2; go({ ...C, pitch: flat ? 1.5 : home().pitch }); return flat; };
   api.mode = v => { view = v; if (R && M) { draw(); } };
   api.select = o => { sel = o; over = null; if (R) mark(); };
-  api.show = (id, m, t, l, v) => {
-    trails = t; lifts = l; view = v; sel = over = null; if (!R) return; const fresh = shown !== id; M = m; size();
+  api.show = (id, m, t, l, v, counts) => {
+    trails = t; lifts = l; view = v; sel = over = null; if (!R) return; const fresh = shown !== id; if (fresh) focus = ''; busy = t.filter(up).length > 40; M = m; size();
     if (fresh) { land(); mid = H.reduce((a, b) => a + b, 0) / H.length; ceil = Math.max(...H) + treeH * 2; }
     for (const o of trails) o.pts = o.all.map(drape); for (const o of lifts) o.pts = o.all.map(wire);
     for (const o of [...trails, ...lifts]) { o.long = o.pts.reduce((a, b) => b.length > a.length ? b : a); }
+    const by = new Map(); for (const o of trails) if (o.area && !/^terrain park|skiway/i.test(o.area)) by.set(o.area, [...(by.get(o.area) || []), o]);
+    areas = [...by].map(([name, a]) => { const m = (a.some(up) ? a.filter(up) : a).map(o => o.long[o.long.length >> 1]), mid = k => m.map(p => p[k]).sort((x, y) => x - y)[m.length >> 1], x = mid(0), z = mid(2); return { name, n: counts?.get(name) ?? a.filter(up).length, p: m.reduce((b, p) => Math.hypot(p[0] - x, p[2] - z) < Math.hypot(b[0] - x, b[2] - z) ? p : b) }; }).sort((a, b) => b.n - a.n);
     const ends = [...trails, ...lifts].flatMap(o => o.pts.flat()); peak = ends.reduce((a, b) => b[1] > a[1] ? b : a); base = ends.reduce((a, b) => b[1] < a[1] ? b : a);
     draw(); if (fresh) { Object.assign(C, home()); shown = ''; api.fit(); shown = id; }
   };
@@ -120,23 +127,32 @@ globalThis.view3d = (() => {
 
   function render() { if (R && !raf) raf = requestAnimationFrame(t => { raf = 0; if (!M || !W) return; if (anim) anim(t); paint(); if (anim) render(); }); }
   function paint() {
-    aim(C); place(); const thick = Math.max(.62, Math.min(1.25, 1500 / C.d * (trails.filter(up).length > 60 ? .8 : 1)));
+    aim(C); place(); const thick = busy ? Math.max(.4, Math.min(1.1, .4 * near() ** .8)) : Math.max(.62, Math.min(1.25, 1500 / C.d));
     for (const g of [lines, hl]) g?.children.forEach(o => { const u = o.material.uniforms; u.size.value.set(W, Hh); u.width.value = o.material.userData.w * (o.material.userData.w > 3 ? thick : 1); u.bias.value = treeH * 3; });
     R.render(scene, cam); labels();
   }
   function text(s, x, y, color, font, halo) { ctx.font = font; ctx.lineJoin = 'round'; ctx.lineWidth = halo; ctx.strokeStyle = '#fff'; ctx.strokeText(s, x, y); ctx.fillStyle = color; ctx.fillText(s, x, y); }
   function labels() {
     ctx.clearRect(0, 0, W, Hh); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; const o0 = top.getBoundingClientRect(); box = ['zoom', 'card', 'key'].map(i => document.getElementById(i).getBoundingClientRect()).filter(b => b.width).map(b => [b.left - o0.left - 4, b.top - o0.top - 4, b.right - o0.left + 4, b.bottom - o0.top + 4]);
-    const near = C.d < 1150 || trails.length < 45, F = 'Overpass, system-ui, sans-serif', free = r => !box.some(b => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1]);
+    const close = busy ? near() > 3 : C.d < 1150 || trails.length < 45, F = 'Overpass, system-ui, sans-serif', free = r => !box.some(b => r[0] < b[2] && r[2] > b[0] && r[1] < b[3] && r[3] > b[1]);
     if (!sel) for (const [p, s] of [[peak, `Top ${M.top.toLocaleString()} ft`], [base, `Base ${M.base.toLocaleString()} ft`]]) { const q = scr(p); if (!q) continue; ctx.font = `700 12px ${F}`; const w = ctx.measureText(s).width / 2 + 8, y = q[1] + (p === peak ? -20 : 20); if (q[0] < w || q[0] > W - w || y < 12 || y > Hh - 12 || !free([q[0] - w, y - 11, q[0] + w, y + 11])) continue; ctx.fillStyle = '#122524'; ctx.beginPath(); ctx.rect(q[0] - w, y - 11, w * 2, 21); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(s, q[0], y + 1); box.push([q[0] - w - 3, y - 14, q[0] + w + 3, y + 13]); }
+    tags = [];
+    const small = W < 500, hh = small ? 11 : 19; // phones get the name only
+    if (wide() && view !== 'lifts') for (const a of areas) {
+      const q = scr(a.p); if (!q) continue; const s = a.n ? `${a.n} open` : 'Closed'; ctx.font = `700 ${small ? 11.5 : 14.5}px ${F}`; const w = Math.max(ctx.measureText(a.name).width, small ? 0 : 50) / 2 + (small ? 6 : 10);
+      for (const dy of [0, -1, 1, -2, 2]) { const x = Math.max(w + 4, Math.min(W - w - 4, q[0])), y = q[1] + dy * (hh * 2 + 4), b = [x - w, y - hh, x + w, y + hh]; if (b[1] < 4 || b[3] > Hh - 4 || !free(b)) continue;
+        ctx.globalAlpha = a.n ? .95 : .8; ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1225244d'; ctx.lineWidth = 1; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(b[0], b[1], w * 2, hh * 2, small ? 6 : 8) : ctx.rect(b[0], b[1], w * 2, hh * 2); ctx.fill(); ctx.stroke(); ctx.globalAlpha = 1;
+        ctx.fillStyle = '#122524'; ctx.fillText(a.name, x, small ? y + 1 : y - 6); if (!small) { ctx.font = `600 12px ${F}`; ctx.fillStyle = a.n ? COL.g : '#5b6b6a'; ctx.fillText(s, x, y + 10); } box.push([b[0] - 3, b[1] - 3, b[2] + 3, b[3] + 3]); tags.push([b, a.name]); break; }
+    }
     const rank = o => o === sel ? 0 : o === over ? 1 : up(o) ? (o.kind === 'l' ? (view === 'lifts' ? 2 : 4) : 3) : 5;
-    const list = [...trails, ...lifts].filter(o => o.name && (rank(o) < 5 || near && o.kind === 't' || view === 'lifts' && o.kind === 'l')).sort((a, b) => rank(a) - rank(b) || b.len - a.len);
+    const list = [...trails, ...lifts].filter(o => o.name && (rank(o) < 2 || !(wide() && view !== 'lifts') && (o.kind === 'l' || lit(o) && !(busy && view === 'lifts')) && (rank(o) < 5 || close && o.kind === 't' || view === 'lifts' && o.kind === 'l' && !(busy && near() < 1.5)))).sort((a, b) => rank(a) - rank(b) || b.len - a.len);
+    const gap = busy ? Math.max(4, 36 - near() * 10) : 4; // more room between names until you zoom in
     for (const o of list) {
       const r = rank(o), big = r < 5, fs = r < 2 ? 15 : big ? 13.5 : 12; ctx.font = `${big ? 700 : 600} ${fs}px ${F}`; const w = ctx.measureText(o.name).width / 2 + 2, L = o.long;
       for (const f of [.5, .36, .64, .22, .8]) {
         const p = L[Math.round((L.length - 1) * f)], q = scr(p); if (!q || q[0] < w || q[0] > W - w || q[1] < 10 || q[1] > Hh - 10) continue;
         const b = [q[0] - w, q[1] - fs * .62, q[0] + w, q[1] + fs * .62]; if (r > 0 && (!free(b) || hidden(p))) continue;
-        box.push([b[0] - 4, b[1] - 2, b[2] + 4, b[3] + 2]); text(o.name, q[0], q[1] + 1, o.kind === 'l' ? '#a93800' : big ? COL[o.d] : '#4c5b60', ctx.font, big ? 5 : 3.5); break;
+        box.push([b[0] - gap, b[1] - gap / 2, b[2] + gap, b[3] + gap / 2]); text(o.name, q[0], q[1] + 1, o.kind === 'l' ? '#a93800' : big ? COL[o.d] : '#4c5b60', ctx.font, big ? 5 : 3.5); break;
       }
     }
   }
@@ -153,13 +169,13 @@ globalThis.view3d = (() => {
     top.addEventListener('pointerdown', e => { if (!M) return; anim = null; ptr.set(e.pointerId, at(e)); if (ptr.size === 1) { moved = 0; spin = e.button === 2 || e.shiftKey || e.ctrlKey; } top.setPointerCapture(e.pointerId); top.classList.add('drag'); });
     top.addEventListener('pointermove', e => {
       const q = at(e), p = ptr.get(e.pointerId);
-      if (!p) { if (e.pointerType === 'mouse' && M && !anim) { const o = hit(...q, 9); if (o !== over) { over = o; top.classList.toggle('over', !!o); render(); } } return; }
+      if (!p) { if (e.pointerType === 'mouse' && M && !anim) { const g = tags.some(([b]) => q[0] > b[0] && q[0] < b[2] && q[1] > b[1] && q[1] < b[3]), o = g ? null : hit(...q, 9); top.classList.toggle('over', !!o || g); if (o !== over) { over = o; render(); } } return; }
       const dx = q[0] - p[0], dy = q[1] - p[1];
       if (ptr.size === 2) { const o = [...ptr].find(([k]) => k !== e.pointerId)[1], a0 = Math.atan2(p[1] - o[1], p[0] - o[0]), a1 = Math.atan2(q[1] - o[1], q[0] - o[0]), d0 = Math.hypot(p[0] - o[0], p[1] - o[1]), d1 = Math.hypot(q[0] - o[0], q[1] - o[1]); slide(dx / 2, dy / 2); if (d0) zoomAt(d1 / d0, (q[0] + o[0]) / 2, (q[1] + o[1]) / 2); let t = a1 - a0; if (t > 3) t -= 6.2832; if (t < -3) t += 6.2832; C.yaw += t; moved = 99; }
       else if (ptr.size === 1) { moved += Math.hypot(dx, dy); if (spin) { C.yaw -= dx * .006; C.pitch += dy * .005; } else slide(dx, dy); }
       ptr.set(e.pointerId, q); render();
     });
-    const end = e => { if (!ptr.delete(e.pointerId) || ptr.size) return; top.classList.remove('drag'); if (e.type === 'pointerup' && moved < 6 && !spin) { const o = hit(...at(e), e.pointerType === 'mouse' ? 11 : 20); api.onpick(o); } };
+    const end = e => { if (!ptr.delete(e.pointerId) || ptr.size) return; top.classList.remove('drag'); if (e.type === 'pointerup' && moved < 6 && !spin) { const [x, y] = at(e), g = tags.find(([b]) => x > b[0] && x < b[2] && y > b[1] && y < b[3]); if (g) return api.onarea(g[1]); const o = hit(...at(e), e.pointerType === 'mouse' ? 11 : 20); api.onpick(o); } };
     top.addEventListener('pointerup', end); top.addEventListener('pointercancel', end);
     top.addEventListener('pointerleave', () => { if (over) { over = null; render(); } });
     top.addEventListener('keydown', e => { const k = { ArrowLeft: [40, 0], ArrowRight: [-40, 0], ArrowUp: [0, 40], ArrowDown: [0, -40] }[e.key]; if (k && M) { e.preventDefault(); slide(...k); render(); } else if (e.key === '+' || e.key === '=') api.zoom(1.4); else if (e.key === '-') api.zoom(1 / 1.4); });
