@@ -33,3 +33,8 @@ let k = track(undefined, wl(rep('2026-12-28', 'A'), 'X', 'Y'), at(28, '12:00'));
 k = track(k, wl(rep('2026-12-28', 'A')), at(28, '18:00')); assert.deepEqual(k.lifts, ['X', 'Y']);
 k = track(k, wl(rep('2026-12-29', 'A')), at(29, '07:00')); assert.deepEqual([k.lifts, k.prevLifts], [undefined, ['X', 'Y']]);
 k = track(k, wl(rep('2026-12-29', 'A'), 'X', 'Y', 'Z'), at(29, '10:00')); assert.deepEqual([k.lifts, k.prevLifts], [['X', 'Y', 'Z'], ['X', 'Y']]); console.log('ok lift changes');
+// The page must ask for the current map scripts, or browsers mix a new page with an old saved script
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+const file = n => readFileSync(new URL('../site/' + n, import.meta.url)), v = createHash('sha1').update(file('view3d.js')).update(file('match.js')).digest('hex').slice(0, 8);
+assert.equal(String(file('index.html')).split('.js?v=' + v).length, 3, `in site/index.html, set ?v=${v} on match.js and view3d.js`); console.log('ok script versions');
