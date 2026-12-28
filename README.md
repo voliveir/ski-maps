@@ -1,0 +1,39 @@
+# My ski trail maps
+
+Trail maps with open and closed status for 26 Epic, Indy and Ski3 mountains.
+
+## Put it online with automatic updates (about 5 minutes)
+
+1. Create a new **public** GitHub repository with a `main` branch (Pages needs a paid plan for private ones).
+2. Upload everything in this folder, including the hidden `.github` folder.
+3. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+4. Open **Actions > Update ski maps > Run workflow**.
+
+When the run finishes, its page shows your site's address. It then updates every 2 hours, 6 AM to 6 PM Eastern.
+
+## Run it on your computer
+
+Needs Node 22 or newer.
+
+    npm install
+    npm run update     # fetch today's status
+    npm start          # open the address it prints
+
+## When a mountain stops updating
+
+The page keeps the last good report and shows its date. The log lists the mountain as `FAIL`. Usually the resort changed its web page, and the fix is in that resort's entry in `scripts/readers.mjs`.
+
+- `npm test` checks the readers against sample pages.
+- `npm run check okemo` lists trail names that don't line up between the report and the map. Fix pairs in `ALIAS` in `site/match.js`.
+
+## Where things come from
+
+- **Trail and lift lines:** OpenStreetMap contributors (ODbL), through OpenSkiMap and openskistats. Keep the credit on the page.
+- **Epic status:** the community feed github.com/jacobschulman/ski-run-scraper.
+- **Indy and Ski3 status:** each resort's own report page. Check their terms before sharing the site widely.
+- **3D terrain:** built from the elevations along each trail and lift, so it is approximate away from the trails. Heights are stretched to make the slopes easier to see.
+- **Trail difficulty:** from the resort for Epic, from OpenStreetMap for Indy and Ski3, so a color can differ from the resort's own map.
+
+`scripts/build-maps.py` is the script that builds the 3D terrain. You only need it to rebuild the maps. The viewer itself is `site/view3d.js`.
+
+This is not an official map. Don't use it for safety decisions or off-trail travel.
