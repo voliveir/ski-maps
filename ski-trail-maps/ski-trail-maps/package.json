@@ -1,1 +1,0 @@
-{ "name": "ski-trail-maps", "private": true, "type": "module", "scripts": { "update": "node scripts/update-status.mjs", "test": "node scripts/test-readers.mjs", "check": "node scripts/check.mjs", "start": "npx --yes serve site" }, "dependencies": { "linkedom": "0.18.15" } }
