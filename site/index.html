@@ -119,23 +119,33 @@ function changes(){
 const badge=i=>{const c=change(i);if(!c)return'';const f=(a,b)=>[a&&'+'+a,b&&'−'+b].filter(Boolean).join(' '),t=f(c.add.length,c.gone.length),l=f(c.liftAdd.length,c.liftGone.length);return(t?' · '+t:'')+(l?' · '+l+' lift'+(c.liftAdd.length+c.liftGone.length>1?'s':''):'')};
 const count=(a)=>a.filter(t=>t[1]===1).length;
 
-// Distance from your ZIP code. The ZIP stays in this browser; the site looks it up in its own list (zips.txt).
-const AT={beavercreek:[39.6,-106.52],bigboulder:[41.05,-75.6],breckenridge:[39.48,-106.07],hunter:[42.2,-74.23],jackfrost:[41.11,-75.65],keystone:[39.6,-105.95],mountsnow:[42.96,-72.92],okemo:[43.4,-72.72],stowe:[44.53,-72.78],vail:[39.64,-106.37],bolton:[44.42,-72.85],burke:[44.57,-71.89],cannon:[44.16,-71.7],greekpeak:[42.51,-76.15],jay:[44.94,-72.5],loveland:[39.68,-105.9],magic:[43.2,-72.77],montage:[41.35,-75.66],saddleback:[44.94,-70.5],shawnee:[41.04,-75.08],bigbear:[41.54,-75.02],smuggs:[44.59,-72.79],waterville:[43.97,-71.53],belleayre:[42.13,-74.51],gore:[43.67,-74.01],whiteface:[44.37,-73.9]};
+// Drive time from your ZIP code. The ZIP stays in this browser and is looked up in the site's own list (zips.txt).
+// Only the ZIP's centre point goes to the OpenStreetMap routing service, which answers with times and miles to every mountain.
+// Each point is the road at the resort's base.
+const AT={beavercreek:[39.6045,-106.5165],bigboulder:[41.0512,-75.5934],breckenridge:[39.4817,-106.046],hunter:[42.2053,-74.2093],jackfrost:[41.1112,-75.6603],keystone:[39.6065,-105.9423],mountsnow:[42.9701,-72.8954],okemo:[43.4018,-72.717],stowe:[44.5298,-72.78],vail:[39.6403,-106.374],bolton:[44.4213,-72.8497],burke:[44.5945,-71.9085],cannon:[44.1778,-71.702],greekpeak:[42.5084,-76.145],jay:[44.9375,-72.5041],loveland:[39.68,-105.8979],magic:[43.2018,-72.7734],montage:[41.3503,-75.6642],saddleback:[44.9462,-70.5385],shawnee:[41.0368,-75.0903],bigbear:[41.5232,-75.0238],smuggs:[44.5888,-72.7868],waterville:[43.9622,-71.5207],belleayre:[42.1443,-74.4983],gore:[43.6802,-73.9911],whiteface:[44.3536,-73.8614]};
+const ROUTERS=['https://routing.openstreetmap.de/routed-car','https://router.project-osrm.org'];
+async function drives(at){ // {id: [minutes, miles]}
+ const ids=Object.keys(AT),pts=[at,...ids.map(i=>AT[i])].map(p=>p[1]+','+p[0]).join(';');
+ for(const u of ROUTERS)try{const r=await fetch(`${u}/table/v1/driving/${pts}?sources=0&annotations=duration,distance`,{signal:AbortSignal.timeout(12000)}),j=await r.json();if(j.code!=='Ok')throw 0;const out={};ids.forEach((i,k)=>{const t=j.durations[0][k+1],d=j.distances[0][k+1];if(t!=null&&d!=null)out[i]=[Math.round(t/60),Math.round(d/1609.34)]});if(Object.keys(out).length===ids.length)return out}catch{}
+}
 let home=null,near=store.get('ski-sort')!=='pass';try{home=JSON.parse(store.get('ski-home'))}catch{}
 const miles=i=>{const r=Math.PI/180,[a,b]=home.at,[c,d]=AT[i],h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return Math.round(7918*Math.asin(Math.sqrt(h)))};
 async function setHome(zip){
  const say=t=>{const e=$('#ziperr');if(e)e.textContent=t};if(!/^\d{5}$/.test(zip))return say('Enter a 5-digit ZIP code.');say('Looking it up…');
  let t;try{t=await fetch('zips.txt').then(r=>{if(!r.ok)throw 0;return r.text()})}catch{return say('The ZIP list did not load. Check your connection and try again.')}
  const m=t.match(new RegExp('^'+zip+' (\\S+) (\\S+)$','m'));if(!m)return say('That ZIP code was not found. Try one nearby.');
- home={zip,at:[+m[1],+m[2]]};store.set('ski-home',JSON.stringify(home));near=true;store.set('ski-sort','near');resorts();
+ say('Getting drive times…');const at=[+m[1],+m[2]];home={zip,at,drive:await drives(at)};store.set('ski-home',JSON.stringify(home));near=true;store.set('ski-sort','near');resorts();
 }
+let asked=false;
+const far=i=>home.drive?home.drive[i][0]:miles(i),mins=t=>t<60?t+' min':t<600?`${t/60|0} hr${t%60?` ${t%60} min`:''}`:Math.round(t/60)+' hr';
 function resorts(ask){
- const row=(i,tag)=>{const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0,sub=[tag&&R[i][1],home&&miles(i)+' mi'].filter(Boolean).join(' · ');return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'No report':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open${badge(i)}`:soon(s)?`${soon(s).trails} expected`:'None open'}</em>${sub?`<em class="far">${sub}</em>`:''}<i style="--w:${n?100*o/n:0}%"></i></button>`};
+ if(home&&!home.drive&&!asked){asked=true;const h=home;drives(h.at).then(d=>{if(d&&home===h){h.drive=d;store.set('ski-home',JSON.stringify(h));if(!$('#resorts').hidden&&!$('#zipform'))resorts()}})}
+ const row=(i,tag)=>{const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0,sub=[tag&&R[i][1],home&&(home.drive?mins(home.drive[i][0])+' drive':''),home&&(home.drive?home.drive[i][1]:miles(i))+' mi'].filter(Boolean).join(' · ');return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'No report':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open${badge(i)}`:soon(s)?`${soon(s).trails} expected`:'None open'}</em>${sub?`<em class="far">${sub}</em>`:''}<i style="--w:${n?100*o/n:0}%"></i></button>`};
  const group=(name,ids,tag)=>ids.length?`<h2>${name} <small>${ids.length} mountains</small></h2>`+ids.map(i=>row(i,tag)).join(''):'';
- const all=Object.keys(R),sorted=home?[...all].sort((a,b)=>miles(a)-miles(b)):all,co=i=>R[i][2]==='CO';
- const top=home&&!ask?`<div class="where"><div class="seg two" role="group" aria-label="Sort"><button data-sort="near" aria-pressed="${near}">Closest first</button><button data-sort="pass" aria-pressed="${!near}">By pass</button></div><p>Straight-line miles from ${home.zip} <button data-ask>Change</button></p></div>`
-  :`<form class="where" id="zipform"><label for="zip">See the closest mountains first</label><div><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" value="${ask&&home?home.zip:''}"><button>Sort</button></div><p id="ziperr" role="status">Saved only in this browser.</p></form>`;
- $('#resorts').innerHTML=top+(home&&near?group('Closest to you',sorted.filter(i=>!co(i)),true)+group('Colorado',sorted.filter(co),true):['Epic','Indy','Ski3'].map(p=>group(p,all.filter(i=>R[i][1]===p))).join(''));
+ const all=Object.keys(R),sorted=home?[...all].sort((a,b)=>far(a)-far(b)):all,co=i=>R[i][2]==='CO';
+ const top=home&&!ask?`<div class="where"><div class="seg two" role="group" aria-label="Sort"><button data-sort="near" aria-pressed="${near}">Shortest drive</button><button data-sort="pass" aria-pressed="${!near}">By pass</button></div><p>${home.drive?`Driving from ${home.zip}, without traffic`:`Drive times did not load. Straight-line miles from ${home.zip}`} <button data-ask>Change</button></p></div>`
+  :`<form class="where" id="zipform"><label for="zip">See the shortest drives first</label><div><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" value="${ask&&home?home.zip:''}"><button>Sort</button></div><p id="ziperr" role="status">Your ZIP code is saved only in this browser. Its center point goes to OpenStreetMap’s routing service to get drive times.</p></form>`;
+ $('#resorts').innerHTML=top+(home&&near?group(home.drive?'Shortest drive':'Closest to you',sorted.filter(i=>!co(i)),true)+group('Colorado',sorted.filter(co),true):['Epic','Indy','Ski3'].map(p=>group(p,all.filter(i=>R[i][1]===p))).join(''));
  if(ask)$('#zip').focus();
 }
 function toggle(open){$('#resorts').hidden=!open;for(const e of['#sum','.tools','#list'])$(e).hidden=open;$('#pick').setAttribute('aria-expanded',open);$('#pick span').textContent=open?'Back to map':'All mountains';if(open)resorts()}

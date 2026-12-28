@@ -39,9 +39,11 @@ If one of these sites ever shows a block or a human check in the browser, leave 
 
 When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic reports; mountains without them show fewer names until you zoom.
 
-## Closest mountains
+## Shortest drives
 
-The mountain list asks for a ZIP code and sorts by straight-line distance, with Colorado in its own group. The ZIP code is saved only in the visitor's browser and is never sent anywhere: `site/zips.txt` holds the ZIP positions. Don't put a home address in this repository, because it is public. ZIP positions come from the [zipcodes](https://github.com/davglass/zipcodes) package, Copyright (c) 2007 Dav Glass, BSD license.
+The mountain list asks for a ZIP code and sorts by drive time, with Colorado in its own group. The ZIP code is saved only in the visitor's browser and looked up in `site/zips.txt`. The browser then sends the ZIP's center point (never an address) to the public OpenStreetMap routing service at routing.openstreetmap.de, with router.project-osrm.org as a backup, and saves the answer. Times don't include traffic. If neither service answers, the list uses straight-line miles.
+
+Don't put a home address in this repository, because it is public. ZIP positions come from the [zipcodes](https://github.com/davglass/zipcodes) package, Copyright (c) 2007 Dav Glass, BSD license.
 
 ## Groomed trails
 
