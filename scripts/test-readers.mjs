@@ -18,3 +18,12 @@ t('bigbear', '<p>Welcome</p><table><tr><th>Snowbird</th><td>Open</td></tr><tr><t
 t('montage', '<table><tr><td></td><td>TRAIL</td><td>STATUS</td><td>GROOMED</td></tr><tr><td></td><td>Smoke</td><td>Open</td><td></td></tr><tr><td></td><td>LIFT</td><td>STATUS</td></tr><tr><td></td><td>Shuttle</td><td>Closed</td></tr></table>', ['Smoke:open'], ['Shuttle:closed']);
 t('shawnee', { addtl: { trails: { easy: { a: { friendly: 'Meadows', open: true } } }, lifts: { b: { friendly: 'B. Arrowhead - Quad', open: false } }, last_updated: '' } }, ['Meadows:open'], ['B. Arrowhead - Quad:closed']);
 t('saddleback', { data: { respTimestamp: '', lifts: { a: { id: 1, name: 'Sandy', type: 'SKI_LIFT', openingStatus: 'FORECAST' } }, x: [{ id: 2, name: 'Blue Devil', type: 'TRAIL', openingStatus: 'OPEN' }, { id: 3, name: 'The Pub', type: 'RESTAURANT', openingStatus: 'OPEN' }] } }, ['Blue Devil:open'], ['Sandy:hold']);
+// Trails added and removed between report days
+import { track } from './changes.mjs';
+const rep = (day, ...open) => ({ day, trails: ['A', 'B', 'C', 'D'].map(n => [n, open.includes(n) ? 1 : 0, 0]) }), at = (d, h) => Date.parse(`2026-12-${d}T${h}:00-05:00`);
+let g = track(undefined, rep('2026-12-28', 'A', 'B', 'C'), at(28, '10:00'));
+g = track(g, rep('2026-12-28'), at(28, '18:00')); g = track(g, rep('2026-12-28', 'A', 'B'), at(28, '17:00')); assert.deepEqual(g.open, ['A', 'B', 'C']); // closing for the night
+g = track(g, rep('2026-12-29', 'A'), at(29, '07:00')); assert.equal(g.day, '2026-12-28'); // list not filled in yet
+g = track(g, rep('2026-12-29', 'A', 'B', 'D'), at(29, '10:00')); assert.deepEqual([g.open, g.prev, g.prevDay], [['A', 'B', 'D'], ['A', 'B', 'C'], '2026-12-28']);
+g = track(g, rep('2026-12-29', 'A', 'D'), at(29, '13:00')); assert.deepEqual([g.open, g.prev], [['A', 'D'], ['A', 'B', 'C']]);
+assert.equal(track(g, rep('2026-12-28', 'B'), at(29, '14:00')), g); console.log('ok changes');

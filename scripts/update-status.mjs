@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { parseHTML } from 'linkedom';
 import { READERS } from './readers.mjs';
 import { RESORTS } from './resorts.mjs';
+import { track } from './changes.mjs';
 
 const OUT = new URL('../site/status.json', import.meta.url);
 const FEED = 'https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data/';
@@ -41,7 +42,7 @@ export async function read(id) {
 
 if (process.argv[1]?.endsWith('update-status.mjs')) {
   const old = await readFile(OUT, 'utf8').then(JSON.parse, () => ({ resorts: {} }));
-  const out = { resorts: { ...old.resorts } }, failed = [];
+  const out = { resorts: { ...old.resorts }, days: { ...old.days } }, failed = [];
   await Promise.all(Object.keys(RESORTS).map(async id => {
     if (DAILY.includes(id)) {
       const r = await readFile(new URL(`../reports/${id}.json`, import.meta.url), 'utf8').then(JSON.parse, () => null);
@@ -59,6 +60,7 @@ if (process.argv[1]?.endsWith('update-status.mjs')) {
       if (out.resorts[id]) out.resorts[id] = { ...out.resorts[id], stuck: /HTTP 40[13]/.test(e.message) ? 'refused' : 'error' };
       failed.push(id); console.log('FAIL', id, e.message); }
   }));
+  for (const id in out.resorts) { const d = track(out.days[id], out.resorts[id]); if (d) out.days[id] = d; }
   await writeFile(OUT, JSON.stringify(out));
   if (failed.length) console.log('Kept the previous report for: ' + failed.join(', '));
   if (failed.length === Object.keys(RESORTS).length - DAILY.length) process.exit(1);

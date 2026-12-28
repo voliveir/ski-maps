@@ -35,6 +35,10 @@ Whiteface and Gore also say how many trails and lifts they expect to open. The s
 
 If one of these sites ever shows a block or a human check in the browser, leave it alone and use the official report.
 
+## Trails added and removed
+
+Each update compares a mountain's open trails with its previous report day and saves both lists under `days` in `site/status.json` (`scripts/changes.mjs`). A mountain that marks everything closed overnight is not counted as removing trails.
+
 ## When a mountain stops updating
 
 The page keeps the last good report and shows its date. The log lists the mountain as `FAIL`. Usually the resort changed its web page, and the fix is in that resort's entry in `scripts/readers.mjs`.
