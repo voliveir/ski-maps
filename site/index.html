@@ -42,6 +42,8 @@ aside{display:flex;flex-direction:column;height:100%;overflow:hidden;border-inli
 .r:hover,.r[aria-current=true]{background:var(--soft)}
 .r b{font-size:17px}.r em{font-style:normal;font-size:14px;color:var(--dim);align-self:center}
 .r i{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.r i::before{content:"";display:block;height:100%;width:var(--w);background:var(--g);border-radius:3px}
+.r .far{grid-column:1/-1;margin-top:-2px}
+.where{padding:12px 18px 8px;display:block}.where label{font-weight:700;font-size:15px;display:block;margin-bottom:6px}.where form,.where>div{display:flex;gap:8px}.where .two{display:grid;grid-template-columns:1fr 1fr;gap:0}.where input{flex:1;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:4px 12px 0;font-size:16px}.where form button,form.where>div button{height:44px;border:0;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:700;padding:4px 18px 0}.where p{margin:6px 0 0;font-size:14px;color:var(--dim)}.where p button{border:0;background:none;padding:6px 4px;text-decoration:underline;color:var(--ink)}
 .empty{padding:18px;color:var(--dim)}
 main{position:relative;height:100%;background:linear-gradient(#a9cde2,#dcebf2 45%,#f4f8fa);overflow:hidden}
 #gl,#map{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -117,9 +119,24 @@ function changes(){
 const badge=i=>{const c=change(i);if(!c)return'';const f=(a,b)=>[a&&'+'+a,b&&'−'+b].filter(Boolean).join(' '),t=f(c.add.length,c.gone.length),l=f(c.liftAdd.length,c.liftGone.length);return(t?' · '+t:'')+(l?' · '+l+' lift'+(c.liftAdd.length+c.liftGone.length>1?'s':''):'')};
 const count=(a)=>a.filter(t=>t[1]===1).length;
 
-function resorts(){
- const now=['Epic','Indy','Ski3'].map(p=>{const ids=Object.keys(R).filter(i=>R[i][1]===p);return `<h2>${p} <small>${ids.length} mountains</small></h2>`+ids.map(i=>{const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0;return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'No report':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open${badge(i)}`:soon(s)?`${soon(s).trails} expected`:'None open'}</em><i style="--w:${n?100*o/n:0}%"></i></button>`}).join('')}).join('');
- $('#resorts').innerHTML=now;
+// Distance from your ZIP code. The ZIP stays in this browser; the site looks it up in its own list (zips.txt).
+const AT={beavercreek:[39.6,-106.52],bigboulder:[41.05,-75.6],breckenridge:[39.48,-106.07],hunter:[42.2,-74.23],jackfrost:[41.11,-75.65],keystone:[39.6,-105.95],mountsnow:[42.96,-72.92],okemo:[43.4,-72.72],stowe:[44.53,-72.78],vail:[39.64,-106.37],bolton:[44.42,-72.85],burke:[44.57,-71.89],cannon:[44.16,-71.7],greekpeak:[42.51,-76.15],jay:[44.94,-72.5],loveland:[39.68,-105.9],magic:[43.2,-72.77],montage:[41.35,-75.66],saddleback:[44.94,-70.5],shawnee:[41.04,-75.08],bigbear:[41.54,-75.02],smuggs:[44.59,-72.79],waterville:[43.97,-71.53],belleayre:[42.13,-74.51],gore:[43.67,-74.01],whiteface:[44.37,-73.9]};
+let home=null,near=store.get('ski-sort')!=='pass';try{home=JSON.parse(store.get('ski-home'))}catch{}
+const miles=i=>{const r=Math.PI/180,[a,b]=home.at,[c,d]=AT[i],h=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return Math.round(7918*Math.asin(Math.sqrt(h)))};
+async function setHome(zip){
+ const say=t=>{const e=$('#ziperr');if(e)e.textContent=t};if(!/^\d{5}$/.test(zip))return say('Enter a 5-digit ZIP code.');say('Looking it up…');
+ let t;try{t=await fetch('zips.txt').then(r=>{if(!r.ok)throw 0;return r.text()})}catch{return say('The ZIP list did not load. Check your connection and try again.')}
+ const m=t.match(new RegExp('^'+zip+' (\\S+) (\\S+)$','m'));if(!m)return say('That ZIP code was not found. Try one nearby.');
+ home={zip,at:[+m[1],+m[2]]};store.set('ski-home',JSON.stringify(home));near=true;store.set('ski-sort','near');resorts();
+}
+function resorts(ask){
+ const row=(i,tag)=>{const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0,sub=[tag&&R[i][1],home&&miles(i)+' mi'].filter(Boolean).join(' · ');return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'No report':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open${badge(i)}`:soon(s)?`${soon(s).trails} expected`:'None open'}</em>${sub?`<em class="far">${sub}</em>`:''}<i style="--w:${n?100*o/n:0}%"></i></button>`};
+ const group=(name,ids,tag)=>ids.length?`<h2>${name} <small>${ids.length} mountains</small></h2>`+ids.map(i=>row(i,tag)).join(''):'';
+ const all=Object.keys(R),sorted=home?[...all].sort((a,b)=>miles(a)-miles(b)):all,co=i=>R[i][2]==='CO';
+ const top=home&&!ask?`<div class="where"><div class="seg two" role="group" aria-label="Sort"><button data-sort="near" aria-pressed="${near}">Closest first</button><button data-sort="pass" aria-pressed="${!near}">By pass</button></div><p>Straight-line miles from ${home.zip} <button data-ask>Change</button></p></div>`
+  :`<form class="where" id="zipform"><label for="zip">See the closest mountains first</label><div><input id="zip" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Your ZIP code" value="${ask&&home?home.zip:''}"><button>Sort</button></div><p id="ziperr" role="status">Saved only in this browser.</p></form>`;
+ $('#resorts').innerHTML=top+(home&&near?group('Closest to you',sorted.filter(i=>!co(i)),true)+group('Colorado',sorted.filter(co),true):['Epic','Indy','Ski3'].map(p=>group(p,all.filter(i=>R[i][1]===p))).join(''));
+ if(ask)$('#zip').focus();
 }
 function toggle(open){$('#resorts').hidden=!open;for(const e of['#sum','.tools','#list'])$(e).hidden=open;$('#pick').setAttribute('aria-expanded',open);$('#pick span').textContent=open?'Back to map':'All mountains';if(open)resorts()}
 
@@ -182,7 +199,8 @@ view3d.onpick=o=>{choose(o);list()};
 $('#in').onclick=()=>view3d.zoom(1.5);$('#out').onclick=()=>view3d.zoom(1/1.5);$('#left').onclick=()=>view3d.turn(-1);$('#right').onclick=()=>view3d.turn(1);$('#fit').onclick=()=>{setArea('');$('#tilt').textContent='Top'};$('#tilt').onclick=e=>{e.target.textContent=view3d.tilt()?'Tilt':'Top'};
 $('#card').onclick=e=>{if(e.target.closest('button')){choose(null);list()}};
 $('#pick').onclick=()=>toggle($('#resorts').hidden);
-$('#resorts').onclick=e=>{const b=e.target.closest('.r');if(!b)return;$('#q').value='';if(location.hash.slice(1)===b.dataset.id)load(b.dataset.id);else location.hash=b.dataset.id};
+$('#resorts').onsubmit=e=>{e.preventDefault();setHome($('#zip').value.trim())};
+$('#resorts').onclick=e=>{if(e.target.closest('[data-ask]'))return resorts(true);const o=e.target.closest('[data-sort]');if(o){near=o.dataset.sort==='near';store.set('ski-sort',o.dataset.sort);return resorts()}const b=e.target.closest('.r');if(!b)return;$('#q').value='';if(location.hash.slice(1)===b.dataset.id)load(b.dataset.id);else location.hash=b.dataset.id};
 $('#list').onclick=e=>{const b=e.target.closest('.row');if(!b)return;const r=(b.dataset.src==='l'?liftRows:rows)[b.dataset.k];$('#list .on')?.classList.remove('on');b.classList.add('on');if(r.o){choose(r.o);view3d.fly(r.o)}else choose(null)};
 $('.seg').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;store.set('ski-view',v);view3d.mode(v);list()}};
 $('#q').oninput=list;

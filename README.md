@@ -39,6 +39,10 @@ If one of these sites ever shows a block or a human check in the browser, leave 
 
 When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic reports; mountains without them show fewer names until you zoom.
 
+## Closest mountains
+
+The mountain list asks for a ZIP code and sorts by straight-line distance, with Colorado in its own group. The ZIP code is saved only in the visitor's browser and is never sent anywhere: `site/zips.txt` holds the ZIP positions. Don't put a home address in this repository, because it is public. ZIP positions come from the [zipcodes](https://github.com/davglass/zipcodes) package, Copyright (c) 2007 Dav Glass, BSD license.
+
 ## Groomed trails
 
 On the map a solid line is groomed and a hollow line is open but not groomed; the list uses solid and hollow symbols. Dashes mean partly open. If a report lists no groomed trails at all, nothing is marked as not groomed.
