@@ -19,9 +19,9 @@ Needs Node 22 or newer.
     npm run update     # fetch today's status
     npm start          # open the address it prints
 
-## Mountains that update once a day
+## Mountains that update twice a day
 
-Smugglers' Notch, Belleayre, Gore and Whiteface turn away GitHub's servers (`HTTP 403`), though their robots.txt allows automated visits. They are read once a day in a normal browser instead:
+Smugglers' Notch, Belleayre, Gore and Whiteface turn away GitHub's servers (`HTTP 403`), though their robots.txt allows automated visits. They are read twice a day in a normal browser instead, before the lifts open and after they close:
 
 1. Open each report page and run `scripts/browser-read.js` in it:
    - https://www.smuggs.com/conditions/winter-report/
@@ -30,6 +30,8 @@ Smugglers' Notch, Belleayre, Gore and Whiteface turn away GitHub's servers (`HTT
    - https://www.belleayre.com/mountain/conditions/
 2. Save each result to a file and run `node scripts/save-report.mjs <files>`, which writes `reports/<mountain>.json`.
 3. Commit and push. The site updates by itself.
+
+Whiteface and Gore also say how many trails and lifts they expect to open. The site shows that count until 4 PM Eastern on the day it is for. Smugglers' Notch and Belleayre don't give one in their reports.
 
 If one of these sites ever shows a block or a human check in the browser, leave it alone and use the official report.
 

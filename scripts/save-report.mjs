@@ -12,6 +12,14 @@ function when(s) {
   const off = tz => Date.parse(new Date(utc).toLocaleString('en-US', { timeZone: tz }) + ' UTC');
   return new Date(utc + off('UTC') - off('America/New_York')).toISOString();
 }
+// "December 29" is the date nearest to today; the count is kept only for yesterday to two days ahead, and only if it fits the mountain
+function expect(e, trails, lifts) {
+  if (!e || !(e.trails > 0 && e.trails <= trails) || !(e.lifts > 0 && e.lifts <= lifts)) return;
+  const now = Date.now(), y = new Date(now).getUTCFullYear();
+  const t = [y - 1, y, y + 1].map(v => Date.parse(`${e.day}, ${v} 12:00 UTC`)).filter(Boolean).sort((a, b) => Math.abs(a - now) - Math.abs(b - now))[0];
+  if (!t || t < now - 1.5 * 864e5 || t > now + 2.5 * 864e5) return;
+  return { day: new Date(t).toISOString().slice(0, 10), trails: e.trails, lifts: e.lifts };
+}
 const PAGE = { smuggs: 'https://www.smuggs.com/conditions/winter-report/', whiteface: 'https://whiteface.com/mountain/conditions/', gore: 'https://goremountain.com/the-mountain/conditions/', belleayre: 'https://www.belleayre.com/mountain/conditions/' };
 let bad = 0;
 for (const f of process.argv.slice(2)) {
@@ -24,9 +32,9 @@ for (const f of process.argv.slice(2)) {
       const names = [...prev.map(r => r[0]), ...[...open, ...hold].filter(n => !have.has(key(n)))];
       return names.map(n => [n, O.has(key(n)) ? 1 : H.has(key(n)) ? 2 : 0, G.has(key(n)) ? 1 : 0]);
     };
-    const out = { checked: new Date().toISOString(), page: PAGE[s.id], updated: when(s.updated), daily: true, trails: rows(old.trails, s.open, s.hold, s.groomed), lifts: rows(old.lifts, s.liftsOpen, s.liftsHold) };
+    const out = { checked: new Date().toISOString(), page: PAGE[s.id], updated: when(s.updated), daily: true, expected: expect(s.expected, s.trails, s.lifts), trails: rows(old.trails, s.open, s.hold, s.groomed), lifts: rows(old.lifts, s.liftsOpen, s.liftsHold) };
     await writeFile(new URL(`reports/${s.id}.json`, root), JSON.stringify(out));
-    console.log('saved', s.id, `${s.open.length} trails and ${s.liftsOpen.length} lifts open, reported ${out.updated || 'at an unknown time'}`);
+    console.log('saved', s.id, `${s.open.length} trails and ${s.liftsOpen.length} lifts open, reported ${out.updated || 'at an unknown time'}${out.expected ? `, expects ${out.expected.trails} trails and ${out.expected.lifts} lifts on ${out.expected.day}` : ''}`);
   } catch (e) { bad++; console.log('SKIPPED', f, e.message); }
 }
 process.exit(bad ? 1 : 0);

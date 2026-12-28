@@ -8,7 +8,7 @@ import { RESORTS } from './resorts.mjs';
 const OUT = new URL('../site/status.json', import.meta.url);
 const FEED = 'https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data/';
 const UA = { 'user-agent': 'personal-trail-map (updates a private ski map a few times a day)' };
-// These sites turn away GitHub's servers, so they are read once a day in a browser instead (see README).
+// These sites turn away GitHub's servers, so they are read twice a day in a browser instead (see README).
 const DAILY = ['smuggs', 'whiteface', 'gore', 'belleayre'];
 const CODE = { closed: 0, open: 1, hold: 2 };
 

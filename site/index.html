@@ -89,10 +89,13 @@ $('#key').innerHTML=['g','b','k'].map(d=>`<span>${icon(d,COL[d]).replace('viewBo
 
 const when=t=>{const d=new Date(t);return d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
 const age=s=>(Date.now()-Date.parse(s.updated||s.checked))/36e5;
+// What the resort says it will open, until 4 PM Eastern on that day
+const soon=s=>{const e=s.expected;if(!e)return;const p=new Date().toLocaleString('sv',{timeZone:'America/New_York'});return p<e.day+' 16'?e:null};
+const day=d=>new Date(d+'T12:00Z').toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
 const count=(a)=>a.filter(t=>t[1]===1).length;
 
 function resorts(){
- const now=['Epic','Indy','Ski3'].map(p=>{const ids=Object.keys(R).filter(i=>R[i][1]===p);return `<h2>${p} <small>${ids.length} mountains</small></h2>`+ids.map(i=>{const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0;return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'No report':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open`:'None open'}</em><i style="--w:${n?100*o/n:0}%"></i></button>`}).join('')}).join('');
+ const now=['Epic','Indy','Ski3'].map(p=>{const ids=Object.keys(R).filter(i=>R[i][1]===p);return `<h2>${p} <small>${ids.length} mountains</small></h2>`+ids.map(i=>{const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0;return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'No report':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open`:soon(s)?`${soon(s).trails} expected`:'None open'}</em><i style="--w:${n?100*o/n:0}%"></i></button>`}).join('')}).join('');
  $('#resorts').innerHTML=now;
 }
 function toggle(open){$('#resorts').hidden=!open;for(const e of['#sum','.tools','#list'])$(e).hidden=open;$('#pick').setAttribute('aria-expanded',open);$('#pick span').textContent=open?'Back to map':'All mountains';if(open)resorts()}
@@ -101,8 +104,9 @@ function summary(){
  const s=S[id],b=$('#sum');if(!s){b.innerHTML='<p class="old">There is no report for this mountain yet.</p>';return}
  const old=age(s)>30,link=s.page?` <a href="${esc(s.page)}" target="_blank" rel="noopener">Official report</a>`:'';
  b.innerHTML=`<div class="n"><div><b>${count(s.trails)}</b> of ${s.trails.length} trails open</div><div><b>${count(s.lifts)}</b> of ${s.lifts.length} lifts open</div></div>`+
+ (soon(s)?`<p><strong>Expected ${day(s.expected.day)}:</strong> ${s.expected.trails} trails and ${s.expected.lifts} lifts</p>`:'')+
  (s.stuck?`<p class="old">${s.stuck==='refused'?'This list is not updating automatically. It is':'The last automatic check did not work. This list is'} from ${when(s.updated||s.checked)}.${link}</p>`:'')+
- (s.note&&!old?`<p class="old">${esc(s.note)}</p>`:'')+(s.stuck?'':old?`<p class="old">This report is from ${when(s.updated||s.checked)}. Check with the resort before you go.${link}</p>`:`<p>${s.updated?'Reported '+when(s.updated):'Checked '+when(s.checked)}${s.daily?', updated once a day':''}.${link}</p>`);
+ (s.note&&!old?`<p class="old">${esc(s.note)}</p>`:'')+(s.stuck?'':old?`<p class="old">This report is from ${when(s.updated||s.checked)}. Check with the resort before you go.${link}</p>`:`<p>${s.updated?'Reported '+when(s.updated):'Checked '+when(s.checked)}${s.daily?', updated twice a day':''}.${link}</p>`);
 }
 const pts=d=>d.slice(1).split(' ').map(p=>p.split(',').map(Number));
 const plen=p=>{let l=0;for(let i=1;i<p.length;i++)l+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return l};
