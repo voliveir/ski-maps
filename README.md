@@ -1,6 +1,6 @@
 # My ski trail maps
 
-Trail maps with open and closed status for 67 Epic, Indy and Ski3 mountains. 56 of them also show what is open; the rest have a map only.
+Trail maps with open and closed status for 67 Epic, Indy and Ski3 mountains. 57 of them also show what is open; the rest have a map only.
 
 ## Put it online with automatic updates (about 5 minutes)
 
@@ -41,7 +41,7 @@ When more than 40 trails are open, the full view shows area names instead of tra
 
 ## Mountains with a map but no live report
 
-11 mountains have a map but no open-trail report: their row says "Map only" and links to the resort (list `W` in `site/index.html`). Pats Peak, Blue Knob, Middlebury, Tenney and West Mountain turn away automatic visits. Titus, Maple Ski Ridge, Dartmouth, McIntyre, Mont Édouard and Massif du Sud had no trail-by-trail list the updater could read in December 2026. To add a report, give the mountain an entry in `scripts/resorts.mjs` and a reader in `scripts/readers.mjs` (or an Epic feed key).
+10 mountains have a map but no open-trail report: their row says "Map only" and links to the resort (list `W` in `site/index.html`). Pats Peak, Blue Knob, Middlebury, Tenney and West Mountain turn away automatic visits. Titus, Maple Ski Ridge, Dartmouth, McIntyre and Mont Édouard had no trail-by-trail list the updater could read in December 2026. To add a report, give the mountain an entry in `scripts/resorts.mjs` and a reader in `scripts/readers.mjs` (or an Epic feed key).
 
 To add a new mountain, put its OpenSkiMap area in `scripts/build-maps.py`, add it to the workflow **Actions > Build maps**, and list it in `R`, `W` and `AT` in `site/index.html`.
 

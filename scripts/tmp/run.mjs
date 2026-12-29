@@ -1,5 +1,4 @@
-const UA = { 'user-agent': 'personal-trail-map (updates a private ski map a few times a day)' };
-const t = await (await fetch('https://massifdusud.net/fr/ouvertures', { headers: UA })).text();
-const i = t.indexOf('La Familiale'); console.log('@@ row', t.slice(i - 900, i + 900).replace(/<path[^>]*>/g, ''));
-for (const w of ['La mistrale', 'La Familiale']) { const j = t.lastIndexOf(w); console.log('@@ data', j, t.slice(j - 900, j + 900).replace(/\s+/g, ' ')); }
-console.log('@@ keys', JSON.stringify((t.match(/\\"(status|state|open|isOpen|opening|groomed|type)[A-Za-z_]*\\":(\\"[^"\\]*\\"|\w+)/g) || []).reduce((a, x) => (a[x] = (a[x] || 0) + 1, a), {})).slice(0, 1500));
+import { execSync } from 'node:child_process'; import { readFileSync } from 'node:fs';
+const run = c => execSync(c + ' 2>&1 || true', { encoding: 'utf8', maxBuffer: 1e8 }).split('\n').forEach(l => console.log('@@ ' + l));
+run('node scripts/update-status.mjs'); run('V=1 node scripts/check.mjs');
+const S = JSON.parse(readFileSync('site/status.json')), b = Buffer.from(JSON.stringify(S)).toString('base64'); for (let i = 0; i < b.length; i += 8000) console.log('@@S ' + b.slice(i, i + 8000));

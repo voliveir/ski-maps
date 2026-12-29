@@ -54,6 +54,7 @@ export const RESORTS = {
   granby: ["Granby Ranch", 'Indy', 'CO'],
   sunlight: ["Sunlight", 'Indy', 'CO'],
   powderhorn: ["Powderhorn", 'Indy', 'CO'],
+  massif: ["Massif du Sud", 'Indy', 'QC'],
   belleayre: ['Belleayre', 'Ski3', 'NY'],
   gore: ['Gore', 'Ski3', 'NY'],
   whiteface: ['Whiteface', 'Ski3', 'NY'],

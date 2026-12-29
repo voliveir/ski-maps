@@ -266,4 +266,10 @@ export const READERS = {
     }
     return out;
   } },
+  massif: { url: 'https://massifdusud.net/fr/ouvertures', text: true, parse: t => {
+    // The page carries its data as text. Summer bike trails are in the same place, so only the winter part counts.
+    const w = t.replace(/\\"/g, '"').split('"seasonType":').find(p => p.startsWith('"winter"')) || '', trails = [];
+    for (const k of w.split(/"slopeList":/).slice(1)) for (const m of k.matchAll(/"groomed":(true|false),"open":(true|false),"info":\{"name":"([^"]+)"/g)) trails.push([clean(m[3]).replace(/ \(\w+\)$/, ''), m[2] === 'true' ? 'open' : 'closed', m[1] === 'true']);
+    return { trails, lifts: [] };
+  } },
 };
