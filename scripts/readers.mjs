@@ -272,6 +272,24 @@ export const READERS = {
     for (const s of all(d, '.area-section')) for (const r of all(s, '.trail-row')) if (r.getAttribute('data-type') === 'alpine_trail') trails.push([clean(r.querySelector('.trail-name').textContent), state(r.getAttribute('data-trail-status')), /feature::groomed/.test(r.getAttribute('data-filter-values')), g[r.getAttribute('data-difficulty')] || '', clean(s.querySelector('h2')?.textContent)]);
     return { trails, lifts: all(d, '.lift-row').map(r => { const n = r.querySelector('.lift-name').cloneNode(true); all(n, 'svg, .lift-type').forEach(x => x.remove()); return [clean(n.textContent), state(r.getAttribute('data-lift-status'))]; }) };
   } },
+  camelback: { url: 'https://conditions.camelbackresort.com/conditions/', parse: d => {
+    const out = snowReport(d), held = all(d, '.SnowReport-Lift').map(e => all(e, '.SnowReport-sr-label').some(l => /on hold/i.test(l.textContent)));
+    out.lifts = out.lifts.map(([n, s, g], i) => [n, held[i] ? 'hold' : s, g]).filter(l => !/tubing/i.test(l[0])); // a lift can say both "Open" and "On Hold"
+    const u = clean(d.body.textContent).match(/Updated:\s*(\d+):(\d\d)\s*([ap])m,\s*([A-Z]+ \d+, \d{4})/i), day = u && new Date(u[4] + ' 12:00 UTC');
+    if (u && !isNaN(day)) out.updated = eastern(`${day.toISOString().slice(0, 10)} ${+u[1] % 12 + (/p/i.test(u[3]) ? 12 : 0)}:${u[2]}`);
+    return out;
+  } },
+  plattekill: { url: 'https://plattekill.com/on-the-trail/', parse: d => {
+    // One table holds everything: a heading row starts each part, and "MG" in the surface column means machine groomed.
+    const out = { trails: [], lifts: [] }; let k;
+    for (const r of all(d, 'table.tablepress tr')) {
+      const c = [...r.children].map(x => clean(x.textContent)), date = c.length === 1 && c[0].match(/^\d+\/\d+\/\d{4}$/);
+      if (date) out.note = `Plattekill’s report is dated ${date[0]}.`;
+      if (c.length < 2) { if (/^(easiest|more difficult|most difficult|experts? only)$/i.test(c[0])) k = 'trails'; else if (/^lifts$/i.test(c[0])) k = 'lifts'; else if (/^snow$/i.test(c[0])) k = ''; }
+      else if (k && /^(open|closed|partial|on hold|hold)/i.test(c[1]) && !/tubing|terrain park/i.test(c[0])) out[k].push([c[0].replace(/^(.*) \((lower|upper)\)$/i, '$2 $1'), st(c[1]), /\bMG/.test(c[2])]);
+    }
+    return out;
+  } },
   tenney: { url: 'https://skitenney.propapps.io/snow-report/', page: 'https://skitenney.com/snow-report/', parse: d => {
     const out = snowReport(d), text = clean(d.body.textContent), date = t => { const x = new Date(t + ' 12:00 UTC'); return isNaN(x) ? '' : x.toISOString().slice(0, 10); };
     out.trails = out.trails.filter(t => !/uphill/i.test(t[0]));

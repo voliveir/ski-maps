@@ -2,6 +2,8 @@
 globalThis.SkiMatch = (() => {
   const ALIAS = { // map name -> report name, per resort, for pairs that no rule can guess
     killington: { 'Skyeship Express Gondola Stage 1': 'Skyeship Express Gondola Stage I', 'Skyeship Express Gondola Stage 2': 'Skyeship Express Gondola Stage II', 'Snowdon Triple': 'Snowdon Quad', 'Learn To Snowboard Carpet': 'Learn To Carpet', 'Snowplay Carpet I': 'Progression Carpet I', 'Learn To Ski And Ride Area': 'Learn-to-Ski & Snowboard Area', 'Treezy Zone': 'Treezy' },
+    camelback: { Bactrain: 'Bactrian' },
+    plattekill: { 'Cat Track, Lower Ridge Run': 'Cat Track', Twist: 'Upper Twist', 'Ridge Run': 'Upper Ridge Run', Northface: 'Upper Northface', Plunge: 'Upper Plunge' },
     middlebury: { 'Magic Carpet': 'Disco Carpet' },
     titus: { 'Sugar Lou': 'Sweet Sugar Lou', 'Tussyville Express': 'Titusville Express', 'Teddy\'s Magic Carpet': 'Magic carpet' },
     blueknob: { 'Terrain Park': 'Playground' },
