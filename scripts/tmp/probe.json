@@ -1,0 +1,1623 @@
+{
+ "berkshireeast": {
+  "home": [
+   200,
+   "https://www.berkshireeast.com/",
+   90560,
+   null
+  ],
+  "robots": "# eg the Disallow rule for the /administrator/ folder MUST | # Disallow: /joomla/administrator/ | User-agent: * | Disallow: /administrator/ | Disallow: /api/ | Disallow: /bin/ | Disallow: /cache/ | Disallow: /cli/ | Disallow: /includes/ | Disallow: /installation/ | Disallow: /language/ | Disallow: /layouts/ | Disallow: /libraries/ | Disallow: /logs/ | Disallow: /tmp/",
+  "pages": [
+   [
+    "WEB CAMS",
+    "https://www.berkshireeast.com/winter/mountain-conditions",
+    200,
+    109950,
+    "open:6",
+    "closed:1",
+    "attr:2",
+    "/images/webcam/ezmark/3d/?embed=1&list=0 https://api.leadconnectorhq.com/widget/form/VTR8vlJAZMzvgf5RCGAf",
+    "https://berkshireeastelevateb2c.b2clogin.com/berkshireeastelevateb2c.onmicrosoft.com/b2c_1a_signup_signin/oauth2/v2.0/authorize?client_id=87624c55-e1b0-4579-a95f-b939f4d66e1b&amp;scope=https%3A%2F%2Fberkshireeastelevateb2c.onmicrosoft.com%2F89ceefb2-139b-47ec-9121-28a5d9fe9342%2FApi.ReadWrite%20openid%20profile%20offline_access&amp;redirect_uri=https%3A%2F%2Fberkshireeast-ecom.intouchelevate.com%2Fauthentication%2Flogin-callback&amp;client-request-id=5174e99a-d0dd-4984-a94e-74e24c74d8bd&amp;resp"
+   ],
+   [
+    "Lift Tickets",
+    "https://www.berkshireeast.com/winter/lift-tickets",
+    200,
+    90985,
+    "open:5",
+    "closed:0",
+    "attr:3",
+    "https://api.leadconnectorhq.com/widget/form/VTR8vlJAZMzvgf5RCGAf",
+    "https://berkshireeastelevateb2c.b2clogin.com/berkshireeastelevateb2c.onmicrosoft.com/b2c_1a_signup_signin/oauth2/v2.0/authorize?client_id=87624c55-e1b0-4579-a95f-b939f4d66e1b&amp;scope=https%3A%2F%2Fberkshireeastelevateb2c.onmicrosoft.com%2F89ceefb2-139b-47ec-9121-28a5d9fe9342%2FApi.ReadWrite%20openid%20profile%20offline_access&amp;redirect_uri=https%3A%2F%2Fberkshireeast-ecom.intouchelevate.com%2Fauthentication%2Flogin-callback&amp;client-request-id=5174e99a-d0dd-4984-a94e-74e24c74d8bd&amp;resp"
+   ],
+   [
+    "TRAIL MAP",
+    "https://www.berkshireeast.com/plan/trail-maps",
+    200,
+    47027,
+    "open:0",
+    "closed:0",
+    "attr:3",
+    "/images/webcam/ezmark/3d/?embed=1&list=0 https://api.leadconnectorhq.com/widget/form/VTR8vlJAZMzvgf5RCGAf",
+    "https://berkshireeastelevateb2c.b2clogin.com/berkshireeastelevateb2c.onmicrosoft.com/b2c_1a_signup_signin/oauth2/v2.0/authorize?client_id=87624c55-e1b0-4579-a95f-b939f4d66e1b&amp;scope=https%3A%2F%2Fberkshireeastelevateb2c.onmicrosoft.com%2F89ceefb2-139b-47ec-9121-28a5d9fe9342%2FApi.ReadWrite%20openid%20profile%20offline_access&amp;redirect_uri=https%3A%2F%2Fberkshireeast-ecom.intouchelevate.com%2Fauthentication%2Flogin-callback&amp;client-request-id=5174e99a-d0dd-4984-a94e-74e24c74d8bd&amp;resp"
+   ],
+   [
+    "LIFT TICKETS",
+    "https://berkshireeast-ecom.intouchelevate.com/?product-set=winter%20lift%20tickets",
+    200,
+    961101,
+    "open:1",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://berkshireeast-ecom.intouchelevate.com/api/guest/images/251014-1625-0336-wn0xsdwk0000S7/251014-1625-0337-wn0xsdwk0000S7/xhbcabaab41.png?h=16 https://berkshireeast-ecom.intouchelevate.com/api/guest/images/251014-1625-0336-wn0xsdwk0000S7/251014-1625-0337-wn0xsdwk0000S7/xhbcabaab41.png?h=32 https://berkshireeast-ecom.intouchelevate.com/api/guest/images/251014-1625-0336-wn0xsdwk0000S7/251014-1625-0337-wn0xsdwk0000S7/xhbcabaab41.png?h=180 https://berkshireeast-ecom.intouchelevate.com/api/guest"
+   ],
+   [
+    "Lift Tickets",
+    "https://berkshireeast.com/winter/lift-tickets",
+    200,
+    90965,
+    "open:5",
+    "closed:0",
+    "attr:3",
+    "https://api.leadconnectorhq.com/widget/form/VTR8vlJAZMzvgf5RCGAf",
+    "https://berkshireeastelevateb2c.b2clogin.com/berkshireeastelevateb2c.onmicrosoft.com/b2c_1a_signup_signin/oauth2/v2.0/authorize?client_id=87624c55-e1b0-4579-a95f-b939f4d66e1b&amp;scope=https%3A%2F%2Fberkshireeastelevateb2c.onmicrosoft.com%2F89ceefb2-139b-47ec-9121-28a5d9fe9342%2FApi.ReadWrite%20openid%20profile%20offline_access&amp;redirect_uri=https%3A%2F%2Fberkshireeast-ecom.intouchelevate.com%2Fauthentication%2Flogin-callback&amp;client-request-id=5174e99a-d0dd-4984-a94e-74e24c74d8bd&amp;resp"
+   ],
+   [
+    "How many lifts does Berkshire East have?",
+    "https://www.berkshireeast.com/",
+    200,
+    90560,
+    "open:0",
+    "closed:0",
+    "attr:2",
+    "https://api.leadconnectorhq.com/widget/form/VTR8vlJAZMzvgf5RCGAf",
+    "https://berkshireeastelevateb2c.b2clogin.com/berkshireeastelevateb2c.onmicrosoft.com/b2c_1a_signup_signin/oauth2/v2.0/authorize?client_id=87624c55-e1b0-4579-a95f-b939f4d66e1b&amp;scope=https%3A%2F%2Fberkshireeastelevateb2c.onmicrosoft.com%2F89ceefb2-139b-47ec-9121-28a5d9fe9342%2FApi.ReadWrite%20openid%20profile%20offline_access&amp;redirect_uri=https%3A%2F%2Fberkshireeast-ecom.intouchelevate.com%2Fauthentication%2Flogin-callback&amp;client-request-id=5174e99a-d0dd-4984-a94e-74e24c74d8bd&amp;resp"
+   ],
+   [
+    "Terms & Conditions",
+    "https://www.berkshireeast.com/?view=article&id=54:privacy-policy/",
+    200,
+    71132,
+    "open:0",
+    "closed:0",
+    "attr:2",
+    "https://api.leadconnectorhq.com/widget/form/VTR8vlJAZMzvgf5RCGAf",
+    "https://berkshireeastelevateb2c.b2clogin.com/berkshireeastelevateb2c.onmicrosoft.com/b2c_1a_signup_signin/oauth2/v2.0/authorize?client_id=87624c55-e1b0-4579-a95f-b939f4d66e1b&amp;scope=https%3A%2F%2Fberkshireeastelevateb2c.onmicrosoft.com%2F89ceefb2-139b-47ec-9121-28a5d9fe9342%2FApi.ReadWrite%20openid%20profile%20offline_access&amp;redirect_uri=https%3A%2F%2Fberkshireeast-ecom.intouchelevate.com%2Fauthentication%2Flogin-callback&amp;client-request-id=5174e99a-d0dd-4984-a94e-74e24c74d8bd&amp;resp"
+   ]
+  ]
+ },
+ "ragged": {
+  "home": [
+   200,
+   "https://www.raggedmountainresort.com/",
+   130109,
+   null
+  ],
+  "robots": "Crawl-delay: 10 | User-agent: * | Disallow:",
+  "pages": [
+   [
+    "Trail Maps",
+    "https://www.raggedmountainresort.com/mountain-report-cams/",
+    200,
+    151751,
+    "open:6",
+    "closed:3",
+    "attr:64",
+    "about:blank https://api.wetmet.net/widgets/stream/frame.php?uid=7dc1cb45d929cdd28e605666a9315cbc https://api.wetmet.net/widgets/stream/frame.php?uid=1e039d71ff08195e4052b01859843890",
+    "https://www.raggedmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.raggedmountainresort.com%2Fmountain-report-cams%2F https://www.raggedmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.raggedmountainresort.com%2Fmountain-report-cams%2F&#038;format=xml https://www.raggedmountainresort.com/wp-json/ https://www.raggedmountainresort.com/wp-json/wp/v2/pages/2226 https://api.wetmet.net/widgets/stream/frame.php?uid=7dc1cb45d929cdd28e605666a9315cbc"
+   ],
+   [
+    "Lift Tickets & Season Passes",
+    "https://www.raggedmountainresort.com/all-tickets/",
+    200,
+    112659,
+    "open:3",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://www.raggedmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.raggedmountainresort.com%2Fall-tickets%2F https://www.raggedmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.raggedmountainresort.com%2Fall-tickets%2F&#038;format=xml https://www.raggedmountainresort.com/wp-json/ https://www.raggedmountainresort.com/wp-json/wp/v2/pages/758"
+   ]
+  ]
+ },
+ "saskadena": {
+  "home": [
+   200,
+   "https://www.saskadenasix.com/",
+   59744,
+   null
+  ],
+  "robots": "# This file is to prevent the crawling and indexing of certain parts | # of your site by web crawlers and spiders run by sites like Yahoo! | User-agent: * | Disallow: /core/ | Disallow: /profiles/ | Disallow: /README.md | Disallow: /composer/Metapackage/README.txt | Disallow: /composer/Plugin/ProjectMessage/README.md | Disallow: /composer/Plugin/Scaffold/README.md | Disallow: /composer/Plugin/VendorHardening/README.txt | Disallow: /composer/Template/README.txt | Disallow: /modules/README.txt | Disallow: /sites/README.txt | Disallow: /themes/README.txt | Disallow: /admin/ | Disallow: /comment/reply/ | Disallow: /filter/tips | Disallow: /node/add/ | Disallow: /search/ | Disallow: /search? | Di",
+  "pages": [
+   [
+    "Learn More",
+    "https://www.saskadenasix.com/the-mountain/mountain-info",
+    200,
+    74749,
+    "open:2",
+    "closed:0",
+    "attr:1",
+    "",
+    ""
+   ],
+   [
+    "Conditions",
+    "https://www.saskadenasix.com/winter/conditions",
+    200,
+    64206,
+    "open:10",
+    "closed:30",
+    "attr:34",
+    "",
+    ""
+   ],
+   [
+    "Explore winter",
+    "https://www.saskadenasix.com/winter/lift-tickets-passes",
+    200,
+    72135,
+    "open:1",
+    "closed:0",
+    "attr:0",
+    "",
+    ""
+   ],
+   [
+    "Lift Tickets",
+    "https://shop.saskadenasix.com/en/catalogue/category/2000-saskadena-six-lift-tickets_15/",
+    200,
+    38747,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    ""
+   ]
+  ]
+ },
+ "titus": {
+  "home": [
+   200,
+   "https://www.titusmountain.com/",
+   862224,
+   null
+  ],
+  "robots": "User-agent: * | Disallow: *?lightbox= | User-agent: AdsBot-Google-Mobile | User-agent: AdsBot-Google | Disallow: /_partials* | Disallow: /pro-gallery-webapp/v1/galleries/* | User-agent: PetalBot | Disallow: / | # Crawl delay for overly enthusiastic bots | User-agent: dotbot | Crawl-delay: 10 | User-agent: AhrefsBot | Crawl-delay: 10",
+  "pages": [
+   [
+    "Lift Tickets",
+    "https://titusmountain.theonlysky.com/ecomm3/addon-group-dates/view/3a1075d4",
+    403,
+    5574,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    ""
+   ],
+   [
+    "Conditions",
+    "https://www.titusmountain.com/conditions",
+    200,
+    763845,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   [
+    "Trail Map",
+    "https://www.titusmountain.com/trail-map",
+    200,
+    774716,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   [
+    "Terms & Conditions",
+    "https://www.titusmountain.com/termsandconditions",
+    200,
+    768267,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://panorama.wixapps.net/api/v1/bulklog"
+   ]
+  ]
+ },
+ "whaleback": {
+  "home": [
+   200,
+   "https://www.whaleback.com/",
+   509440,
+   null
+  ],
+  "robots": "User-agent: AI2Bot | User-agent: Ai2Bot-Dolma | User-agent: aiHitBot | User-agent: Amazonbot | User-agent: anthropic-ai | User-agent: Applebot-Extended | User-agent: Bytespider | User-agent: CCBot | User-agent: ClaudeBot | User-agent: cohere-ai | User-agent: cohere-training-data-crawler | User-agent: DuckAssistBot | User-agent: FacebookBot | User-agent: Google-Extended | User-agent: GoogleOther | User-agent: GoogleOther-Image | User-agent: GoogleOther-Video | User-agent: GPTBot | User-agent: img2dataset | User-agent: Meta-ExternalAgent | User-agent: MyCentralAIScraperBot | User-agent: omgili | User-agent: omgilibot | User-agent: Quora-Bot | User-agent: TikTokSpider",
+  "pages": [
+   [
+    "Lift Tickets",
+    "https://www.whaleback.com/lift-tickets",
+    200,
+    177980,
+    "open:2",
+    "closed:0",
+    "attr:3",
+    "",
+    ""
+   ],
+   [
+    "Trail Map",
+    "https://www.whaleback.com/trail-map",
+    200,
+    202044,
+    "open:3",
+    "closed:2",
+    "attr:3",
+    "",
+    ""
+   ],
+   [
+    "Trail Report",
+    "https://www.whaleback.com/trail-report",
+    200,
+    174918,
+    "open:2",
+    "closed:0",
+    "attr:3",
+    "https://docs.google.com/spreadsheets/d/e/2PACX-1vTfwVYiMuY-cJ5JnFm4pJm1Xs94I7Yfl2KJsCsBGOgTP99octXx3JxyYIur1xQCZKn4r8zOx14JXU2k/pubhtml?gid=0&amp;single=true&amp;widget=true&amp;headers=false https://docs.google.com/spreadsheets/d/e/2PACX-1vTfwVYiMuY-cJ5JnFm4pJm1Xs94I7Yfl2KJsCsBGOgTP99octXx3JxyYIur1xQCZKn4r8zOx14JXU2k/pubhtml?gid=1740003057&amp;single=true&amp;widget=true&amp;headers=false",
+    ""
+   ],
+   [
+    "Folder: Mountain Info",
+    "https://www.whaleback.com/mountain-info",
+    200,
+    200754,
+    "open:2",
+    "closed:0",
+    "attr:3",
+    "",
+    ""
+   ],
+   [
+    "Annual Report",
+    "https://www.whaleback.com/annual-report",
+    404,
+    492618,
+    "open:2",
+    "closed:0",
+    "attr:3",
+    "",
+    ""
+   ]
+  ]
+ },
+ "blacknh": {
+  "home": [
+   200,
+   "https://www.blackmt.com/",
+   1534634,
+   null
+  ],
+  "robots": "User-agent: * | Disallow: *?lightbox= | User-agent: AdsBot-Google-Mobile | User-agent: AdsBot-Google | Disallow: /_partials* | Disallow: /pro-gallery-webapp/v1/galleries/* | User-agent: PetalBot | Disallow: / | # Crawl delay for overly enthusiastic bots | User-agent: dotbot | Crawl-delay: 10 | User-agent: AhrefsBot | Crawl-delay: 10",
+  "pages": [
+   [
+    "Lift Tickets",
+    "https://www.blackmt.com/tickets",
+    200,
+    902354,
+    "open:1",
+    "closed:0",
+    "attr:0",
+    "",
+    "https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetViewerWidget.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/communities-blog-ooi\\/1.3533.0\\/feed-page-mobile-viewer.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetController.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetViewerWidgetNoCss.bundle.min.js https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   [
+    "Trail Map",
+    "https://www.blackmt.com/trail-map",
+    200,
+    846827,
+    "open:1",
+    "closed:0",
+    "attr:0",
+    "",
+    "https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetViewerWidget.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/communities-blog-ooi\\/1.3533.0\\/feed-page-mobile-viewer.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetController.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetViewerWidgetNoCss.bundle.min.js https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   [
+    "Read the Most Recent Letter form the GM: A Guarant",
+    "https://www.blackmt.com/conditions",
+    200,
+    1052700,
+    "open:19",
+    "closed:53",
+    "attr:0",
+    "",
+    "https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetViewerWidget.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/communities-blog-ooi\\/1.3533.0\\/feed-page-mobile-viewer.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetController.bundle.min.js https:\\/\\/static.parastorage.com\\/services\\/social-groups-ooi\\/5.916.0\\/FeedWidgetViewerWidgetNoCss.bundle.min.js https://panorama.wixapps.net/api/v1/bulklog"
+   ],
+   [
+    "BUY NOW",
+    "https://estore.blackmt.com/products/lift-tickets",
+    200,
+    25640,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyDUYnJNszt2ynLAvxckm8wfAFXbidP2bs4&libraries=places"
+   ]
+  ]
+ },
+ "edouard": {
+  "home": [
+   200,
+   "https://www.montedouard.com/",
+   553310,
+   null
+  ],
+  "robots": "User-agent: AI2Bot | User-agent: Ai2Bot-Dolma | User-agent: aiHitBot | User-agent: Amazonbot | User-agent: anthropic-ai | User-agent: Applebot-Extended | User-agent: Bytespider | User-agent: CCBot | User-agent: ClaudeBot | User-agent: cohere-ai | User-agent: cohere-training-data-crawler | User-agent: DuckAssistBot | User-agent: FacebookBot | User-agent: Google-Extended | User-agent: GoogleOther | User-agent: GoogleOther-Image | User-agent: GoogleOther-Video | User-agent: GPTBot | User-agent: img2dataset | User-agent: Meta-ExternalAgent | User-agent: MyCentralAIScraperBot | User-agent: omgili | User-agent: omgilibot | User-agent: Quora-Bot | User-agent: TikTokSpider",
+  "pages": [
+   [
+    "Slopes map",
+    "https://www.montedouard.com/en/trail-map",
+    200,
+    404462,
+    "open:2",
+    "closed:0",
+    "attr:3",
+    "",
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"
+   ],
+   [
+    "Ski conditions",
+    "https://www.montedouard.com/en/conditions",
+    200,
+    433195,
+    "open:5",
+    "closed:4",
+    "attr:3",
+    "",
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"
+   ],
+   [
+    "VOIR les conditions",
+    "https://www.montedouard.com/fr/conditions-de-montagne",
+    200,
+    435827,
+    "open:8",
+    "closed:3",
+    "attr:3",
+    "",
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"
+   ],
+   [
+    "Cartes des pistes et sentiers",
+    "https://www.montedouard.com/fr/cartes-des-pistes",
+    200,
+    403885,
+    "open:3",
+    "closed:2",
+    "attr:3",
+    "",
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"
+   ],
+   [
+    "Cartes des pistes",
+    "https://www.montedouard.com/cartes-des-pistes",
+    200,
+    403885,
+    "open:3",
+    "closed:2",
+    "attr:3",
+    "",
+    "https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"
+   ]
+  ]
+ },
+ "mapleski": {
+  "home": [
+   200,
+   "https://www.mapleskiridge.com/",
+   1390568,
+   null
+  ],
+  "robots": "User-agent: * | Disallow: *?lightbox= | User-agent: AdsBot-Google-Mobile | User-agent: AdsBot-Google | Disallow: /_partials* | Disallow: /pro-gallery-webapp/v1/galleries/* | User-agent: PetalBot | Disallow: / | # Crawl delay for overly enthusiastic bots | User-agent: dotbot | Crawl-delay: 10 | User-agent: AhrefsBot | Crawl-delay: 10",
+  "pages": []
+ },
+ "patspeak": {
+  "home": [
+   403,
+   "https://www.patspeak.com/",
+   5434,
+   null
+  ],
+  "robots": "User-agent: * | Disallow:",
+  "pages": []
+ },
+ "powderhorn": {
+  "home": [
+   200,
+   "https://www.powderhorn.com/",
+   313694,
+   null
+  ],
+  "robots": "User-agent: * | Disallow: /wp-admin/ | Crawl-delay: 10",
+  "pages": [
+   [
+    "Conditions",
+    "https://www.powderhorn.com/conditions/",
+    200,
+    332189,
+    "open:19",
+    "closed:46",
+    "attr:74",
+    "",
+    "https://www.powderhorn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.powderhorn.com%2Fconditions%2F https://www.powderhorn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.powderhorn.com%2Fconditions%2F&#038;format=xml https://www.powderhorn.com/wp-json/ https://www.powderhorn.com/wp-json/wp/v2/pages/45 https://www.powderhorn.com/wp-includes/js/dist/private-apis.min.js?ver=0286c29a68e664667316"
+   ],
+   [
+    "Trail Maps",
+    "https://www.powderhorn.com/winter-trail-map/",
+    200,
+    287884,
+    "open:0",
+    "closed:0",
+    "attr:2",
+    "",
+    "https://www.powderhorn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.powderhorn.com%2Fwinter-trail-map%2F https://www.powderhorn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.powderhorn.com%2Fwinter-trail-map%2F&#038;format=xml https://www.powderhorn.com/wp-json/ https://www.powderhorn.com/wp-json/wp/v2/pages/46 https://www.powderhorn.com/wp-includes/js/dist/private-apis.min.js?ver=0286c29a68e664667316"
+   ],
+   [
+    "Lift Tickets & 4-Packs",
+    "https://www.powderhorn.com/tickets27/",
+    200,
+    327985,
+    "open:2",
+    "closed:0",
+    "attr:2",
+    "",
+    "https://www.powderhorn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.powderhorn.com%2Ftickets27%2F https://www.powderhorn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.powderhorn.com%2Ftickets27%2F&#038;format=xml https://www.powderhorn.com/wp-json/ https://www.powderhorn.com/wp-json/wp/v2/pages/1379 https://www.powderhorn.com/wp-includes/js/dist/private-apis.min.js?ver=0286c29a68e664667316"
+   ]
+  ]
+ },
+ "bousquet": {
+  "home": [
+   200,
+   "https://bousquetmountain.com/",
+   317975,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow: /wp-admin/\r | Crawl-delay: 10\r",
+  "pages": [
+   [
+    "Trails + Conditions",
+    "https://bousquetmountain.com/lift-trail-status/",
+    200,
+    386497,
+    "open:36",
+    "closed:35",
+    "attr:10",
+    "",
+    "https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Flift-trail-status%2F https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Flift-trail-status%2F&#038;format=xml https://bousquetmountain.com/wp-json/ https://bousquetmountain.com/wp-json/wp/v2/pages/10566 https://bousquetmountain.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Lift Tickets",
+    "https://bousquetmountain.com/tickets/",
+    200,
+    276034,
+    "open:4",
+    "closed:0",
+    "attr:10",
+    "",
+    "https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Flift-tickets%2F https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Flift-tickets%2F&#038;format=xml https://bousquetmountain.com/wp-json/ https://bousquetmountain.com/wp-json/wp/v2/pages/28733 https://bousquetmountain.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Lift Tickets",
+    "https://bousquetmountain.com/lift-tickets/",
+    200,
+    276281,
+    "open:4",
+    "closed:0",
+    "attr:10",
+    "",
+    "https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Flift-tickets%2F https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Flift-tickets%2F&#038;format=xml https://bousquetmountain.com/wp-json/ https://bousquetmountain.com/wp-json/wp/v2/pages/28733 https://bousquetmountain.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Terms + Conditions",
+    "https://bousquetmountain.com/terms-and-conditions/",
+    200,
+    246134,
+    "open:6",
+    "closed:3",
+    "attr:10",
+    "",
+    "https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Fterms-and-conditions%2F https://bousquetmountain.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbousquetmountain.com%2Fterms-and-conditions%2F&#038;format=xml https://bousquetmountain.com/wp-json/ https://bousquetmountain.com/wp-json/wp/v2/pages/160 https://bousquetmountain.com/wp-json/tribe/events/v1/"
+   ]
+  ]
+ },
+ "middlebury": {
+  "home": [
+   202,
+   "https://www.middleburysnowbowl.com/",
+   168,
+   null
+  ],
+  "robots": 202,
+  "pages": []
+ },
+ "tenney": {
+  "home": [
+   202,
+   "https://www.skitenney.com/",
+   168,
+   null
+  ],
+  "robots": 202,
+  "pages": []
+ },
+ "westmountain": {
+  "home": [
+   202,
+   "https://www.westmountain.com/",
+   168,
+   null
+  ],
+  "robots": 202,
+  "pages": []
+ },
+ "granby": {
+  "home": [
+   200,
+   "https://granbyranch.com/",
+   194761,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow: /wp-admin/\r | User-agent: PowerMapper\r",
+  "pages": [
+   [
+    "Mountain Info",
+    "https://granbyranch.com/mountain-info/",
+    200,
+    135510,
+    "open:11",
+    "closed:1",
+    "attr:234",
+    "https://player.brownrice.com/embed/granby2",
+    "https://granbyranch.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgranbyranch.com%2Fmountain-info%2F https://granbyranch.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fgranbyranch.com%2Fmountain-info%2F&#038;format=xml https://granbyranch.com/wp-json/ https://granbyranch.com/wp-json/wp/v2/pages/1450 https://granbyranch.com/wp-content/plugins/granbyranch-core/assets/js/trails.js?ver=1.2.8"
+   ]
+  ]
+ },
+ "blackme": {
+  "home": [
+   200,
+   "https://skiblackmountain.org/",
+   292364,
+   null
+  ],
+  "robots": "User-agent: AI2Bot | User-agent: Ai2Bot-Dolma | User-agent: aiHitBot | User-agent: Amazonbot | User-agent: anthropic-ai | User-agent: Applebot-Extended | User-agent: Bytespider | User-agent: CCBot | User-agent: ClaudeBot | User-agent: cohere-ai | User-agent: cohere-training-data-crawler | User-agent: DuckAssistBot | User-agent: FacebookBot | User-agent: Google-Extended | User-agent: GoogleOther | User-agent: GoogleOther-Image | User-agent: GoogleOther-Video | User-agent: GPTBot | User-agent: img2dataset | User-agent: Meta-ExternalAgent | User-agent: MyCentralAIScraperBot | User-agent: omgili | User-agent: omgilibot | User-agent: Quora-Bot | User-agent: TikTokSpider",
+  "pages": [
+   [
+    "Trail Report",
+    "https://skiblackmountain.org/mountain-report",
+    200,
+    233345,
+    "open:8",
+    "closed:4",
+    "attr:3",
+    "",
+    ""
+   ],
+   [
+    "Nordic Trails",
+    "https://skiblackmountain.org/nordic",
+    200,
+    204968,
+    "open:4",
+    "closed:1",
+    "attr:3",
+    "",
+    ""
+   ]
+  ]
+ },
+ "catamount": {
+  "home": [
+   200,
+   "https://catamountski.com/",
+   104063,
+   null
+  ],
+  "robots": "# eg the Disallow rule for the /administrator/ folder MUST | # Disallow: /joomla/administrator/ | User-agent: * | Disallow: /administrator/ | Disallow: /api/ | Disallow: /bin/ | Disallow: /cache/ | Disallow: /cli/ | Disallow: /includes/ | Disallow: /installation/ | Disallow: /language/ | Disallow: /layouts/ | Disallow: /libraries/ | Disallow: /logs/ | Disallow: /tmp/",
+  "pages": [
+   [
+    "mountain conditions",
+    "https://catamountski.com/winter/the-mountain/mountain-conditions",
+    200,
+    86764,
+    "open:1",
+    "closed:1",
+    "attr:2",
+    "https://catamountski.com/lift-status?tmpl=component /images/webcams/ezmark/3d/?embed=1&amp;list=0 https://api.leadconnectorhq.com/widget/form/LBFCT0QpNmEuFdHmX9Gc",
+    ""
+   ],
+   [
+    "Trail Map",
+    "https://catamountski.com/winter/the-mountain/trail-map",
+    200,
+    51435,
+    "open:0",
+    "closed:0",
+    "attr:2",
+    "/images/webcams/ezmark/3d/?embed=1&amp;list=0 https://api.leadconnectorhq.com/widget/form/LBFCT0QpNmEuFdHmX9Gc",
+    ""
+   ],
+   [
+    "Lift Tickets",
+    "https://catamountski.com/winter/tickets-passes/lift-tickets",
+    200,
+    73685,
+    "open:0",
+    "closed:0",
+    "attr:2",
+    "https://api.leadconnectorhq.com/widget/form/LBFCT0QpNmEuFdHmX9Gc",
+    ""
+   ],
+   [
+    "Q: How do I stay updated on Catamount's hours, con",
+    "https://catamountski.com/",
+    200,
+    104063,
+    "open:1",
+    "closed:0",
+    "attr:1",
+    "https://api.leadconnectorhq.com/widget/form/LBFCT0QpNmEuFdHmX9Gc",
+    "https://catamountelevateb2c.b2clogin.com/catamountelevateb2c.onmicrosoft.com/b2c_1a_signup_signin/oauth2/v2.0/authorize?client_id=7a0064fb-14a8-4de3-a587-89d7581f3892&amp;scope=https%3A%2F%2Fcatamountelevateb2c.onmicrosoft.com%2F89c19119-ce24-41ac-bb94-2e104b98349e%2FApi.ReadWrite%20openid%20profile%20offline_access&amp;redirect_uri=https%3A%2F%2Fcatamount-ecom.intouchelevate.com%2Fauthentication%2Flogin-callback&amp;client-request-id=fe7754f2-8695-4a67-8d09-9a4e224b3675&amp;response_mode=fragme"
+   ],
+   [
+    "Terms & Conditions",
+    "https://catamountski.com/?view=article&id=86:privacy-policy",
+    200,
+    73266,
+    "open:0",
+    "closed:0",
+    "attr:1",
+    "https://api.leadconnectorhq.com/widget/form/LBFCT0QpNmEuFdHmX9Gc",
+    ""
+   ]
+  ]
+ },
+ "stoneham": {
+  "home": [
+   200,
+   "https://ski-stoneham.com/",
+   257827,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow: /wp-admin/",
+  "pages": [
+   [
+    "conditions de neige",
+    "https://ski-stoneham.com/montagne/conditions/conditions-generales/",
+    200,
+    254049,
+    "open:2",
+    "closed:1",
+    "attr:4",
+    "/refresh/refresh.php?lang=fr",
+    "https://ski-stoneham.com/wp-content/plugins/trail-report-kit/includes/trail-report.js?ver=6.7.12 https://ski-stoneham.com/wp-json/ https://ski-stoneham.com/wp-json/wp/v2/pages/588 https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Fconditions%2Fconditions-generales%2F https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Fconditions%2Fconditions-generales%2F&#038;format=xml"
+   ],
+   [
+    "",
+    "https://ski-stoneham.com/montagne/conditions/conditions-generales/?soir",
+    200,
+    254435,
+    "open:2",
+    "closed:1",
+    "attr:4",
+    "/refresh/refresh.php?lang=fr",
+    "https://ski-stoneham.com/wp-content/plugins/trail-report-kit/includes/trail-report.js?ver=6.7.12 https://ski-stoneham.com/wp-json/ https://ski-stoneham.com/wp-json/wp/v2/pages/588 https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Fconditions%2Fconditions-generales%2F https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Fconditions%2Fconditions-generales%2F&#038;format=xml"
+   ],
+   [
+    "Carte des pistes",
+    "https://ski-stoneham.com/montagne/carte-des-pistes/",
+    200,
+    242014,
+    "open:0",
+    "closed:0",
+    "attr:4",
+    "/refresh/refresh.php?lang=fr",
+    "https://ski-stoneham.com/wp-content/plugins/trail-report-kit/includes/trail-report.js?ver=6.7.12 https://ski-stoneham.com/wp-json/ https://ski-stoneham.com/wp-json/wp/v2/pages/7 https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Fcarte-des-pistes%2F https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Fcarte-des-pistes%2F&#038;format=xml"
+   ],
+   [
+    "Parcs à neige",
+    "https://ski-stoneham.com/parcs-a-neige/",
+    200,
+    247094,
+    "open:2",
+    "closed:0",
+    "attr:4",
+    "/refresh/refresh.php?lang=fr",
+    "https://ski-stoneham.com/wp-content/plugins/trail-report-kit/includes/trail-report.js?ver=6.7.12 https://ski-stoneham.com/wp-json/ https://ski-stoneham.com/wp-json/wp/v2/pages/94 https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fparcs-a-neige%2F https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fparcs-a-neige%2F&#038;format=xml"
+   ],
+   [
+    "Motoneige",
+    "https://ski-stoneham.com/montagne/activites/motoneige/",
+    200,
+    241115,
+    "open:0",
+    "closed:0",
+    "attr:4",
+    "/refresh/refresh.php?lang=fr",
+    "https://ski-stoneham.com/wp-content/plugins/trail-report-kit/includes/trail-report.js?ver=6.7.12 https://ski-stoneham.com/wp-json/ https://ski-stoneham.com/wp-json/wp/v2/pages/9542 https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Factivites%2Fmotoneige%2F https://ski-stoneham.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fski-stoneham.com%2Fmontagne%2Factivites%2Fmotoneige%2F&#038;format=xml"
+   ]
+  ]
+ },
+ "kingpine": {
+  "home": [
+   200,
+   "https://www.kingpine.com/",
+   207808,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow: /wp-admin/\r | Disallow: /faq/*\r",
+  "pages": [
+   [
+    "Snow Report",
+    "https://www.kingpine.com/the-mountain/snow-report/",
+    200,
+    89158,
+    "open:2",
+    "closed:0",
+    "attr:0",
+    "https://conditions.kingpine.com/conditions/snow-report/",
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyDrhXw8dGxQi3gWfBb3B7FVW103izC7vf8"
+   ],
+   [
+    "Trail Map",
+    "https://www.kingpine.com/the-mountain/trail-map/",
+    200,
+    92017,
+    "open:1",
+    "closed:2",
+    "attr:0",
+    "",
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyDrhXw8dGxQi3gWfBb3B7FVW103izC7vf8"
+   ],
+   [
+    "read more",
+    "https://www.kingpine.com/blog/4-lift-ticket-day-returning-to-king-pine-ski-area-new-hampshire/",
+    200,
+    110218,
+    "open:1",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyDrhXw8dGxQi3gWfBb3B7FVW103izC7vf8"
+   ],
+   [
+    "read more",
+    "https://www.kingpine.com/blog/king-pine-featured-in-kids-on-chairlifts-great-tips-article/",
+    200,
+    109228,
+    "open:1",
+    "closed:0",
+    "attr:0",
+    "",
+    "https://maps.googleapis.com/maps/api/js?key=AIzaSyDrhXw8dGxQi3gWfBb3B7FVW103izC7vf8"
+   ]
+  ]
+ },
+ "sutton": {
+  "home": [
+   200,
+   "https://montsutton.com/",
+   224056,
+   null
+  ],
+  "robots": "User-agent: * | Disallow:",
+  "pages": [
+   [
+    "Ski / Planche à neige",
+    "https://montsutton.com/activites/ski-planche-a-neige/",
+    200,
+    382803,
+    "open:34",
+    "closed:129",
+    "attr:143",
+    "",
+    "https://montsutton.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmontsutton.com%2Factivites%2Fski-planche-a-neige%2F https://montsutton.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmontsutton.com%2Factivites%2Fski-planche-a-neige%2F&#038;format=xml https://montsutton.com/wp-json/ https://www.termsfeed.com/public/cookie-consent/4.2.0/cookie-consent.js https://www.google.com/recaptcha/api.js?render=6LfzphsuAAAAAAbD_OKBSfnIG0o3Sp-soZ2opMJ3&#038;ver=3.0"
+   ],
+   [
+    "Conditions",
+    "https://montsutton.com/",
+    200,
+    224056,
+    "open:19",
+    "closed:65",
+    "attr:73",
+    "",
+    "https://montsutton.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmontsutton.com%2F https://montsutton.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmontsutton.com%2F&#038;format=xml https://montsutton.com/wp-json/ https://montsutton.com/wp-json/wp/v2/pages/302 https://www.termsfeed.com/public/cookie-consent/4.2.0/cookie-consent.js"
+   ],
+   [
+    "Détails et caméras",
+    "https://montsutton.com/conditions/",
+    200,
+    317825,
+    "open:35",
+    "closed:145",
+    "attr:161",
+    "",
+    "https://montsutton.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmontsutton.com%2Fconditions%2F https://montsutton.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmontsutton.com%2Fconditions%2F&#038;format=xml https://montsutton.com/wp-json/ https://montsutton.com/wp-json/wp/v2/pages/4382 https://www.termsfeed.com/public/cookie-consent/4.2.0/cookie-consent.js"
+   ]
+  ]
+ },
+ "bearcreek": {
+  "home": [
+   200,
+   "https://www.bcmountainresort.com/",
+   306368,
+   null
+  ],
+  "robots": "User-agent: * | Disallow:",
+  "pages": [
+   [
+    "Mountain Trail System & Disc Golf",
+    "https://www.bcmountainresort.com/activities/mountain-activities/mountain-trail-system/",
+    200,
+    278853,
+    "open:0",
+    "closed:1",
+    "attr:0",
+    "/wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Beverages.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Enhancements.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Sweet-Treats.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Kodiak.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Drifter.pdf",
+    "https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Factivities%2Fmountain-activities%2Fmountain-trail-system%2F https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Factivities%2Fmountain-activities%2Fmountain-trail-system%2F&#038;format=xml https://www.bcmountainresort.com/wp-json/ https://www.bcmountainresort.com/wp-json/wp/v2/activities/880 https://www.google.com/recaptcha/api.js?hl=en&#038;&#0"
+   ],
+   [
+    "Lift Tickets & Packages",
+    "https://www.bcmountainresort.com/activities/ski-snowboarding/lift-tickets-packages/",
+    200,
+    311322,
+    "open:4",
+    "closed:0",
+    "attr:42",
+    "/wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Beverages.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Enhancements.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Sweet-Treats.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Kodiak.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Drifter.pdf",
+    "https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Factivities%2Fski-snowboarding%2Flift-tickets-packages%2F https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Factivities%2Fski-snowboarding%2Flift-tickets-packages%2F&#038;format=xml https://www.bcmountainresort.com/wp-json/ https://www.bcmountainresort.com/wp-json/wp/v2/pages/2824 https://www.google.com/recaptcha/api.js?hl=en&#038;&#038;ver=7.1"
+   ],
+   [
+    "Ski Conditions",
+    "https://www.bcmountainresort.com/activities/ski-snowboarding/ski-conditions/",
+    200,
+    369744,
+    "open:3",
+    "closed:2",
+    "attr:93",
+    "/wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Beverages.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Enhancements.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Sweet-Treats.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Kodiak.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Drifter.pdf",
+    "https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Factivities%2Fski-snowboarding%2Fski-conditions%2F https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Factivities%2Fski-snowboarding%2Fski-conditions%2F&#038;format=xml https://www.bcmountainresort.com/wp-json/ https://www.bcmountainresort.com/wp-json/wp/v2/pages/3276 https://www.google.com/recaptcha/api.js?hl=en&#038;&#038;ver=7.1.5#038;render="
+   ],
+   [
+    "NYE Celebration at Trails End Cafe",
+    "https://www.bcmountainresort.com/events/events-festivals/nye-celebration-at-trails-end-cafe/",
+    200,
+    275665,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "/wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Beverages.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Enhancements.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Sweet-Treats.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Kodiak.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Drifter.pdf",
+    "https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Fevents%2Fevents-festivals%2Fnye-celebration-at-trails-end-cafe%2F https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Fevents%2Fevents-festivals%2Fnye-celebration-at-trails-end-cafe%2F&#038;format=xml https://www.bcmountainresort.com/wp-json/ https://www.bcmountainresort.com/wp-json/wp/v2/events-and-festivals/27730 https://www.google.com/recaptc"
+   ],
+   [
+    "The Trail’s End Cafe",
+    "https://www.bcmountainresort.com/amenities/dining/the-trails-end-cafe/",
+    200,
+    274075,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "/wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Beverages.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Enhancements.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Sweet-Treats.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Kodiak.pdf /wp-content/uploads/2025-Bear-Creek-Wedding-Menus-Drifter.pdf",
+    "https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Famenities%2Fdining%2Fthe-trails-end-cafe%2F https://www.bcmountainresort.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.bcmountainresort.com%2Famenities%2Fdining%2Fthe-trails-end-cafe%2F&#038;format=xml https://www.bcmountainresort.com/wp-json/ https://www.bcmountainresort.com/wp-json/wp/v2/pages/1883 https://www.google.com/recaptcha/api.js?hl=en&#038;&#038;ver=7.1.5#038;render=explicit"
+   ]
+  ]
+ },
+ "owlshead": {
+  "home": [
+   200,
+   "https://owlshead.com/",
+   240386,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow:\r",
+  "pages": [
+   [
+    "Conditions de ski Détails complets des conditions ",
+    "https://owlshead.com/conditions-de-ski/",
+    200,
+    742080,
+    "open:42",
+    "closed:57",
+    "attr:19",
+    "",
+    "https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fconditions-de-ski%2F https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fconditions-de-ski%2F&#038;format=xml https://owlshead.com/wp-json/pys-tiktok/v1/event https://owlshead.com/wp-json/pys-openai/v1/event https://owlshead.com/wp-json/pys-facebook/v1/event"
+   ],
+   [
+    "Parc à neige Owl's.Parc",
+    "https://owlshead.com/parc-a-neige/",
+    200,
+    198316,
+    "open:7",
+    "closed:3",
+    "attr:4",
+    "",
+    "https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fparc-a-neige%2F https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fparc-a-neige%2F&#038;format=xml https://owlshead.com/wp-json/pys-tiktok/v1/event https://owlshead.com/wp-json/pys-openai/v1/event https://owlshead.com/wp-json/pys-facebook/v1/event"
+   ],
+   [
+    "Carte des pistes",
+    "https://owlshead.com/wp-content/uploads/2026/12/Carte-Hiver-OH-scaled.webp",
+    200,
+    859687,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    ""
+   ],
+   [
+    "Lire l'article",
+    "https://owlshead.com/nouvelles/article-mise-a-jour-enneigement/",
+    200,
+    204666,
+    "open:8",
+    "closed:3",
+    "attr:4",
+    "",
+    "https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fnouvelles%2Farticle-mise-a-jour-enneigement%2F https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fnouvelles%2Farticle-mise-a-jour-enneigement%2F&#038;format=xml https://owlshead.com/wp-json/pys-tiktok/v1/event https://owlshead.com/wp-json/pys-openai/v1/event https://owlshead.com/wp-json/pys-facebook/v1/event"
+   ],
+   [
+    "Conditions d'utilisation",
+    "https://owlshead.com/conditions-dutilisation/",
+    200,
+    208593,
+    "open:7",
+    "closed:3",
+    "attr:4",
+    "",
+    "https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fconditions-dutilisation%2F https://owlshead.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fowlshead.com%2Fconditions-dutilisation%2F&#038;format=xml https://owlshead.com/wp-json/pys-tiktok/v1/event https://owlshead.com/wp-json/pys-openai/v1/event https://owlshead.com/wp-json/pys-facebook/v1/event"
+   ]
+  ]
+ },
+ "blueknob": {
+  "home": [
+   403,
+   "https://www.blueknob.com/",
+   103,
+   null
+  ],
+  "robots": "User-agent: * | Disallow: /7df54d84579600f5 | Disallow: /wp-admin/",
+  "pages": []
+ },
+ "abram": {
+  "home": [
+   200,
+   "https://www.mtabram.com/",
+   370683,
+   null
+  ],
+  "robots": "User-agent: TermlyBot\r | User-agent: *\r | Disallow: /wp-admin/\r",
+  "pages": [
+   [
+    "Lift tickets",
+    "https://www.mtabram.com/lift-tickets/",
+    200,
+    271773,
+    "open:0",
+    "closed:1",
+    "attr:3",
+    "",
+    "https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Flift-tickets%2F https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Flift-tickets%2F&#038;format=xml https://www.mtabram.com/wp-json/ https://www.mtabram.com/wp-json/wp/v2/pages/569 https://www.mtabram.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Trail Map",
+    "https://www.mtabram.com/winter/trail-map/",
+    200,
+    222671,
+    "open:0",
+    "closed:1",
+    "attr:3",
+    "",
+    "https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Ftrail-map%2F https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Ftrail-map%2F&#038;format=xml https://www.mtabram.com/wp-json/ https://www.mtabram.com/wp-json/wp/v2/pages/554 https://www.mtabram.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "MOUNTAIN REPORT",
+    "https://www.mtabram.com/winter/mountain-report/",
+    200,
+    331394,
+    "open:3",
+    "closed:55",
+    "attr:3",
+    "https://docs.google.com/document/d/e/2PACX-1vQGdBYWt-ir816Z2-h0GXTqlBxdgJFjFcJmQIydpfdCm0oEit3s8uy0VlrTralQQ95cF5N91T9-mWfX/pub?embedded=true",
+    "https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Fmountain-report%2F https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Fmountain-report%2F&#038;format=xml https://www.mtabram.com/wp-json/ https://www.mtabram.com/wp-json/wp/v2/pages/5548 https://www.mtabram.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "TERMS & CONDITIONS",
+    "https://www.mtabram.com/terms-conditions/",
+    200,
+    365538,
+    "open:0",
+    "closed:1",
+    "attr:3",
+    "",
+    "https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fterms-conditions%2F https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fterms-conditions%2F&#038;format=xml https://www.mtabram.com/wp-json/ https://www.mtabram.com/wp-json/wp/v2/pages/5306 https://www.mtabram.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "$45 LIFT TICKETS. NO BLACKOUTS. NO PEAK PRICING. J",
+    "https://www.mtabram.com/opening-day/",
+    200,
+    227621,
+    "open:2",
+    "closed:1",
+    "attr:3",
+    "",
+    "https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fopening-day-2025%2F https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fopening-day-2025%2F&#038;format=xml https://www.mtabram.com/wp-json/ https://www.mtabram.com/wp-json/wp/v2/posts/6282 https://www.mtabram.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Lift Ticket",
+    "https://mtabram.snowcloud.shop/shop/37429fb8-b386-400d-92a7-b494f6daccae",
+    200,
+    84054,
+    "open:0",
+    "closed:0",
+    "attr:1",
+    "",
+    ""
+   ],
+   [
+    "DISCOVER OUR TRAILS",
+    "https://dev.mtabram.nxtconcepts.info/winter/the-mountain-winter/ski-trail-report/",
+    0,
+    0,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    ""
+   ],
+   [
+    "Trail map",
+    "https://www.mtabram.com/winter/the-mountain-winter/trail-map/",
+    200,
+    222671,
+    "open:0",
+    "closed:1",
+    "attr:3",
+    "",
+    "https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Ftrail-map%2F https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Ftrail-map%2F&#038;format=xml https://www.mtabram.com/wp-json/ https://www.mtabram.com/wp-json/wp/v2/pages/554 https://www.mtabram.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Mountain report",
+    "https://www.mtabram.com/winter/the-mountain-winter/mountain-report/",
+    200,
+    331395,
+    "open:3",
+    "closed:55",
+    "attr:3",
+    "https://docs.google.com/document/d/e/2PACX-1vQGdBYWt-ir816Z2-h0GXTqlBxdgJFjFcJmQIydpfdCm0oEit3s8uy0VlrTralQQ95cF5N91T9-mWfX/pub?embedded=true",
+    "https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Fmountain-report%2F https://www.mtabram.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mtabram.com%2Fwinter%2Fmountain-report%2F&#038;format=xml https://www.mtabram.com/wp-json/ https://www.mtabram.com/wp-json/wp/v2/pages/5548 https://www.mtabram.com/wp-json/tribe/events/v1/"
+   ]
+  ]
+ },
+ "massif": {
+  "home": [
+   200,
+   "https://massifdusud.com/",
+   233418,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow:\r",
+  "pages": [
+   [
+    "Conditions de neige",
+    "https://massifdusud.com/conditions-de-neige/",
+    200,
+    290711,
+    "open:19",
+    "closed:13",
+    "attr:5",
+    "https://app.cyberimpact.com/clients/44324/subscribe-forms/9AF075CE-3997-4047-A5E5-D6EC8E4A640B",
+    "https://massifdusud.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmassifdusud.com%2Fconditions-de-neige%2F https://massifdusud.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmassifdusud.com%2Fconditions-de-neige%2F&#038;format=xml https://massifdusud.com/wp-json/ https://massifdusud.com/wp-json/wp/v2/pages/2050 https://massifdusud.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Trail du Massif du Sud 2027 – 10e édition, présent",
+    "https://massifdusud.com/activites/trail/",
+    200,
+    340741,
+    "open:8",
+    "closed:0",
+    "attr:5",
+    "about:blank https://app.cyberimpact.com/clients/44324/subscribe-forms/9AF075CE-3997-4047-A5E5-D6EC8E4A640B",
+    "https://massifdusud.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmassifdusud.com%2Factivites%2Ftrail%2F https://massifdusud.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmassifdusud.com%2Factivites%2Ftrail%2F&#038;format=xml https://massifdusud.com/wp-json/ https://massifdusud.com/wp-json/wp/v2/pages/6763 https://massifdusud.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Conditions des sentiers",
+    "https://massifdusud.com/conditions-des-sentiers/",
+    200,
+    281526,
+    "open:20",
+    "closed:27",
+    "attr:5",
+    "https://app.cyberimpact.com/clients/44324/subscribe-forms/9AF075CE-3997-4047-A5E5-D6EC8E4A640B",
+    "https://massifdusud.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmassifdusud.com%2Fconditions-des-sentiers%2F https://massifdusud.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmassifdusud.com%2Fconditions-des-sentiers%2F&#038;format=xml https://massifdusud.com/wp-json/ https://massifdusud.com/wp-json/wp/v2/pages/4785 https://massifdusud.com/wp-json/tribe/events/v1/"
+   ]
+  ]
+ },
+ "bigrock": {
+  "home": [
+   200,
+   "https://bigrockmaine.com/",
+   225034,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow: /wp-admin/\r",
+  "pages": [
+   [
+    "Trail Report",
+    "https://bigrockmaine.com/mountain/trail-report/",
+    200,
+    206304,
+    "open:2",
+    "closed:29",
+    "attr:20",
+    "",
+    "https://bigrockmaine.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbigrockmaine.com%2Fmountain%2Ftrail-report%2F https://bigrockmaine.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbigrockmaine.com%2Fmountain%2Ftrail-report%2F&#038;format=xml https://bigrockmaine.com/wp-json/ https://bigrockmaine.com/wp-json/wp/v2/pages/1540 https://bigrockmaine.com/wp-json/bigrock-ops/v1/public-report"
+   ],
+   [
+    "Shop",
+    "https://https//estore.bigrockmaine.com/products/lift-tickets-1",
+    0,
+    0,
+    "open:0",
+    "closed:0",
+    "attr:0",
+    "",
+    ""
+   ],
+   [
+    "LIFT TICKETS",
+    "https://bigrockmaine.com/plan-your-visit/tickets-passes/",
+    200,
+    196422,
+    "open:0",
+    "closed:1",
+    "attr:20",
+    "",
+    "https://bigrockmaine.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbigrockmaine.com%2Fplan-your-visit%2Ftickets-passes%2F https://bigrockmaine.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fbigrockmaine.com%2Fplan-your-visit%2Ftickets-passes%2F&#038;format=xml https://bigrockmaine.com/wp-json/ https://bigrockmaine.com/wp-json/wp/v2/pages/371"
+   ]
+  ]
+ },
+ "dartmouth": {
+  "home": [
+   200,
+   "https://dartmouthskiway.com/",
+   109896,
+   null
+  ],
+  "robots": "User-agent: * | Disallow: /wp-admin/ | Crawl-delay: 30 | User-agent: Yandex | Disallow: / | User-agent: moget | Disallow: / | User-agent: ichiro | Disallow: / | User-agent: NaverBot | Disallow: / | User-agent: Yeti | Disallow: / | User-agent: Baiduspider | Disallow: / | User-agent: Baiduspider-video | Disallow: / | User-agent: Baiduspider-image | Disallow: / | User-agent: Baiduspider+ | Disallow: / | User-agent: Baiduspider+(+http://www.baidu.com/search/spider.htm) | Disallow: / | User-agent: Baiduspider/2.0;+http://www.baidu.com/search/spider.html | Disallow: /",
+  "pages": []
+ },
+ "mohawk": {
+  "home": [
+   200,
+   "https://www.mohawkmtn.com/",
+   1607089,
+   null
+  ],
+  "robots": "User-agent: *\r | Disallow:",
+  "pages": [
+   [
+    "Trails and Conditions",
+    "https://www.mohawkmtn.com/the-mountain/trails-and-conditions/",
+    200,
+    1563393,
+    "open:1",
+    "closed:0",
+    "attr:35",
+    "",
+    "https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Fthe-mountain%2Ftrails-and-conditions%2F https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Fthe-mountain%2Ftrails-and-conditions%2F&#038;format=xml https://www.mohawkmtn.com/wp-json/ https://www.mohawkmtn.com/wp-json/wp/v2/pages/462 https://www.mohawkmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "View Full Report",
+    "https://www.mohawkmtn.com/snow-report/",
+    200,
+    1564198,
+    "open:6",
+    "closed:0",
+    "attr:39",
+    "",
+    "https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Fsnow-report%2F https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Fsnow-report%2F&#038;format=xml https://www.mohawkmtn.com/wp-json/ https://www.mohawkmtn.com/wp-json/wp/v2/pages/925 https://www.mohawkmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Trail Map",
+    "https://www.mohawkmtn.com/trail-map/",
+    200,
+    1551005,
+    "open:1",
+    "closed:0",
+    "attr:35",
+    "",
+    "https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Ftrail-map%2F https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Ftrail-map%2F&#038;format=xml https://www.mohawkmtn.com/wp-json/ https://www.mohawkmtn.com/wp-json/wp/v2/pages/195499 https://www.mohawkmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "LIFT PASSESPURCHASE PASSES",
+    "https://www.mohawkmtn.com/lift-passes/",
+    200,
+    1610313,
+    "open:1",
+    "closed:2",
+    "attr:35",
+    "",
+    "https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Flift-passes%2F https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Flift-passes%2F&#038;format=xml https://www.mohawkmtn.com/wp-json/ https://www.mohawkmtn.com/wp-json/wp/v2/pages/203917 https://www.mohawkmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Group Sales",
+    "https://www.mohawkmtn.com/lift-passes-old/group-sales/",
+    200,
+    1565106,
+    "open:1",
+    "closed:0",
+    "attr:35",
+    "",
+    "https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Flift-passes-old%2Fgroup-sales%2F https://www.mohawkmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mohawkmtn.com%2Flift-passes-old%2Fgroup-sales%2F&#038;format=xml https://www.mohawkmtn.com/wp-json/ https://www.mohawkmtn.com/wp-json/wp/v2/pages/301 https://www.mohawkmtn.com/wp-json/tribe/events/v1/"
+   ]
+  ]
+ },
+ "mcintyre": {
+  "home": [
+   200,
+   "https://www.mcintyreskiarea.com/",
+   286764,
+   null
+  ],
+  "robots": "User-agent: * | Disallow:",
+  "pages": [
+   [
+    "Hours & Mountain Report",
+    "https://www.mcintyreskiarea.com/hours-mountain-report/",
+    200,
+    540398,
+    "open:5",
+    "closed:26",
+    "attr:84",
+    "https://rtsp.me/embed/ZAFfZF4d/",
+    "https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2F https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2F&#038;format=xml https://www.mcintyreskiarea.com/wp-json/ https://www.mcintyreskiarea.com/wp-json/wp/v2/pages/250"
+   ],
+   [
+    "Trail Map",
+    "https://www.mcintyreskiarea.com/hours-mountain-report/trail-map/",
+    200,
+    284152,
+    "open:1",
+    "closed:5",
+    "attr:9",
+    "https://rtsp.me/embed/ZAFfZF4d/",
+    "https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Ftrail-map%2F https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Ftrail-map%2F&#038;format=xml https://www.mcintyreskiarea.com/wp-json/ https://www.mcintyreskiarea.com/wp-json/wp/v2/pages/265"
+   ],
+   [
+    "Lift Tickets",
+    "https://www.mcintyreskiarea.com/hours-mountain-report/lift-tickets/",
+    200,
+    296654,
+    "open:1",
+    "closed:1",
+    "attr:5",
+    "https://rtsp.me/embed/ZAFfZF4d/",
+    "https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Flift-tickets%2F https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Flift-tickets%2F&#038;format=xml https://www.mcintyreskiarea.com/wp-json/ https://www.mcintyreskiarea.com/wp-json/wp/v2/pages/276"
+   ],
+   [
+    "Season Passes",
+    "https://www.mcintyreskiarea.com/hours-mountain-report/season-passes/",
+    200,
+    295574,
+    "open:1",
+    "closed:1",
+    "attr:5",
+    "https://rtsp.me/embed/ZAFfZF4d/",
+    "https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Fseason-passes%2F https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Fseason-passes%2F&#038;format=xml https://www.mcintyreskiarea.com/wp-json/ https://www.mcintyreskiarea.com/wp-json/wp/v2/pages/284"
+   ],
+   [
+    "Rentals",
+    "https://www.mcintyreskiarea.com/hours-mountain-report/rentals-seasonal-leases/",
+    200,
+    289931,
+    "open:1",
+    "closed:1",
+    "attr:5",
+    "https://rtsp.me/embed/ZAFfZF4d/",
+    "https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Frentals-seasonal-leases%2F https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Frentals-seasonal-leases%2F&#038;format=xml https://www.mcintyreskiarea.com/wp-json/ https://www.mcintyreskiarea.com/wp-json/wp/v2/pages/296"
+   ],
+   [
+    "Ski Shop",
+    "https://www.mcintyreskiarea.com/hours-mountain-report/ski-shop-tuning/",
+    200,
+    282787,
+    "open:1",
+    "closed:2",
+    "attr:7",
+    "https://rtsp.me/embed/ZAFfZF4d/",
+    "https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Fski-shop-tuning%2F https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Fhours-mountain-report%2Fski-shop-tuning%2F&#038;format=xml https://www.mcintyreskiarea.com/wp-json/ https://www.mcintyreskiarea.com/wp-json/wp/v2/pages/302"
+   ],
+   [
+    "Mac Pac: Level 5+ and able to ride the chairlift u",
+    "https://www.mcintyreskiarea.com/lessons-programs/specialty-programs/",
+    200,
+    305112,
+    "open:4",
+    "closed:1",
+    "attr:5",
+    "https://rtsp.me/embed/ZAFfZF4d/",
+    "https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Flessons-programs%2Fspecialty-programs%2F https://www.mcintyreskiarea.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fwww.mcintyreskiarea.com%2Flessons-programs%2Fspecialty-programs%2F&#038;format=xml https://www.mcintyreskiarea.com/wp-json/ https://www.mcintyreskiarea.com/wp-json/wp/v2/program/329"
+   ]
+  ]
+ },
+ "powderridge": {
+  "home": [
+   200,
+   "https://powderridgepark.com/",
+   276847,
+   null
+  ],
+  "robots": "User-agent: * | Disallow:",
+  "pages": [
+   [
+    "Trail Report",
+    "https://powderridgepark.com/trail-report/",
+    200,
+    269786,
+    "open:3",
+    "closed:25",
+    "attr:53",
+    "",
+    "https://powderridgepark.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpowderridgepark.com%2Ftrail-report%2F https://powderridgepark.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpowderridgepark.com%2Ftrail-report%2F&#038;format=xml https://powderridgepark.com/wp-json/ https://powderridgepark.com/wp-json/wp/v2/pages/24908 https://powderridgepark.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Winter Trail Map",
+    "https://powderridgepark.com/trail-map/",
+    200,
+    217494,
+    "open:0",
+    "closed:0",
+    "attr:3",
+    "",
+    "https://powderridgepark.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpowderridgepark.com%2Ftrail-map%2F https://powderridgepark.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fpowderridgepark.com%2Ftrail-map%2F&#038;format=xml https://powderridgepark.com/wp-json/ https://powderridgepark.com/wp-json/wp/v2/pages/3923 https://powderridgepark.com/wp-json/tribe/events/v1/"
+   ]
+  ]
+ },
+ "sunlight": {
+  "home": [
+   200,
+   "https://sunlightmtn.com/",
+   609214,
+   null
+  ],
+  "robots": "User-agent: * | Disallow:",
+  "pages": [
+   [
+    "Snow Report",
+    "https://sunlightmtn.com/explore/mountain-status/",
+    200,
+    576825,
+    "open:39",
+    "closed:53",
+    "attr:93",
+    "https://g1.ipcamlive.com/player/player.php?alias=sunlightsnowstake https://g0.ipcamlive.com/player/player.php?alias=compasspeak https://g0.ipcamlive.com/player/player.php?alias=sopris https://g1.ipcamlive.com/player/player.php?alias=midwaymainlodge",
+    "https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Fexplore%2Fmountain-status%2F https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Fexplore%2Fmountain-status%2F&#038;format=xml https://sunlightmtn.com/wp-json/ https://sunlightmtn.com/wp-json/wp/v2/pages/444 https://sunlightmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Trail Maps",
+    "https://sunlightmtn.com/explore/trail-maps/",
+    200,
+    377263,
+    "open:0",
+    "closed:0",
+    "attr:4",
+    "",
+    "https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Fexplore%2Ftrail-maps%2F https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Fexplore%2Ftrail-maps%2F&#038;format=xml https://sunlightmtn.com/wp-json/ https://sunlightmtn.com/wp-json/wp/v2/pages/797 https://sunlightmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Lift Tickets",
+    "https://sunlightmtn.com/lift-tickets/",
+    200,
+    444558,
+    "open:2",
+    "closed:0",
+    "attr:4",
+    "",
+    "https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Flift-tickets%2F https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Flift-tickets%2F&#038;format=xml https://sunlightmtn.com/wp-json/ https://sunlightmtn.com/wp-json/wp/v2/pages/700 https://sunlightmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "",
+    "https://sunlightmtn.com/mountain-status/",
+    200,
+    576825,
+    "open:39",
+    "closed:53",
+    "attr:93",
+    "https://g1.ipcamlive.com/player/player.php?alias=sunlightsnowstake https://g0.ipcamlive.com/player/player.php?alias=compasspeak https://g0.ipcamlive.com/player/player.php?alias=sopris https://g1.ipcamlive.com/player/player.php?alias=midwaymainlodge",
+    "https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Fexplore%2Fmountain-status%2F https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Fexplore%2Fmountain-status%2F&#038;format=xml https://sunlightmtn.com/wp-json/ https://sunlightmtn.com/wp-json/wp/v2/pages/444 https://sunlightmtn.com/wp-json/tribe/events/v1/"
+   ],
+   [
+    "Daily Lift Tickets",
+    "https://sunlightmtn.com/lift-tickets/?keyword=LiftTickets",
+    200,
+    444427,
+    "open:2",
+    "closed:0",
+    "attr:4",
+    "",
+    "https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Flift-tickets%2F https://sunlightmtn.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsunlightmtn.com%2Flift-tickets%2F&#038;format=xml https://sunlightmtn.com/wp-json/ https://sunlightmtn.com/wp-json/wp/v2/pages/700 https://sunlightmtn.com/wp-json/tribe/events/v1/"
+   ]
+  ]
+ },
+ "camden": {
+  "home": [
+   200,
+   "https://camdensnowbowl.com/",
+   216259,
+   null
+  ],
+  "robots": "User-agent: * | Disallow: /wp-admin/",
+  "pages": [
+   [
+    "LIFT TICKETSStarting at just $35",
+    "https://camdensnowbowl.com/lift-ticket/",
+    200,
+    230190,
+    "open:0",
+    "closed:0",
+    "attr:1",
+    "",
+    "https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Flift-ticket%2F https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Flift-ticket%2F&#038;format=xml https://camdensnowbowl.com/wp-json/ https://camdensnowbowl.com/wp-json/wp/v2/pages/406 https://camdensnowbowl.com/xmlrpc.php?rsd"
+   ],
+   [
+    "Fall Chairlift",
+    "https://camdensnowbowl.com/fall-chairlift/",
+    200,
+    200687,
+    "open:0",
+    "closed:0",
+    "attr:1",
+    "",
+    "https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Ffall-chairlift%2F https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Ffall-chairlift%2F&#038;format=xml https://camdensnowbowl.com/wp-json/ https://camdensnowbowl.com/wp-json/wp/v2/pages/853 https://camdensnowbowl.com/xmlrpc.php?rsd"
+   ],
+   [
+    "",
+    "https://camdensnowbowl.com/current-conditions/",
+    200,
+    233651,
+    "open:4",
+    "closed:14",
+    "attr:2",
+    "",
+    "https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Fcurrent-conditions%2F https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Fcurrent-conditions%2F&#038;format=xml https://camdensnowbowl.com/wp-json/ https://camdensnowbowl.com/wp-json/wp/v2/pages/375 https://camdensnowbowl.com/xmlrpc.php?rsd"
+   ],
+   [
+    "TRAIL MAP",
+    "https://camdensnowbowl.com/ski-trail-map/",
+    200,
+    206162,
+    "open:0",
+    "closed:0",
+    "attr:3",
+    "",
+    "https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Fski-trail-map%2F https://camdensnowbowl.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fcamdensnowbowl.com%2Fski-trail-map%2F&#038;format=xml https://camdensnowbowl.com/wp-json/ https://camdensnowbowl.com/wp-json/wp/v2/pages/373 https://camdensnowbowl.com/xmlrpc.php?rsd"
+   ]
+  ]
+ },
+ "msa": {
+  "home": [
+   200,
+   "https://mont-sainte-anne.com/",
+   179966,
+   null
+  ],
+  "robots": "User-agent: * | Disallow:",
+  "pages": [
+   [
+    "",
+    "https://mont-sainte-anne.com/location-velo-de-montagne/condition-ete/",
+    200,
+    201577,
+    "open:2",
+    "closed:8",
+    "attr:11",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/5460 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fete%2Fconditions-sentiers%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fete%2Fconditions-sentiers%2F&#038;format=xml"
+   ],
+   [
+    "",
+    "https://mont-sainte-anne.com/conditions/",
+    200,
+    177155,
+    "open:2",
+    "closed:1",
+    "attr:19",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/8330 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fconditions-de-neige-ski-alpin%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fconditions-de-neige-ski-alpin%2F&#038;format=xml"
+   ],
+   [
+    "",
+    "https://mont-sainte-anne.com/conditions/?soir",
+    200,
+    177155,
+    "open:2",
+    "closed:1",
+    "attr:19",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/8330 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fconditions-de-neige-ski-alpin%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fconditions-de-neige-ski-alpin%2F&#038;format=xml"
+   ],
+   [
+    "conditions de neige",
+    "https://mont-sainte-anne.com/conditions-de-neige-ski-alpin/",
+    200,
+    176770,
+    "open:2",
+    "closed:1",
+    "attr:19",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/8330 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fconditions-de-neige-ski-alpin%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fconditions-de-neige-ski-alpin%2F&#038;format=xml"
+   ],
+   [
+    "CARTES DE LA MONTAGNE",
+    "https://mont-sainte-anne.com/cartes-des-pistes-ski-alpin/",
+    200,
+    164958,
+    "open:0",
+    "closed:0",
+    "attr:5",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/1130 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fcartes-des-pistes-ski-alpin%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fcartes-des-pistes-ski-alpin%2F&#038;format=xml"
+   ],
+   [
+    "Parcs à neige",
+    "https://mont-sainte-anne.com/parcs-a-neige-au-mont-sainte-anne/",
+    200,
+    162098,
+    "open:0",
+    "closed:0",
+    "attr:5",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/302 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fparcs-a-neige-au-mont-sainte-anne%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fparcs-a-neige-au-mont-sainte-anne%2F&#038;format=xml"
+   ],
+   [
+    "Leçon de ski et planche",
+    "https://mont-sainte-anne.com/ecole-sports-de-neige-telus/",
+    200,
+    168128,
+    "open:0",
+    "closed:0",
+    "attr:5",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/246 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fecole-sports-de-neige-telus%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fecole-sports-de-neige-telus%2F&#038;format=xml"
+   ],
+   [
+    "Conditions des sentiers",
+    "https://mont-sainte-anne.com/ete/conditions-sentiers/",
+    200,
+    201577,
+    "open:2",
+    "closed:8",
+    "attr:11",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/5460 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fete%2Fconditions-sentiers%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fete%2Fconditions-sentiers%2F&#038;format=xml"
+   ],
+   [
+    "ÉCOLE SPORTS DE NEIGE TELUS",
+    "https://mont-sainte-anne.com/cours-dinitiation-au-mont-sainte-anne/",
+    200,
+    168279,
+    "open:0",
+    "closed:0",
+    "attr:5",
+    "/refresh/refresh.php?lang=fr",
+    "https://mont-sainte-anne.com/wp-content/themes/kallyas-child/js/rcr_conditionsstatus.js?ver=1.101 https://mont-sainte-anne.com/wp-json/ https://mont-sainte-anne.com/wp-json/wp/v2/pages/568 https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fcours-dinitiation-au-mont-sainte-anne%2F https://mont-sainte-anne.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fmont-sainte-anne.com%2Fcours-dinitiation-au-mont-sainte-anne%2F&#038;format=xml"
+   ]
+  ]
+ }
+}
