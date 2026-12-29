@@ -16,10 +16,11 @@ jobs:
           grep -c . scripts/tmp/tree.txt; grep parquet scripts/tmp/tree.txt
           git -C data checkout HEAD -- $(grep -E '(runs|lifts|ski_areas?)[^/]*\.parquet$' scripts/tmp/tree.txt)
           mkdir -p geo; find data -name '*.parquet' -exec cp {} geo/ \;
-      - run: python scripts/tmp/find.py
+      - run: python scripts/tmp/base.py
+      - run: python scripts/build-maps.py roundtop crotched sunapee attitash wildcat stoneham msa crestedbutte telluride parkcity berkshireeast bigrock blackme bousquet camden catamount dartmouth middlebury mohawk abram patspeak ragged saskadena tenney titus whaleback owlshead sutton massif edouard bearcreek mapleski westmountain powderridge mcintyre kingpine blacknh blueknob granby sunlight powderhorn
       - run: |
           git config user.name "ski-map-bot"
           git config user.email "ski-map-bot@users.noreply.github.com"
-          git add scripts/tmp
-          git commit -m "Find mountains in the map data"
+          git add scripts/tmp site/maps
+          git commit -m "Build the new maps"
           git push
