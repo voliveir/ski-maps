@@ -300,7 +300,7 @@ export const READERS = {
   mountpeter: { url: 'https://mtpeter.com/snow-report/', parse: d => {
     const rows = k => all(d, '.snow-report-table table').filter(t => k.test(clean(t.querySelector('th')?.textContent))).flatMap(t => all(t, 'tbody tr')).map(r => all(r, 'td').map(c => clean(c.textContent))).filter(c => c[0] && !/tubing/i.test(c[0]));
     const trails = rows(/^trail/i).map(c => [c[0].replace(/^(.*) (upper|lower)$/i, '$2 $1'), st(c[1]), /\bMG\b/.test(c[3])]), skiing = trails.some(t => t[1] === 'open');
-    const date = (clean(d.body.textContent).match(/Report for:\s*([A-Z][a-z]+ \d+, \d{4})/) || [])[1];
+    const date = (all(d, 'p').map(p => clean(p.textContent)).join(' ').match(/Report for:\s*([A-Z][a-z]+ \d+, \d{4})/) || [])[1];
     // The lift list can say "Open" before the season starts, so no lift counts as open while every trail is closed.
     return { trails, lifts: rows(/^lift/i).map(c => [c[0], skiing ? st(c[1]) : 'closed']), note: date && `Mount Peter’s report is dated ${date}.` };
   } },
