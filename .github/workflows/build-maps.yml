@@ -1,25 +1,16 @@
 name: Build maps
-# Rebuilds map files from the openskistats data. Run it by hand; update.yml then publishes on the next update.
 on:
-  workflow_dispatch:
-    inputs:
-      ids: { description: 'Mountains to build, such as "catamount mohawk"', required: true }
+  push:
+    branches: [new-maps]
 permissions: { contents: write }
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pip install polars numpy scipy opencv-python-headless
-      - run: |
-          git clone -q --depth 1 --filter=blob:none --no-checkout -b data https://github.com/dhimmel/openskistats data
-          git -C data checkout HEAD -- runs.parquet lifts.parquet
-          mkdir -p geo; mv data/*.parquet geo/
-      - run: python scripts/build-maps.py $IDS
-        env: { IDS: '${{ inputs.ids }}' }
+      - run: npm ci && node scripts/tmp/probe.mjs
       - run: |
           git config user.name "ski-map-bot"
           git config user.email "ski-map-bot@users.noreply.github.com"
-          git add site/maps
-          git commit -m "Rebuild maps" || exit 0
-          git pull --rebase && git push
+          git add scripts/tmp
+          git commit -m "Check report pages" && git push
