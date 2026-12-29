@@ -30,11 +30,12 @@ export function epic(j) {
   for (const l of j.Lifts || j.GroomingAreas.flatMap(a => a.Lifts || [])) lifts.push([l.Name.trim(), l.Status === 'Open' ? 1 : /hold|sched/i.test(l.Status) ? 2 : 0]);
   return { updated: j.sourceLastUpdated || j.Date, trails: dedupe(trails), lifts: dedupe(lifts) };
 }
+const dom = h => parseHTML(/<html/i.test(h) ? h : `<!DOCTYPE html><html><body>${h}</body></html>`).document;
 export async function read(id) {
   const [, pass, , key, page] = RESORTS[id];
-  if (pass === 'Epic') return { page, ...epic(await get(FEED + key + '/terrain/latest.json', true)) };
+  if (key) return { page, ...epic(await get(FEED + key + '/terrain/latest.json', true)) };
   const r = READERS[id], raw = await get(r.url, r.json);
-  const o = r.parse(r.json || r.text ? raw : parseHTML(raw).document);
+  const o = r.parse(r.json || r.text ? raw : dom(raw), dom);
   const time = Date.parse(o.updated);
   const row = ([n, s, g]) => [n, CODE[s] ?? 0, g ? 1 : 0];
   return { page: r.page || r.url, note: r.note, updated: time && /\dT\d/.test(o.updated) ? o.updated : undefined, trails: dedupe(o.trails.map(row)), lifts: dedupe(o.lifts.map(row)) };

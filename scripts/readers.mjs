@@ -26,10 +26,30 @@ const orda = d => {
 };
 
 // Berkshire East and Catamount share one status widget: a check mark is open, a cross is closed.
-const dispatch = d => ({
-  trails: all(d, '.col-06').filter(r => r.querySelector('.col-6') && r.querySelector('.col-1 i')).map(r => [clean(r.querySelector('.col-6').textContent), /fa-check/.test(r.querySelector('.col-1 i').className) ? 'open' : 'closed']),
-  lifts: all(d, '.col-03').filter(r => r.querySelector('i')).map(r => [clean(r.textContent), /fa-check/.test(r.querySelector('i').className) ? 'open' : 'closed']),
-});
+const dispatch = d => {
+  const out = { trails: [], lifts: [] }, open = e => /fa-check/.test(e.className) ? 'open' : 'closed';
+  for (const k of all(d, '.accordion-item')) { // uphill routes are listed in their own section
+    if (/uphill|hik|bike/i.test(k.querySelector('.accordion-header')?.textContent)) continue;
+    for (const r of all(k, '.col-06')) { const n = r.querySelector('.col-6'), i = r.querySelector('.col-1 i'); if (n && i && !/uphill/i.test(n.textContent)) out.trails.push([clean(n.textContent), open(i)]); }
+    for (const r of all(k, '.col-03')) { const i = r.querySelector('i'); if (i) out.lifts.push([clean(r.textContent), open(i)]); }
+  }
+  return out;
+};
+// Stoneham and Mont-Sainte-Anne send their report as a script that fills in the page.
+const rcr = (js, dom) => {
+  const out = { trails: [], lifts: [] };
+  for (const [, id, html] of js.matchAll(/getElementById\('((?:trails|lifts)-[\w-]*day-element[\w-]*)'\)\.innerHTML\s*=\s*'((?:[^'\\]|\\.)*)'/g)) {
+    if (/-(xc|ss|fb|sto)$/.test(id)) continue;
+    const d = dom(html.replace(/\\(.)/g, '$1')), name = e => clean(e.textContent).replace(/^\w{1,3}\s?-\s/, '');
+    for (const r of all(d, '.trail-column-row')) { const n = r.querySelector('.trail-name, .trail-name-list'), i = r.querySelector('.trail-open img'); if (n && i) out.trails.push([name(n), /open|partiel/.test(i.getAttribute('src')) ? 'open' : 'closed', !!r.querySelector('.trail-groom img')]); }
+    for (const r of all(d, '.lift-column-row')) { const n = r.querySelector('.lift-name'); if (n) out.lifts.push([name(n), r.querySelector('.lift-open .icon-check') ? 'open' : 'closed']); }
+  }
+  out.updated = eastern((js.match(/20\d\d-\d\d-\d\d \d+:\d\d/) || [])[0]);
+  return out;
+};
+// "2026-12-28 9:19", Eastern time
+const eastern = s => { const m = s?.match(/(\d{4}-(\d\d)-(\d\d)) (\d+):(\d\d)/); return m && `${m[1]}T${m[4].padStart(2, '0')}:${m[5]}:00-0${+m[2] > 3 && +m[2] < 11 || (m[2] === '03' && +m[3] > 13) ? 4 : 5}:00`; };
+const sutName = r => { const w = words(r.querySelector('.-status').previousElementSibling).filter(t => t[0] !== '['); return w[w.length - 1] || ''; };
 const title = s => s.toLowerCase().replace(/(^|[\s(+-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 // The visible words and picture labels of a page part, in order
 const words = n => { const out = []; (function walk(e) { for (const c of e.childNodes) { if (c.nodeType === 3) { const t = clean(c.textContent); if (t) out.push(t); } else if (c.nodeType === 1 && !/^(script|style|svg|noscript)$/i.test(c.tagName)) { if (/^img$/i.test(c.tagName)) out.push('[' + clean(c.getAttribute('alt')) + ']'); else walk(c); } } })(n); return out; };
@@ -132,7 +152,7 @@ export const READERS = {
   } },
   saskadena: { url: 'https://www.saskadenasix.com/winter/conditions', parse: d => {
     const out = { trails: [], lifts: [] };
-    for (const r of all(d, '.node--type-lift-trail')) { const s = r.querySelector('.status'); if (s) out[r.querySelector('.level') ? 'trails' : 'lifts'].push([clean(r.querySelector('.title').textContent), st(s.textContent), /\bgroomed/i.test(r.querySelector('.conditions')?.textContent || '')]); }
+    for (const r of all(d, '.node--type-lift-trail')) { const s = r.querySelector('.status'); if (s && !/uphill/i.test(r.textContent)) out[r.querySelector('.level') ? 'trails' : 'lifts'].push([clean(r.querySelector('.title').textContent), st(s.textContent), /\bgroomed/i.test(r.querySelector('.conditions')?.textContent || '')]); }
     return out;
   } },
   whaleback: { url: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTfwVYiMuY-cJ5JnFm4pJm1Xs94I7Yfl2KJsCsBGOgTP99octXx3JxyYIur1xQCZKn4r8zOx14JXU2k/pub?single=true&output=csv&gid=0', page: 'https://www.whaleback.com/trail-report', text: true, parse: t => {
@@ -149,12 +169,12 @@ export const READERS = {
   } },
   granby: { url: 'https://granbyranch.com/mountain-info/', parse: d => {
     const out = { trails: [], lifts: [] };
-    for (const r of all(d, '.gbr-trail-row')) out[/--lift/.test(r.className) ? 'lifts' : 'trails'].push([clean(r.querySelector('.gbr-trail-row__name').textContent), /--open/.test(r.className) ? 'open' : /--hold/.test(r.className) ? 'hold' : 'closed', !!r.querySelector('.gbr-trail-row__groomed')]);
+    for (const r of all(d, '.gbr-trail-row')) if (!/uphill|nordic|snowshoe|fat ?bike|hiking/i.test(r.textContent + (r.closest('.gbr-trail-section')?.querySelector('.gbr-trail-trigger__label')?.textContent || ''))) out[/--lift/.test(r.className) ? 'lifts' : 'trails'].push([clean(r.querySelector('.gbr-trail-row__name').textContent), /--open/.test(r.className) ? 'open' : /--hold/.test(r.className) ? 'hold' : 'closed', !!r.querySelector('.gbr-trail-row__groomed')]);
     return out;
   } },
-  blackme: { url: 'https://skiblackmountain.org/mountain-report', note: 'Black Mountain leaves a trail blank when it is not open.', parse: d => {
+  blackme: { url: 'https://skiblackmountain.org/mountain-report', parse: d => {
     const t = all(d, 'table').find(x => /Day Status/.test(x.textContent)), rows = all(t, 'tr').map(r => all(r, 'td').map(c => clean(c.textContent).replace(/[♦\s]*♦\s*/g, ''))).filter(c => c.length > 2 && c[0]);
-    return { trails: rows.filter(c => !/backcountry/i.test(c.join())).map(c => [c[0], /open/i.test(c[1]) || /open/i.test(c[4]) ? 'open' : 'closed', /yes|x|groomed|✓|✔/i.test(c[2])]), lifts: [] };
+    return { trails: rows.filter(c => !/backcountry/i.test(c.join())).map(c => [c[0], /open/i.test(c[1]) ? 'open' : 'closed', /^(yes|x$|groomed)/i.test(c[2])]), lifts: [] };
   } },
   bearcreek: { url: 'https://www.bcmountainresort.com/activities/ski-snowboarding/ski-conditions/', parse: d => {
     const out = { trails: [], lifts: [] }, w = words(d.body); let k = 'lifts', o;
@@ -185,14 +205,14 @@ export const READERS = {
     return out;
   } },
   sunlight: { url: 'https://sunlightmtn.com/explore/mountain-status/', parse: d => ({
-    trails: all(d, '.trl_nm').map(n => { const g = n.querySelector('span')?.textContent || ''; return [clean(n.textContent.replace(g, '')), /\bopen\b/i.test(n.nextElementSibling?.textContent) ? 'open' : 'closed', /GROOMED/.test(g) && !/NOT_/.test(g)]; }),
+    trails: all(d, '.trl_nm').filter(n => !/hike-out|(green|orange) route/i.test(n.textContent)).map(n => { const g = n.querySelector('span')?.textContent || ''; return [clean(n.textContent.replace(g, '')), /\bopen\b/i.test(n.nextElementSibling?.textContent) ? 'open' : 'closed', /GROOMED/.test(g) && !/NOT_/.test(g)]; }),
     lifts: all(d, 'li').filter(r => /chair|carpet|lift/i.test(r.querySelector('.condens_lgt')?.textContent || '') && r.querySelector('.condens_bld')).map(r => [clean(r.querySelector('.condens_lgt').textContent), st(r.querySelector('.condens_bld').textContent)]),
   }) },
-  sutton: { url: 'https://montsutton.com/conditions/', parse: d => ({ trails: all(d, '.flexible_liste_des_pistes_list_row').filter(r => r.querySelector('.-status.-open, .-status.-closed')).map(r => [words(r.querySelector('.flexible_liste_des_pistes_list_cell')).filter(t => t[0] !== '[').join(' '), r.querySelector('.-status.-open') ? 'open' : 'closed', /^dam/i.test(clean(r.querySelector('.-surface')?.textContent))]), lifts: [] }) },
-  owlshead: { url: 'https://owlshead.com/conditions-de-ski/', parse: d => ({ trails: all(d, '.table-row').filter(r => r.querySelector('.slope-state span')).map(r => [clean(r.querySelector('.name').textContent), /slope-open/.test(r.querySelector('.slope-state').innerHTML) ? 'open' : 'closed', !!r.querySelector('.icon-damee')]), lifts: [] }) },
+  sutton: { url: 'https://montsutton.com/conditions/', parse: d => ({ trails: all(d, '.flexible_liste_des_pistes_list_row').filter(r => r.querySelector('.-status.-open, .-status.-closed')).map(r => [sutName(r), r.querySelector('.-status.-open') ? 'open' : 'closed', /^dam/i.test(clean(r.querySelector('.-surface')?.textContent))]), lifts: [] }) },
+  owlshead: { url: 'https://owlshead.com/conditions-de-ski/', parse: d => ({ trails: all(d, '.table-row').filter(r => r.querySelector('.slope-state span')).map(r => [clean(r.querySelector('.name').textContent), /slope-open/.test(r.querySelector('.slope-state').innerHTML) ? 'open' : 'closed', !!r.querySelector('.icon-damee')]), lifts: all(d, '.section-piste .slope-name').map(r => [clean(r.querySelector('.label-title')?.textContent).replace(/^\d+\. /, ''), r.querySelector('.section-open') ? 'open' : 'closed']), updated: eastern((d.body.textContent.match(/Dernière modification:\s*([\d-]+ [\d:]+)/) || [])[1]) }) },
   abram: { url: 'https://www.mtabram.com/winter/mountain-report/', parse: d => {
     const out = { trails: [], lifts: [] };
-    for (const t of all(d, '.trail-title')) { const v = all(t.closest('.g-cols'), '.w-post-elm-value').map(x => clean(x.textContent)), n = clean(t.textContent); if (v.length) out[/chair|lift|t-bar|carpet|triple|double|tow/i.test(n) ? 'lifts' : 'trails'].push([n, st(v[0]), /yes/i.test(v[1])]); }
+    for (const t of all(d, '.trail-title')) { const v = all(t.closest('.g-cols'), '.w-post-elm-value').map(x => clean(x.textContent)), n = clean(t.textContent); if (v.length && !/uphill/i.test(n)) out[/chair|wayback|lift|t-bar|carpet|triple|double|tow/i.test(n) ? 'lifts' : 'trails'].push([n, st(v[0]), /yes/i.test(v[1])]); }
     return out;
   } },
   camden: { url: 'https://camdensnowbowl.com/current-conditions/', parse: d => {
@@ -211,10 +231,12 @@ export const READERS = {
     const out = { trails: [], lifts: [] };
     for (const r of all(d, '.elementor-inner-section')) {
       const w = words(r).filter(t => t[0] !== '['), s = w.slice(1).find(t => /^(open|closed|scheduled|on hold|hold)$/i.test(t));
-      if (!w.length || /^(lifts|carpets|trails|open|closed|status)$/i.test(w[0])) continue;
+      if (!w.length || /^(lifts|carpets|trails|open|closed|scheduled|on hold|status)$/i.test(w[0])) continue;
       const lift = /\b(chair|carpet)\b/i.test(w[0]); if (!lift && !s || /tube|tubing/i.test(w[0])) continue;
-      out[lift ? 'lifts' : 'trails'].push([title(w[0]).replace(/ \(.*/, ''), s ? st(s) : 'closed', w.some(t => /^groomed/i.test(t))]);
+      out[lift ? 'lifts' : 'trails'].push([title(w[0]).replace(/ \(.*/, '').replace(/ St$/, ' Street'), s ? st(s) : 'closed', w.some(t => /^groomed/i.test(t))]);
     }
     return out;
   } },
+  stoneham: { url: 'https://ski-stoneham.com/refresh/refresh.php?lang=fr', page: 'https://ski-stoneham.com/montagne/conditions/conditions-generales/', text: true, parse: rcr },
+  msa: { url: 'https://mont-sainte-anne.com/refresh/refresh.php?lang=fr', page: 'https://mont-sainte-anne.com/conditions-de-neige-ski-alpin/', text: true, parse: rcr },
 };
