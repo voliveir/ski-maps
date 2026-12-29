@@ -1,0 +1,13 @@
+name: Probe
+on: { push: { branches: [probe-readers] } }
+permissions: { contents: read }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://www.patspeak.com/the-mountain/mountain-info/snow-report/ https://blueknob.com/trail-map-conditions/ https://westmountain.com/trail-conditions/ https://skitenney.propapps.io/snow-report/; do
+            curl -sL -m 45 -A 'personal-trail-map (updates a private ski map a few times a day)' -o p.html -w "%{http_code} %{size_download} $u\n" "$u" || true
+            grep -oiE '<title>[^<]*' p.html | head -1; grep -ciE 'badge-open|opentrail|pp-table-row|SnowReport-Trail' p.html || true
+          done
+          curl -s -m 30 -A 'personal-trail-map (updates a private ski map a few times a day)' https://skitenney.propapps.io/robots.txt | grep -v '^#' || true
