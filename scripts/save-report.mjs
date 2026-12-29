@@ -1,7 +1,7 @@
 // Saves one browser summary (from browser-read.js) as reports/<id>.json, after checking that it makes sense.
 // Run: node scripts/save-report.mjs summary.json [more.json ...]
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-const root = new URL('../', import.meta.url), IDS = ['smuggs', 'whiteface', 'gore', 'belleayre', 'middlebury', 'dartmouth', 'titus', 'blueknob'];
+const root = new URL('../', import.meta.url), IDS = ['smuggs', 'whiteface', 'gore', 'belleayre', 'middlebury', 'dartmouth', 'titus', 'blueknob', 'patspeak'];
 const status = JSON.parse(await readFile(new URL('site/status.json', root), 'utf8')).resorts;
 await mkdir(new URL('reports/', root), { recursive: true });
 // "Monday, Dec 28, 2026 at 01:46 pm" or "12/28/2026 5:55 am", Eastern time
@@ -24,7 +24,7 @@ function expect(e, trails, lifts) {
   const day = near(e.day);
   return day && { day, trails: e.trails, lifts: e.lifts };
 }
-const PAGE = { smuggs: 'https://www.smuggs.com/conditions/winter-report/', whiteface: 'https://whiteface.com/mountain/conditions/', gore: 'https://goremountain.com/the-mountain/conditions/', belleayre: 'https://www.belleayre.com/mountain/conditions/', middlebury: 'https://middleburysnowbowl.com/conditions/', dartmouth: 'https://dartmouthskiway.com/mountain-2/', titus: 'https://www.titusmountain.com/conditions', blueknob: 'https://blueknob.com/trail-map-conditions/' };
+const PAGE = { smuggs: 'https://www.smuggs.com/conditions/winter-report/', whiteface: 'https://whiteface.com/mountain/conditions/', gore: 'https://goremountain.com/the-mountain/conditions/', belleayre: 'https://www.belleayre.com/mountain/conditions/', middlebury: 'https://middleburysnowbowl.com/conditions/', dartmouth: 'https://dartmouthskiway.com/mountain-2/', titus: 'https://www.titusmountain.com/conditions', blueknob: 'https://blueknob.com/trail-map-conditions/', patspeak: 'https://www.patspeak.com/the-mountain/mountain-info/snow-report/' };
 let bad = 0;
 for (const f of process.argv.slice(2)) {
   try {

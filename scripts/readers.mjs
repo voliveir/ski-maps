@@ -266,11 +266,6 @@ export const READERS = {
     }
     return out;
   } },
-  patspeak: { url: 'https://wp-api.patspeak.com/api/SnowReport/Status?v=0', page: 'https://www.patspeak.com/the-mountain/mountain-info/snow-report/', json: true, parse: j => {
-    const row = r => [clean(r.Name), r.Status?.Open ? 'open' : 'closed', !!r.Status?.Grooming], on = r => r.Active;
-    const last = [...j.Lifts, ...j.Trails].map(r => r.UpdatedOn || '').sort().pop(); // Eastern time
-    return { trails: j.Trails.filter(r => on(r) && !/park$/i.test(clean(r.Name))).map(row), lifts: j.Lifts.filter(on).map(row), updated: eastern(last?.replace('T', ' ')) };
-  } },
   tenney: { url: 'https://skitenney.propapps.io/snow-report/', page: 'https://skitenney.com/snow-report/', parse: d => {
     const out = snowReport(d), text = clean(d.body.textContent), date = t => { const x = new Date(t + ' 12:00 UTC'); return isNaN(x) ? '' : x.toISOString().slice(0, 10); };
     out.trails = out.trails.filter(t => !/uphill/i.test(t[0]));

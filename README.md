@@ -21,7 +21,7 @@ Needs Node 22 or newer.
 
 ## Mountains that update twice a day
 
-Smugglers' Notch, Belleayre, Gore, Whiteface and Blue Knob turn away GitHub's servers (`HTTP 403`), though their robots.txt allows automated visits. Middlebury, Dartmouth and Titus fill in their lists with a script, so they only work in a browser. All eight are read twice a day in a normal browser instead, before the lifts open and after they close:
+Smugglers' Notch, Belleayre, Gore, Whiteface and Blue Knob turn away GitHub's servers (`HTTP 403`), though their robots.txt allows automated visits. Middlebury, Dartmouth, Titus and Pats Peak fill in their lists with a script, so they only work in a browser. All nine are read twice a day in a normal browser instead, before the lifts open and after they close:
 
 1. Open each report page and run `scripts/browser-read.js` in it:
    - https://www.smuggs.com/conditions/winter-report/
@@ -29,6 +29,7 @@ Smugglers' Notch, Belleayre, Gore, Whiteface and Blue Knob turn away GitHub's se
    - https://goremountain.com/the-mountain/conditions/
    - https://www.belleayre.com/mountain/conditions/
    - https://blueknob.com/trail-map-conditions/
+   - https://www.patspeak.com/the-mountain/mountain-info/snow-report/
    - https://ski-middlebury.app.alpinemedia.com/embed/lifts-trails/conditions?resort=middlebury-snowbowl (the list inside https://middleburysnowbowl.com/conditions/)
    - https://dartmouth-skiway.app.alpinemedia.com/embed/lifts-trails/conditions (the list inside https://dartmouthskiway.com/mountain-2/)
    - https://www-titusmountain-com.filesusr.com/html/7205d4_700a841aebd9be1a13dc582a5b33dfe6.html (the report inside https://www.titusmountain.com/conditions; if the resort republishes it, this address changes)

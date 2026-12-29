@@ -1,11 +1,11 @@
 // Run this in the browser console on one of the browser-read report pages (listed in README.md). It reads the open page and returns a short summary.
 await (async () => {
-  const id = { 'smuggs.com': 'smuggs', 'whiteface.com': 'whiteface', 'goremountain.com': 'gore', 'belleayre.com': 'belleayre', 'ski-middlebury.app.alpinemedia.com': 'middlebury', 'dartmouth-skiway.app.alpinemedia.com': 'dartmouth', 'www-titusmountain-com.filesusr.com': 'titus', 'blueknob.com': 'blueknob' }[location.hostname.replace(/^www\./, '')];
+  const id = { 'smuggs.com': 'smuggs', 'whiteface.com': 'whiteface', 'goremountain.com': 'gore', 'belleayre.com': 'belleayre', 'ski-middlebury.app.alpinemedia.com': 'middlebury', 'dartmouth-skiway.app.alpinemedia.com': 'dartmouth', 'www-titusmountain-com.filesusr.com': 'titus', 'blueknob.com': 'blueknob', 'patspeak.com': 'patspeak' }[location.hostname.replace(/^www\./, '')];
   const clean = s => (s || '').replace(/\s+/g, ' ').trim(), T = new Map(), L = new Map();
   const add = (m, n, s, g) => { const o = m.get(n); if (n && (!o || (s === 'open' && o[0] !== 'open'))) m.set(n, [s, g]); };
   const st = s => /open/i.test(s) && !/closed/i.test(s) ? 'open' : /hold|delay|sched/i.test(s) ? 'hold' : 'closed';
   let updated, expected, day, count;
-  const own = ['middlebury', 'dartmouth', 'titus', 'blueknob'].includes(id), stop = error => JSON.stringify({ id, error }); // these also return every name
+  const own = ['middlebury', 'dartmouth', 'titus', 'blueknob', 'patspeak'].includes(id), stop = error => JSON.stringify({ id, error }); // these also return every name
   const until = async f => { for (let i = 0; i < 40 && !f(); i++) await new Promise(r => setTimeout(r, 500)); return f(); };
   if (id === 'smuggs') {
     for (const r of document.querySelectorAll('.facility-report_item')) {
@@ -36,6 +36,13 @@ await (async () => {
     }
     const t = clean(document.body.innerText), u = t.match(/\d+\/\d+\/(\d{4}) · Reported (\d+\/\d+) at (\d+:\d\d) ([ap])\.?m/i); updated = u && `${u[2]}/${u[1]} ${u[3]} ${u[4]}m`;
     count = +(t.match(/Open Trails (\d+) \/ \d+/i) || [])[1] || undefined;
+  } else if (id === 'patspeak') {
+    if (!await until(() => document.querySelector('.trail-row') && document.querySelector('.lift-row'))) return stop('the trail list did not load');
+    for (const r of document.querySelectorAll('.trail-row, .lift-row')) {
+      const n = clean(r.querySelector('strong')?.textContent), b = r.querySelector('.badge')?.className || '';
+      if (!/park$/i.test(n)) add(r.className.includes('lift-row') ? L : T, n, /badge-open/.test(b) ? 'open' : /hold/.test(b) ? 'hold' : 'closed', !!r.querySelector('[alt="Grooming Icon"]'));
+    }
+    count = +(clean(document.body.innerText).match(/(\d+) Trails Open/i) || [])[1] || undefined;
   } else if (id === 'blueknob') {
     for (const c of document.querySelectorAll('.column.trail')) {
       const w = c.closest('.wrap'); if (!w.querySelector('.opentrail')) continue; // weather and summary rows
