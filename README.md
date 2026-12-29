@@ -1,6 +1,6 @@
 # My ski trail maps
 
-Trail maps with open and closed status for 67 Epic, Indy and Ski3 mountains. 64 of them also show what is open; the rest have a map only.
+Trail maps with open and closed status for 68 Epic, Indy, Ikon and Ski3 mountains. 65 of them also show what is open; the rest have a map only.
 
 ## Put it online with automatic updates (about 5 minutes)
 
@@ -42,7 +42,7 @@ If one of these sites ever shows a block or a human check in the browser, leave 
 
 ## Crowded mountains
 
-When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic reports; mountains without them show fewer names until you zoom.
+When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic and Killington reports; mountains without them show fewer names until you zoom.
 
 ## Mountains with a map but no live report
 
@@ -77,9 +77,9 @@ The page keeps the last good report and shows its date. The log lists the mounta
 
 - **Trail and lift lines:** OpenStreetMap contributors (ODbL), through OpenSkiMap and openskistats. Keep the credit on the page.
 - **Epic status:** the community feed github.com/jacobschulman/ski-run-scraper. Stoneham and Mont-Sainte-Anne come from their own sites.
-- **Indy and Ski3 status:** each resort's own report page. Check their terms before sharing the site widely.
+- **Indy, Ikon and Ski3 status:** each resort's own report page. Check their terms before sharing the site widely.
 - **3D terrain:** built from the elevations along each trail and lift, so it is approximate away from the trails. Heights are stretched to make the slopes easier to see.
-- **Trail difficulty:** from the resort for Epic, from OpenStreetMap for Indy and Ski3, so a color can differ from the resort's own map.
+- **Trail difficulty:** from the resort for Epic and Killington, from OpenStreetMap for Indy and Ski3, so a color can differ from the resort's own map.
 
 `scripts/build-maps.py` is the script that builds the 3D terrain. You only need it to rebuild the maps. The viewer itself is `site/view3d.js`.
 

@@ -55,6 +55,7 @@ export const RESORTS = {
   sunlight: ["Sunlight", 'Indy', 'CO'],
   powderhorn: ["Powderhorn", 'Indy', 'CO'],
   massif: ["Massif du Sud", 'Indy', 'QC'],
+  killington: ['Killington', 'Ikon', 'VT'],
   patspeak: ["Pats Peak", 'Indy', 'NH'],
   tenney: ["Tenney", 'Indy', 'NH'],
   westmountain: ["West Mountain", 'Indy', 'NY'],

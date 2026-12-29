@@ -37,7 +37,7 @@ export async function read(id) {
   const r = READERS[id], raw = await get(r.url, r.json);
   const o = r.parse(r.json || r.text ? raw : dom(raw), dom);
   const time = Date.parse(o.updated);
-  const row = ([n, s, g]) => [n, CODE[s] ?? 0, g ? 1 : 0];
+  const row = ([n, s, g, d, area]) => [n, CODE[s] ?? 0, g ? 1 : 0, ...(area ? [d, area] : [])]; // a few resorts also give difficulty and area
   return { page: r.page || r.url, note: o.note || r.note, updated: time && /\dT\d/.test(o.updated) ? o.updated : undefined, trails: dedupe(o.trails.map(row)), lifts: dedupe(o.lifts.map(row)) };
 }
 

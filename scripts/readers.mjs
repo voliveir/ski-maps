@@ -266,6 +266,12 @@ export const READERS = {
     }
     return out;
   } },
+  killington: { url: 'https://killington.com/lifts-and-trails-status', parse: d => {
+    // Terrain parks and uphill routes are listed as trails too, but the resort doesn't count them.
+    const trails = [], g = { green: 'g', blue: 'b', black: 'k', double_black: 'x' }, state = s => /^(open|hold)$/.test(s) ? s : 'closed';
+    for (const s of all(d, '.area-section')) for (const r of all(s, '.trail-row')) if (r.getAttribute('data-type') === 'alpine_trail') trails.push([clean(r.querySelector('.trail-name').textContent), state(r.getAttribute('data-trail-status')), /feature::groomed/.test(r.getAttribute('data-filter-values')), g[r.getAttribute('data-difficulty')] || '', clean(s.querySelector('h2')?.textContent)]);
+    return { trails, lifts: all(d, '.lift-row').map(r => { const n = r.querySelector('.lift-name').cloneNode(true); all(n, 'svg, .lift-type').forEach(x => x.remove()); return [clean(n.textContent), state(r.getAttribute('data-lift-status'))]; }) };
+  } },
   tenney: { url: 'https://skitenney.propapps.io/snow-report/', page: 'https://skitenney.com/snow-report/', parse: d => {
     const out = snowReport(d), text = clean(d.body.textContent), date = t => { const x = new Date(t + ' 12:00 UTC'); return isNaN(x) ? '' : x.toISOString().slice(0, 10); };
     out.trails = out.trails.filter(t => !/uphill/i.test(t[0]));
