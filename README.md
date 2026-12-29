@@ -1,6 +1,6 @@
 # My ski trail maps
 
-Trail maps with open and closed status for 70 Epic, Indy, Ikon, Ski3 and independent mountains. 67 of them also show what is open; the rest have a map only.
+Trail maps with open and closed status for 75 Epic, Indy, Ikon, Ski3 and independent mountains. 71 of them also show what is open; the rest have a map only.
 
 ## Put it online with automatic updates (about 5 minutes)
 
@@ -50,7 +50,7 @@ When more than 40 trails are open, the full view shows area names instead of tra
 
 ## Mountains with a map but no live report
 
-3 mountains have a map but no open-trail report: their row says "Map only" and links to the resort (list `W` in `site/index.html`). McIntyre and Mont Édouard only give totals, and Maple Ski Ridge only gives hours and news (December 2026). To add a report, give the mountain an entry in `scripts/resorts.mjs` and a reader in `scripts/readers.mjs` (or an Epic feed key).
+4 mountains have a map but no open-trail report: their row says "Map only" and links to the resort (list `W` in `site/index.html`). McIntyre and Mont Édouard only give totals, and Maple Ski Ridge only gives hours and news (December 2026). Blue Mountain (PA) publishes its report as a picture. To add a report, give the mountain an entry in `scripts/resorts.mjs` and a reader in `scripts/readers.mjs` (or an Epic feed key).
 
 To add a new mountain, put its OpenSkiMap area in `scripts/build-maps.py`, add it to the workflow **Actions > Build maps**, and list it in `R`, `W` and `AT` in `site/index.html`.
 

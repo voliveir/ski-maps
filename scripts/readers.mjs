@@ -49,6 +49,8 @@ const rcr = (js, dom) => {
 };
 // "2026-12-28 9:19", Eastern time
 const eastern = s => { const m = s?.match(/(\d{4}-(\d\d)-(\d\d)) (\d+):(\d\d)/); return m && `${m[1]}T${m[4].padStart(2, '0')}:${m[5]}:00-0${+m[2] > 3 && +m[2] < 11 || (m[2] === '03' && +m[3] > 13) ? 4 : 5}:00`; };
+// "December 29, 2026" with an hour, minutes and "p", Eastern time
+const spoken = (date, h, min, ap) => { const x = new Date(date + ' 12:00 UTC'); return isNaN(x) ? undefined : eastern(`${x.toISOString().slice(0, 10)} ${+h % 12 + (/p/i.test(ap) ? 12 : 0)}:${min}`); };
 const sutName = r => { const w = words(r.querySelector('.-status').previousElementSibling).filter(t => t[0] !== '['); const n = w[w.length - 1] || ''; return /\(haut/.test(n) ? 'Upper ' + n.replace(/ \(.*/, '') : /\(bas/.test(n) ? 'Lower ' + n.replace(/ \(.*/, '') : n; };
 const title = s => s.toLowerCase().replace(/(^|[\s(+-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 // The visible words and picture labels of a page part, in order
@@ -288,6 +290,38 @@ export const READERS = {
       if (c.length < 2) { if (/^(easiest|more difficult|most difficult|experts? only)$/i.test(c[0])) k = 'trails'; else if (/^lifts$/i.test(c[0])) k = 'lifts'; else if (/^snow$/i.test(c[0])) k = ''; }
       else if (k && /^(open|closed|partial|on hold|hold)/i.test(c[1]) && !/tubing|terrain park/i.test(c[0])) out[k].push([c[0].replace(/^(.*) \((lower|upper)\)$/i, '$2 $1'), st(c[1]), /\bMG/.test(c[2])]);
     }
+    return out;
+  } },
+  mountaincreek: { url: 'https://mountaincreek.com/skiing-riding/mountain-report/snow-overview/', parse: d => {
+    // Each peak has a lift table and a trail table; the status is the title of a picture.
+    const rows = k => all(d, 'table.pt').filter(t => clean(t.querySelector('th')?.textContent) === k).flatMap(t => all(t, 'tbody tr')).map(r => all(r, 'td')).filter(c => c.length > 1).map(c => [clean(c[0].textContent), st(c[1].querySelector('img')?.getAttribute('title') || '')]);
+    return { trails: rows('Trail'), lifts: rows('Lift') };
+  } },
+  mountpeter: { url: 'https://mtpeter.com/snow-report/', parse: d => {
+    const rows = k => all(d, '.snow-report-table table').filter(t => k.test(clean(t.querySelector('th')?.textContent))).flatMap(t => all(t, 'tbody tr')).map(r => all(r, 'td').map(c => clean(c.textContent))).filter(c => c[0] && !/tubing/i.test(c[0]));
+    const trails = rows(/^trail/i).map(c => [c[0].replace(/^(.*) (upper|lower)$/i, '$2 $1'), st(c[1]), /\bMG\b/.test(c[3])]), skiing = trails.some(t => t[1] === 'open');
+    const date = (clean(d.body.textContent).match(/Report for:\s*([A-Z][a-z]+ \d+, \d{4})/) || [])[1];
+    // The lift list can say "Open" before the season starts, so no lift counts as open while every trail is closed.
+    return { trails, lifts: rows(/^lift/i).map(c => [c[0], skiing ? st(c[1]) : 'closed']), note: date && `Mount Peter’s report is dated ${date}.` };
+  } },
+  thunderridge: { url: 'https://thunderridgeski.com/the-mountain/snow-report/', parse: d => {
+    const out = { trails: [], lifts: [] };
+    for (const t of all(d, '.trail-title')) {
+      const n = title(clean(t.textContent)), s = clean(t.parentElement.querySelector('.w-post-elm-value')?.textContent);
+      if (n && s) out[/ (chair|lift)$/i.test(n) ? 'lifts' : 'trails'].push([n, st(s)]);
+    }
+    const u = clean(d.body.textContent).match(/Updated at\s*(\d{4}-\d\d-\d\d)\s*(\d+):(\d\d)\s*([ap])m/i);
+    if (u) out.updated = eastern(`${u[1]} ${+u[2] % 12 + (/p/i.test(u[4]) ? 12 : 0)}:${u[3]}`);
+    return out;
+  } },
+  windham: { url: 'https://www.windhammountainclub.com/mountain-report/', parse: d => {
+    // The page repeats its lists in a pop-up, so only the main report counts. Terrain parks have their own list.
+    const out = { trails: [], lifts: [] }; let k;
+    for (const e of all(d, '.snow-dashboard--page .snow-dashboard__col-title, .snow-dashboard--page .snow-dashboard__status')) {
+      if (/col-title/.test(e.className)) { k = { 'trail status': 'trails', 'lift status': 'lifts' }[clean(e.textContent).toLowerCase()]; continue; }
+      if (k) out[k].push([clean(e.querySelector('.snow-dashboard__status-name').textContent).replace(/ \(\w-lift\)$/i, ''), st((e.querySelector('.circle-status')?.className || '').replace('circle-status', '')), /groomed/i.test(e.querySelector('.snow-dashboard__status-meta')?.textContent || '')]);
+    }
+    const u = clean(d.querySelector('.snow-dashboard--page .snow-dashboard__updated')?.textContent).match(/([A-Z][a-z]+ \d+, \d{4}) - (\d+):(\d\d) ([AP])M/); if (u) out.updated = spoken(...u.slice(1));
     return out;
   } },
   tenney: { url: 'https://skitenney.propapps.io/snow-report/', page: 'https://skitenney.com/snow-report/', parse: d => {
