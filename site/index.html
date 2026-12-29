@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>My ski trail maps</title>
-<meta name="claude:search" content="Interactive ski trail maps for 26 Epic, Indy and Ski3 mountains in Vermont, New York, New Hampshire, Maine, Pennsylvania and Colorado. Pick a mountain to see which trails and lifts are open, drawn on a tilted 3D mountain you can turn and zoom, with search and filters. Similar to a live resort trail map or snow report.">
+<meta name="claude:search" content="Interactive ski trail maps for 67 Epic, Indy and Ski3 mountains in the Northeast, Quebec, Colorado and Utah. Pick a mountain to see which trails and lifts are open, drawn on a tilted 3D mountain you can turn and zoom, with search and filters. Similar to a live resort trail map or snow report.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -78,12 +78,14 @@ main{position:relative;height:100%;background:linear-gradient(#a9cde2,#dcebf2 45
 <div id="key"></div>
 <div id="credit">Trails © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://openskimap.org">OpenSkiMap</a></div>
 </main>
-<script src="match.js?v=75f38507"></script>
+<script src="match.js?v=fd57de8b"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="view3d.js?v=75f38507"></script>
+<script src="view3d.js?v=fd57de8b"></script>
 <script>
 {
-const R={beavercreek:['Beaver Creek','Epic','CO'],bigboulder:['Big Boulder','Epic','PA'],breckenridge:['Breckenridge','Epic','CO'],hunter:['Hunter','Epic','NY'],jackfrost:['Jack Frost','Epic','PA'],keystone:['Keystone','Epic','CO'],mountsnow:['Mount Snow','Epic','VT'],okemo:['Okemo','Epic','VT'],stowe:['Stowe','Epic','VT'],vail:['Vail','Epic','CO'],bolton:['Bolton Valley','Indy','VT'],burke:['Burke','Indy','VT'],cannon:['Cannon','Indy','NH'],greekpeak:['Greek Peak','Indy','NY'],jay:['Jay Peak','Indy','VT'],loveland:['Loveland','Indy','CO'],magic:['Magic Mountain','Indy','VT'],montage:['Montage','Indy','PA'],saddleback:['Saddleback','Indy','ME'],shawnee:['Shawnee','Indy','PA'],bigbear:['Ski Big Bear','Indy','PA'],smuggs:['Smugglers’ Notch','Indy','VT'],waterville:['Waterville Valley','Indy','NH'],belleayre:['Belleayre','Ski3','NY'],gore:['Gore','Ski3','NY'],whiteface:['Whiteface','Ski3','NY']};
+const R={beavercreek:['Beaver Creek','Epic','CO'],bigboulder:['Big Boulder','Epic','PA'],breckenridge:['Breckenridge','Epic','CO'],hunter:['Hunter','Epic','NY'],jackfrost:['Jack Frost','Epic','PA'],keystone:['Keystone','Epic','CO'],mountsnow:['Mount Snow','Epic','VT'],okemo:['Okemo','Epic','VT'],stowe:['Stowe','Epic','VT'],vail:['Vail','Epic','CO'],bolton:['Bolton Valley','Indy','VT'],burke:['Burke','Indy','VT'],cannon:['Cannon','Indy','NH'],greekpeak:['Greek Peak','Indy','NY'],jay:['Jay Peak','Indy','VT'],loveland:['Loveland','Indy','CO'],magic:['Magic Mountain','Indy','VT'],montage:['Montage','Indy','PA'],saddleback:['Saddleback','Indy','ME'],shawnee:['Shawnee','Indy','PA'],bigbear:['Ski Big Bear','Indy','PA'],smuggs:['Smugglers’ Notch','Indy','VT'],waterville:['Waterville Valley','Indy','NH'],belleayre:['Belleayre','Ski3','NY'],gore:['Gore','Ski3','NY'],whiteface:['Whiteface','Ski3','NY'],roundtop:["Roundtop",'Epic','PA'],crotched:["Crotched",'Epic','NH'],sunapee:["Mount Sunapee",'Epic','NH'],attitash:["Attitash",'Epic','NH'],wildcat:["Wildcat",'Epic','NH'],stoneham:["Stoneham",'Epic','QC'],msa:["Mont-Sainte-Anne",'Epic','QC'],crestedbutte:["Crested Butte",'Epic','CO'],telluride:["Telluride",'Epic','CO'],parkcity:["Park City",'Epic','UT'],berkshireeast:["Berkshire East",'Indy','MA'],bigrock:["Big Rock",'Indy','ME'],blackme:["Black Mountain",'Indy','ME'],bousquet:["Bousquet",'Indy','MA'],camden:["Camden Snow Bowl",'Indy','ME'],catamount:["Catamount",'Indy','MA'],dartmouth:["Dartmouth Skiway",'Indy','NH'],middlebury:["Middlebury Snowbowl",'Indy','VT'],mohawk:["Mohawk Mountain",'Indy','CT'],abram:["Mt. Abram",'Indy','ME'],patspeak:["Pats Peak",'Indy','NH'],ragged:["Ragged Mountain",'Indy','NH'],saskadena:["Saskadena Six",'Indy','VT'],tenney:["Tenney",'Indy','NH'],titus:["Titus Mountain",'Indy','NY'],whaleback:["Whaleback",'Indy','NH'],owlshead:["Owl's Head",'Indy','QC'],sutton:["Mont Sutton",'Indy','QC'],massif:["Massif du Sud",'Indy','QC'],edouard:["Mont Édouard",'Indy','QC'],bearcreek:["Bear Creek",'Indy','PA'],mapleski:["Maple Ski Ridge",'Indy','NY'],westmountain:["West Mountain",'Indy','NY'],powderridge:["Powder Ridge",'Indy','CT'],mcintyre:["McIntyre",'Indy','NH'],kingpine:["King Pine",'Indy','NH'],blacknh:["Black Mountain",'Indy','NH'],blueknob:["Blue Knob",'Indy','PA'],granby:["Granby Ranch",'Indy','CO'],sunlight:["Sunlight",'Indy','CO'],powderhorn:["Powderhorn",'Indy','CO']};
+// Official sites of the mountains that have a map but may have no live report
+const W={roundtop:'www.skiroundtop.com',crotched:'www.crotchedmtn.com',sunapee:'www.mountsunapee.com',attitash:'www.attitash.com',wildcat:'www.skiwildcat.com',stoneham:'www.ski-stoneham.com',msa:'www.mont-sainte-anne.com',crestedbutte:'www.skicb.com',telluride:'www.tellurideskiresort.com',parkcity:'www.parkcitymountain.com',berkshireeast:'www.berkshireeast.com',bigrock:'www.bigrockmaine.com',blackme:'www.skiblackmountain.org',bousquet:'www.bousquetmountain.com',camden:'www.camdensnowbowl.com',catamount:'www.catamountski.com',dartmouth:'sites.dartmouth.edu/skiway',middlebury:'www.middleburysnowbowl.com',mohawk:'www.mohawkmtn.com',abram:'www.mtabram.com',patspeak:'www.patspeak.com',ragged:'www.raggedmountainresort.com',saskadena:'www.saskadenasix.com',tenney:'www.skitenney.com',titus:'www.titusmountain.com',whaleback:'www.whaleback.com',owlshead:'www.owlshead.com',sutton:'www.montsutton.com',massif:'www.massifdusud.com',edouard:'www.montedouard.com',bearcreek:'www.bcmountainresort.com',mapleski:'www.mapleskiridge.com',westmountain:'www.westmountain.com',powderridge:'www.powderridgepark.com',mcintyre:'www.mcintyreskiarea.com',kingpine:'www.kingpine.com',blacknh:'www.blackmt.com',blueknob:'www.blueknob.com',granby:'www.granbyranch.com',sunlight:'www.sunlightmtn.com',powderhorn:'www.powderhorn.com'};
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL={g:'#14913f',b:'#1764dc',k:'#14171a',x:'#14171a','':'#6b4ba1'},DN={g:'Easier',b:'More difficult',k:'Most difficult',x:'Expert only','':'No rating'};
 const ST={open:'Open',part:'Partly open',hold:'On hold',closed:'Closed',none:'No report'};
@@ -123,7 +125,7 @@ const count=(a)=>a.filter(t=>t[1]===1).length;
 // Drive time from your ZIP code. The ZIP stays in this browser and is looked up in the site's own list (zips.txt).
 // Only the ZIP's centre point goes to the OpenStreetMap routing service, which answers with times and miles to every mountain.
 // Each point is the road at the resort's base.
-const AT={beavercreek:[39.6045,-106.5165],bigboulder:[41.0512,-75.5934],breckenridge:[39.4817,-106.046],hunter:[42.2053,-74.2093],jackfrost:[41.1112,-75.6603],keystone:[39.6065,-105.9423],mountsnow:[42.9701,-72.8954],okemo:[43.4018,-72.717],stowe:[44.5298,-72.78],vail:[39.6403,-106.374],bolton:[44.4213,-72.8497],burke:[44.5945,-71.9085],cannon:[44.1778,-71.702],greekpeak:[42.5084,-76.145],jay:[44.9375,-72.5041],loveland:[39.68,-105.8979],magic:[43.2018,-72.7734],montage:[41.3503,-75.6642],saddleback:[44.9462,-70.5385],shawnee:[41.0368,-75.0903],bigbear:[41.5232,-75.0238],smuggs:[44.5888,-72.7868],waterville:[43.9622,-71.5207],belleayre:[42.1443,-74.4983],gore:[43.6802,-73.9911],whiteface:[44.3536,-73.8614]};
+const AT={beavercreek:[39.6045,-106.5165],bigboulder:[41.0512,-75.5934],breckenridge:[39.4817,-106.046],hunter:[42.2053,-74.2093],jackfrost:[41.1112,-75.6603],keystone:[39.6065,-105.9423],mountsnow:[42.9701,-72.8954],okemo:[43.4018,-72.717],stowe:[44.5298,-72.78],vail:[39.6403,-106.374],bolton:[44.4213,-72.8497],burke:[44.5945,-71.9085],cannon:[44.1778,-71.702],greekpeak:[42.5084,-76.145],jay:[44.9375,-72.5041],loveland:[39.68,-105.8979],magic:[43.2018,-72.7734],montage:[41.3503,-75.6642],saddleback:[44.9462,-70.5385],shawnee:[41.0368,-75.0903],bigbear:[41.5232,-75.0238],smuggs:[44.5888,-72.7868],waterville:[43.9622,-71.5207],belleayre:[42.1443,-74.4983],gore:[43.6802,-73.9911],whiteface:[44.3536,-73.8614],roundtop:[40.1071,-76.9209],crotched:[43.011,-71.8761],sunapee:[43.3326,-72.0772],attitash:[44.0824,-71.2312],wildcat:[44.2644,-71.2367],stoneham:[47.0263,-71.3838],msa:[47.0756,-70.9071],crestedbutte:[38.8992,-106.9652],telluride:[37.9366,-107.8455],parkcity:[40.6508,-111.508],berkshireeast:[42.6188,-72.8807],bigrock:[46.5217,-67.8283],blackme:[44.5774,-70.6144],bousquet:[42.4182,-73.2757],camden:[44.2157,-69.1341],catamount:[42.1695,-73.4788],dartmouth:[43.7899,-72.0997],middlebury:[43.9396,-72.9566],mohawk:[41.8387,-73.3142],abram:[44.3795,-70.706],patspeak:[43.1632,-71.796],ragged:[43.4851,-71.8433],saskadena:[43.6643,-72.5421],tenney:[43.7476,-71.7651],titus:[44.7634,-74.236],whaleback:[43.6016,-72.1814],owlshead:[45.0748,-72.2979],sutton:[45.1049,-72.565],massif:[46.6207,-70.4906],edouard:[48.1669,-70.2878],bearcreek:[40.4761,-75.6265],mapleski:[42.8167,-74.0297],westmountain:[43.286,-73.7261],powderridge:[41.5029,-72.7373],mcintyre:[43.006,-71.4408],kingpine:[43.873,-71.087],blacknh:[44.1658,-71.1666],blueknob:[40.2906,-78.558],granby:[40.0443,-105.9067],sunlight:[39.4004,-107.3395],powderhorn:[39.0696,-108.1596]};
 const ROUTERS=['https://routing.openstreetmap.de/routed-car','https://router.project-osrm.org'];
 async function drives(at){ // {id: [minutes, miles]}
  const ids=Object.keys(AT),pts=[at,...ids.map(i=>AT[i])].map(p=>p[1]+','+p[0]).join(';');
@@ -138,7 +140,7 @@ async function setHome(zip){
  say('Getting drive times…');const at=[+m[1],+m[2]];home={zip,at,drive:await drives(at)};store.set('ski-home',JSON.stringify(home));mine=null;store.set('ski-times','null');near=true;store.set('ski-sort','near');resorts();
 }
 // Mountains without a map or an open-trail report yet: name, pass, state, vertical feet, official site
-const N={roundtop:["Roundtop",'Epic','PA',577,'www.skiroundtop.com'],crotched:["Crotched",'Epic','NH',879,'www.crotchedmtn.com'],sunapee:["Mount Sunapee",'Epic','NH',1459,'www.mountsunapee.com'],attitash:["Attitash",'Epic','NH',1660,'www.attitash.com'],wildcat:["Wildcat",'Epic','NH',2030,'www.skiwildcat.com'],stoneham:["Stoneham",'Epic','QC',1132,'www.ski-stoneham.com'],msa:["Mont-Sainte-Anne",'Epic','QC',2051,'www.mont-sainte-anne.com'],crestedbutte:["Crested Butte",'Epic','CO',3015,'www.skicb.com'],telluride:["Telluride",'Epic','CO',4448,'www.tellurideskiresort.com'],parkcity:["Park City",'Epic','UT',3087,'www.parkcitymountain.com'],berkshireeast:["Berkshire East",'Indy','MA',1180,'www.berkshireeast.com'],bigrock:["Big Rock",'Indy','ME',920,'www.bigrockmaine.com'],blackme:["Black Mountain",'Indy','ME',1380,'www.skiblackmountain.org'],bousquet:["Bousquet",'Indy','MA',750,'www.bousquetmountain.com'],camden:["Camden Snow Bowl",'Indy','ME',1070,'www.camdensnowbowl.com'],catamount:["Catamount",'Indy','MA',1000,'www.catamountski.com'],dartmouth:["Dartmouth Skiway",'Indy','NH',986,'sites.dartmouth.edu/skiway'],middlebury:["Middlebury Snowbowl",'Indy','VT',1020,'www.middleburysnowbowl.com'],mohawk:["Mohawk Mountain",'Indy','CT',650,'www.mohawkmtn.com'],abram:["Mt. Abram",'Indy','ME',1050,'www.mtabram.com'],patspeak:["Pats Peak",'Indy','NH',770,'www.patspeak.com'],ragged:["Ragged Mountain",'Indy','NH',1250,'www.raggedmountainresort.com'],saskadena:["Saskadena Six",'Indy','VT',650,'www.saskadenasix.com'],tenney:["Tenney",'Indy','NH',1500,'www.skitenney.com'],titus:["Titus Mountain",'Indy','NY',1200,'www.titusmountain.com'],whaleback:["Whaleback",'Indy','NH',700,'www.whaleback.com'],owlshead:["Owl's Head",'Indy','QC',1770,'www.owlshead.com'],sutton:["Mont Sutton",'Indy','QC',1509,'www.montsutton.com'],massif:["Massif du Sud",'Indy','QC',1686,'www.massifdusud.com'],edouard:["Mont Édouard",'Indy','QC',1480,'www.montedouard.com'],bearcreek:["Bear Creek",'Indy','PA',510,'www.bcmountainresort.com'],mapleski:["Maple Ski Ridge",'Indy','NY',270,'www.mapleskiridge.com'],westmountain:["West Mountain",'Indy','NY',1000,'www.westmountain.com'],powderridge:["Powder Ridge",'Indy','CT',550,'www.powderridgepark.com'],mcintyre:["McIntyre",'Indy','NH',200,'www.mcintyreskiarea.com'],kingpine:["King Pine",'Indy','NH',350,'www.kingpine.com'],blacknh:["Black Mountain",'Indy','NH',1100,'www.blackmt.com'],blueknob:["Blue Knob",'Indy','PA',1068,'www.blueknob.com'],granby:["Granby Ranch",'Indy','CO',1000,'www.granbyranch.com'],sunlight:["Sunlight",'Indy','CO',2010,'www.sunlightmtn.com']};
+const N={};
 const info=i=>R[i]||N[i];
 // Your own drive times, pasted from a spreadsheet. They stay in this browser: together they would show roughly where you live.
 let mine=null;try{mine=JSON.parse(store.get('ski-times'))}catch{}
@@ -157,10 +159,10 @@ let note='',asked=false;
 const mins=t=>t<60?t+' min':t<600||mine?`${t/60|0} hr${t%60?` ${t%60} min`:''}`:Math.round(t/60)+' hr';
 const drive=i=>mine?.[i]??home?.drive?.[i]?.[0],far=i=>drive(i)??(home&&!home.drive&&!mine&&AT[i]?miles(i):1e6);
 function resorts(ask){
- if(home&&!home.drive&&!asked){asked=true;const h=home;drives(h.at).then(d=>{if(d&&home===h){h.drive=d;store.set('ski-home',JSON.stringify(h));if(!$('#resorts').hidden&&!$('#zipform'))resorts()}})}
- const about=(i,tag)=>[tag&&info(i)[1],drive(i)!=null&&mins(drive(i))+' drive',home&&!mine?.[i]&&AT[i]&&(home.drive?home.drive[i][1]:miles(i))+' mi',N[i]&&N[i][3].toLocaleString()+' ft vertical'].filter(Boolean).join(' · ');
+ if(home&&!asked&&(!home.drive||Object.keys(AT).some(i=>!home.drive[i]))){asked=true;const h=home;drives(h.at).then(d=>{if(d&&home===h){h.drive=d;store.set('ski-home',JSON.stringify(h));if(!$('#resorts').hidden&&!$('#zipform'))resorts()}})}
+ const about=(i,tag)=>[tag&&info(i)[1],drive(i)!=null&&mins(drive(i))+' drive',home&&!mine?.[i]&&AT[i]&&(home.drive?.[i]?.[1]??miles(i))+' mi',N[i]&&N[i][3].toLocaleString()+' ft vertical'].filter(Boolean).join(' · ');
  const row=(i,tag)=>{const sub=about(i,tag),far=sub?`<em class="far">${sub}</em>`:'';if(N[i])return `<a class="r" href="https://${N[i][4]}" target="_blank" rel="noopener"><b>${esc(N[i][0])} <em>${N[i][2]}</em></b><em>No map yet · Website</em>${far}</a>`;
-  const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0;return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'No report':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open${badge(i)}`:soon(s)?`${soon(s).trails} expected`:'None open'}</em>${far}<i style="--w:${n?100*o/n:0}%"></i></button>`};
+  const s=S[i],o=s?count(s.trails):0,n=s?s.trails.length:0;return `<button class="r" data-id="${i}" aria-current="${i===id}"><b>${esc(R[i][0])} <em>${R[i][2]}</em></b><em>${!s?'Map only':s.stuck==='refused'?'Check resort site':age(s)>30?'Old report':o?`${o} of ${n} open${badge(i)}`:soon(s)?`${soon(s).trails} expected`:'None open'}</em>${far}<i style="--w:${n?100*o/n:0}%"></i></button>`};
  const group=(name,ids,tag)=>ids.length?`<h2>${name} <small>${some(ids.length,'mountain')}</small></h2>`+ids.map(i=>row(i,tag)).join(''):'';
  const all=[...Object.keys(R),...Object.keys(N)],has=home||mine,sorted=[...all].sort((a,b)=>far(a)-far(b)),west=i=>/CO|UT/.test(info(i)[2]),east=sorted.filter(i=>!west(i)),known=east.filter(i=>far(i)<1e6);
  // Your own times sort into day, weekend and longer trips
@@ -176,9 +178,9 @@ function resorts(ask){
 function toggle(open){$('#resorts').hidden=!open;for(const e of['#sum','.tools','#list'])$(e).hidden=open;$('#pick').setAttribute('aria-expanded',open);$('#pick span').textContent=open?'Back to map':'All mountains';if(open)resorts()}
 
 function summary(){
- const s=S[id],b=$('#sum');if(!s){b.innerHTML='<p class="old">There is no report for this mountain yet.</p>';return}
+ const s=S[id],b=$('#sum');if(!s){b.innerHTML=`<p class="old">This map has no live report yet, so it doesn’t show what is open.${W[id]?` <a href="https://${W[id]}" target="_blank" rel="noopener">Check the resort’s site</a>`:''}</p>`;return}
  const old=age(s)>30,link=s.page?` <a href="${esc(s.page)}" target="_blank" rel="noopener">Official report</a>`:'';
- b.innerHTML=`<div class="n"><div><b>${count(s.trails)}</b> of ${s.trails.length} trails open</div><div><b>${count(s.lifts)}</b> of ${s.lifts.length} lifts open</div></div>`+
+ b.innerHTML=`<div class="n"><div><b>${count(s.trails)}</b> of ${s.trails.length} trails open</div>${s.lifts.length?`<div><b>${count(s.lifts)}</b> of ${s.lifts.length} lifts open</div>`:''}</div>`+
  (s.stuck?`<p class="old">${s.stuck==='refused'?'This list is not updating automatically. It is':'The last automatic check did not work. This list is'} from ${when(s.updated||s.checked)}.${link}</p>`:'')+
  (s.note&&!old?`<p class="old">${esc(s.note)}</p>`:'')+(s.stuck?'':old?`<p class="old">This report is from ${when(s.updated||s.checked)}. Check with the resort before you go.${link}</p>`:`<p>${s.updated?'Reported '+when(s.updated):'Checked '+when(s.checked)}${s.daily?', updated twice a day':''}.${link}</p>`)+changes();
 }
@@ -191,8 +193,10 @@ async function load(i){
  try{M=cache[id]||(cache[id]=await fetch('maps/'+id+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}))}catch{if(want===id)$('#list').innerHTML='<p class="empty">This map did not load. Check your connection and pick the mountain again.</p>';return}
  if(want!==id)return;M=cache[id];build();view3d.fit();
 }
+// Without a report there is no list of open trails, so show them all
+const seen=()=>view==='open'&&!S[id]?'all':view;
 function build(){
- const s=S[id]||{trails:[],lifts:[]},t=SkiMatch.link(M.trails.map(x=>x[0]),s.trails,false,id),l=SkiMatch.link(M.lifts.map(x=>x[0]),s.lifts,true,id);
+ const s=S[id]||{trails:[],lifts:[]},none=!S[id],t=SkiMatch.link(M.trails.map(x=>x[0]),s.trails,false,id),l=SkiMatch.link(M.lifts.map(x=>x[0]),s.lifts,true,id);
  const mk=(x,i,of,src,kind)=>{const seg=x[2].map?x[2]:[x[2]],P=seg.map(pts),long=P.reduce((a,b)=>plen(b)>plen(a)?b:a);return{i,kind,name:x[0]&&of[i].length===1&&!/\(|Lift$|Chair$/.test(src[of[i][0]][0])&&of.filter(q=>q[0]===of[i][0]).length===1?src[of[i][0]][0]:x[0],d:x[1],seg,P:long,all:P,len:plen(long),idx:of[i],st:x[0]?SkiMatch.state(of[i],src):'none'}};
  const tells=s.trails.some(t=>t[2]); // some reports never mention grooming
  trails=M.trails.map((x,i)=>{const o=mk(x,i,t.of,s.trails,'t'),r=o.idx.map(k=>s.trails[k][3]).find(Boolean);if(r)o.d=r;o.raw=tells&&(o.st==='open'||o.st==='part')&&!o.idx.some(k=>s.trails[k][1]===1&&s.trails[k][2]);o.area=o.idx.map(k=>s.trails[k][4]).find(Boolean)||'';return o});
@@ -200,8 +204,10 @@ function build(){
  const own=(a,k)=>a.find(o=>o.idx.includes(k));
  rows=s.trails.map((r,k)=>{const o=own(trails,k);return{name:r[0],st:['closed','open','hold'][r[1]],gr:r[2],raw:tells&&r[1]===1&&!r[2],d:r[3]||(o?o.d:''),area:r[4],o,kind:'t'}});
  liftRows=s.lifts.map((r,k)=>({name:r[0],st:['closed','open','hold'][r[1]],o:own(lifts,k),kind:'l'}));
+ if(none){const plain=(a,kind)=>a.filter(o=>o.name).map(o=>({name:o.name,st:'none',d:o.d,area:'',o,kind}));rows=plain(trails,'t');liftRows=plain(lifts,'l')}
+ $('.seg [data-v=open]').hidden=none;
  const g=new Map();for(const r of rows)if(r.area)g.set(r.area,(g.get(r.area)||0)+(r.st==='open'));
- view3d.show(id,M,trails,lifts,view,g);
+ view3d.show(id,M,trails,lifts,seen(),g);
  if(!g.has(area))area='';
  $('#area').hidden=g.size<2;$('#area').innerHTML=`<option value="">Whole mountain</option>`+[...g].sort((a,b)=>a[0].localeCompare(b[0],'en',{numeric:true})).map(([a,n])=>`<option value="${esc(a)}"${a===area?' selected':''}>${esc(a)} (${n?n+' open':'closed'})</option>`).join('');
  list();
@@ -209,11 +215,11 @@ function build(){
 function list(){
  const c=change(id),fresh={t:new Set(c?c.add:[]),l:new Set(c?c.liftAdd:[])};
  const q=$('#q').value.trim().toLowerCase(),hit=r=>!q||r.name.toLowerCase().includes(q);
- document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
- const row=(r,k,src)=>`<button class="row${r.st==='closed'?' off':''}${sel&&sel===r.o?' on':''}" data-src="${src}" data-k="${k}">${r.kind==='l'?liftIcon:r.raw?hollow(r.d):icon(r.d)}<span class="nm">${esc(r.name)}${r.gr||r.raw||fresh[r.kind].has(r.name)?`<small>${[fresh[r.kind].has(r.name)&&'New',r.gr?'Groomed':r.raw&&'Not groomed'].filter(Boolean).join(' · ')}</small>`:''}${r.o?'':'<small>Not drawn on the map</small>'}</span><span class="st ${r.st}">${ST[r.st]}</span></button>`;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===seen()));
+ const row=(r,k,src)=>`<button class="row${r.st==='closed'?' off':''}${sel&&sel===r.o?' on':''}" data-src="${src}" data-k="${k}">${r.kind==='l'?liftIcon:r.raw?hollow(r.d):icon(r.d)}<span class="nm">${esc(r.name)}${r.gr||r.raw||fresh[r.kind].has(r.name)?`<small>${[fresh[r.kind].has(r.name)&&'New',r.gr?'Groomed':r.raw&&'Not groomed'].filter(Boolean).join(' · ')}</small>`:''}${r.o?'':'<small>Not drawn on the map</small>'}</span><span class="st ${r.st}">${S[id]?ST[r.st]:''}</span></button>`;
  let h='';
  if(view!=='lifts'||q){
-  const a=rows.map((r,k)=>[r,k]).filter(([r])=>hit(r)&&(q||!area||r.area===area)&&(q||view==='all'||r.st==='open')),g=new Map(),order=['g','b','k','x',''];
+  const a=rows.map((r,k)=>[r,k]).filter(([r])=>hit(r)&&(q||!area||r.area===area)&&(q||seen()==='all'||r.st==='open')),g=new Map(),order=['g','b','k','x',''];
   const byArea=rows.some(r=>r.area);
   for(const e of a){const key=byArea?e[0].area:e[0].d;g.set(key,[...(g.get(key)||[]),e])}
   const keys=[...g.keys()];if(!byArea)keys.sort((x,y)=>order.indexOf(x)-order.indexOf(y));
@@ -225,7 +231,7 @@ function list(){
 function choose(o,name){
  sel=o;const c=$('#card');if(!o){c.hidden=true;view3d.select(null);return}
  const s=S[id],src=s?(o.kind==='l'?s.lifts:s.trails):[],parts=o.idx.map(k=>src[k]);
- c.innerHTML=`<button aria-label="Close">×</button><h3>${esc(o.name||name)}</h3><p><strong>${ST[o.st]}</strong>${o.kind==='t'?' · '+DN[o.d]:' · Lift'}${parts.some(p=>p[2])?' · Groomed':o.raw?' · Not groomed':''}</p>`+(parts.length>1?'<ul>'+parts.map(p=>`<li><span>${esc(p[0])}</span><b>${['Closed','Open','On hold'][p[1]]}</b></li>`).join('')+'</ul>':'')+(o.st==='none'?'<p>The resort’s report does not list this one.</p>':'');
+ c.innerHTML=`<button aria-label="Close">×</button><h3>${esc(o.name||name)}</h3><p><strong>${ST[o.st]}</strong>${o.kind==='t'?' · '+DN[o.d]:' · Lift'}${parts.some(p=>p[2])?' · Groomed':o.raw?' · Not groomed':''}</p>`+(parts.length>1?'<ul>'+parts.map(p=>`<li><span>${esc(p[0])}</span><b>${['Closed','Open','On hold'][p[1]]}</b></li>`).join('')+'</ul>':'')+(o.st==='none'&&s?'<p>The resort’s report does not list this one.</p>':'');
  c.hidden=false;view3d.select(o);
 }
 function setArea(a){area=a;$('#area').value=a;$('#tilt').textContent='Top';choose(null);view3d.focus(a);list();$('#list').scrollTop=0}
@@ -240,7 +246,7 @@ $('#resorts').onsubmit=e=>{
  mine=got;store.set('ski-times',JSON.stringify(got));near=true;store.set('ski-sort','near');note=`Times found for ${some(n,'mountain')}.${lost.length?' Not on this site: '+lost.join(', ')+'.':''}`;resorts()};
 $('#resorts').onclick=e=>{if(e.target.closest('[data-ask]'))return resorts(true);if(e.target.closest('[data-clear]')){mine=null;store.set('ski-times','null');return resorts()}const o=e.target.closest('[data-sort]');if(o){near=o.dataset.sort==='near';store.set('ski-sort',o.dataset.sort);return resorts()}const b=e.target.closest('button.r');if(!b)return;$('#q').value='';if(location.hash.slice(1)===b.dataset.id)load(b.dataset.id);else location.hash=b.dataset.id};
 $('#list').onclick=e=>{const b=e.target.closest('.row');if(!b)return;const r=(b.dataset.src==='l'?liftRows:rows)[b.dataset.k];$('#list .on')?.classList.remove('on');b.classList.add('on');if(r.o){choose(r.o);view3d.fly(r.o)}else choose(null)};
-$('.seg').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;store.set('ski-view',v);view3d.mode(v);list()}};
+$('.seg').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;store.set('ski-view',v);view3d.mode(seen());list()}};
 $('#q').oninput=list;
 addEventListener('hashchange',()=>load(location.hash.slice(1)));
 const status=()=>fetch('status.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{S=j.resorts;D=j.days||{}});

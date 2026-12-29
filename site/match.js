@@ -1,6 +1,9 @@
 // Links names in a resort's report to lines on the map. Shared by the page and scripts/check.mjs.
 globalThis.SkiMatch = (() => {
   const ALIAS = { // map name -> report name, per resort, for pairs that no rule can guess
+    roundtop: { 'Upper Lafeyette Leap': 'Upper Lafayette', 'Lower Lafeyette Leap': 'Lower Lafayette' },
+    parkcity: { '100 turns': 'One Hundred Turns', '002': 'OO2', 'Ninety-Nine 90 Express': '9990 Express' },
+    crestedbutte: { 'The High Lift': 'High Lift T-Bar' },
     whiteface: { 'L. Valley': 'Lower Valley', 'U. Valley': 'Upper Valley', 'Bobcat Shoot': 'Bobcat Chute', 'Slide 1': 'The Slides', 'Slide 2': 'The Slides', 'Slide 3': 'The Slides', 'Slide 4': 'The Slides', 'Slide 5': 'The Slides', 'Slide 6': 'The Slides' },
     greekpeak: { 'Lower Zerus': 'Lower Zeus' },
     magic: { 'Red Chair': 'Red Summit Chair', 'Black Line Quad': 'Black Summit Quad' },
