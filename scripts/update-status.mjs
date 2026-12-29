@@ -34,7 +34,7 @@ export async function read(id) {
   const [, pass, , key, page] = RESORTS[id];
   if (pass === 'Epic') return { page, ...epic(await get(FEED + key + '/terrain/latest.json', true)) };
   const r = READERS[id], raw = await get(r.url, r.json);
-  const o = r.parse(r.json ? raw : parseHTML(raw).document);
+  const o = r.parse(r.json || r.text ? raw : parseHTML(raw).document);
   const time = Date.parse(o.updated);
   const row = ([n, s, g]) => [n, CODE[s] ?? 0, g ? 1 : 0];
   return { page: r.page || r.url, note: r.note, updated: time && /\dT\d/.test(o.updated) ? o.updated : undefined, trails: dedupe(o.trails.map(row)), lifts: dedupe(o.lifts.map(row)) };
