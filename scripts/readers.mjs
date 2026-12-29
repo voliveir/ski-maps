@@ -28,8 +28,8 @@ const orda = d => {
 // Berkshire East and Catamount share one status widget: a check mark is open, a cross is closed.
 const dispatch = d => {
   const out = { trails: [], lifts: [] }, open = e => /fa-check/.test(e.className) ? 'open' : 'closed';
-  for (const k of all(d, '.accordion-item')) { // uphill routes are listed in their own section
-    if (/uphill|hik|bike/i.test(k.querySelector('.accordion-header')?.textContent)) continue;
+  for (const k of all(d, '.accordion-item')) { // uphill routes and terrain parks have their own sections, which the resorts don't count as trails
+    if (/uphill|hik|bike|park/i.test(k.querySelector('.accordion-header')?.textContent)) continue;
     for (const r of all(k, '.col-06')) { const n = r.querySelector('.col-6'), i = r.querySelector('.col-1 i'); if (n && i && !/uphill/i.test(n.textContent)) out.trails.push([clean(n.textContent), open(i)]); }
     for (const r of all(k, '.col-03')) { const i = r.querySelector('i'); if (i) out.lifts.push([clean(r.textContent), open(i)]); }
   }
@@ -49,7 +49,7 @@ const rcr = (js, dom) => {
 };
 // "2026-12-28 9:19", Eastern time
 const eastern = s => { const m = s?.match(/(\d{4}-(\d\d)-(\d\d)) (\d+):(\d\d)/); return m && `${m[1]}T${m[4].padStart(2, '0')}:${m[5]}:00-0${+m[2] > 3 && +m[2] < 11 || (m[2] === '03' && +m[3] > 13) ? 4 : 5}:00`; };
-const sutName = r => { const w = words(r.querySelector('.-status').previousElementSibling).filter(t => t[0] !== '['); return w[w.length - 1] || ''; };
+const sutName = r => { const w = words(r.querySelector('.-status').previousElementSibling).filter(t => t[0] !== '['); const n = w[w.length - 1] || ''; return /\(haut/.test(n) ? 'Upper ' + n.replace(/ \(.*/, '') : /\(bas/.test(n) ? 'Lower ' + n.replace(/ \(.*/, '') : n; };
 const title = s => s.toLowerCase().replace(/(^|[\s(+-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 // The visible words and picture labels of a page part, in order
 const words = n => { const out = []; (function walk(e) { for (const c of e.childNodes) { if (c.nodeType === 3) { const t = clean(c.textContent); if (t) out.push(t); } else if (c.nodeType === 1 && !/^(script|style|svg|noscript)$/i.test(c.tagName)) { if (/^img$/i.test(c.tagName)) out.push('[' + clean(c.getAttribute('alt')) + ']'); else walk(c); } } })(n); return out; };
@@ -209,7 +209,7 @@ export const READERS = {
     lifts: all(d, 'li').filter(r => /chair|carpet|lift/i.test(r.querySelector('.condens_lgt')?.textContent || '') && r.querySelector('.condens_bld')).map(r => [clean(r.querySelector('.condens_lgt').textContent), st(r.querySelector('.condens_bld').textContent)]),
   }) },
   sutton: { url: 'https://montsutton.com/conditions/', parse: d => ({ trails: all(d, '.flexible_liste_des_pistes_list_row').filter(r => r.querySelector('.-status.-open, .-status.-closed')).map(r => [sutName(r), r.querySelector('.-status.-open') ? 'open' : 'closed', /^dam/i.test(clean(r.querySelector('.-surface')?.textContent))]), lifts: [] }) },
-  owlshead: { url: 'https://owlshead.com/conditions-de-ski/', parse: d => ({ trails: all(d, '.table-row').filter(r => r.querySelector('.slope-state span')).map(r => [clean(r.querySelector('.name').textContent), /slope-open/.test(r.querySelector('.slope-state').innerHTML) ? 'open' : 'closed', !!r.querySelector('.icon-damee')]), lifts: all(d, '.section-piste .slope-name').map(r => [clean(r.querySelector('.label-title')?.textContent).replace(/^\d+\. /, ''), r.querySelector('.section-open') ? 'open' : 'closed']), updated: eastern((d.body.textContent.match(/Dernière modification:\s*([\d-]+ [\d:]+)/) || [])[1]) }) },
+  owlshead: { url: 'https://owlshead.com/conditions-de-ski/', parse: d => ({ trails: all(d, '.table-row').filter(r => r.querySelector('.slope-state span')).map(r => [clean(r.querySelector('.name').textContent), /slope-open/.test(r.querySelector('.slope-state').innerHTML) ? 'open' : 'closed', !!r.querySelector('.icon-damee')]), lifts: all(d, '.section-piste .slope-name').filter(r => !/parc|randonn/i.test(r.textContent)).map(r => [clean(r.querySelector('.label-title')?.textContent).replace(/^\d+\. /, ''), r.querySelector('.section-open') ? 'open' : 'closed']), updated: eastern((d.body.textContent.match(/Dernière modification:\s*([\d-]+ [\d:]+)/) || [])[1]) }) },
   abram: { url: 'https://www.mtabram.com/winter/mountain-report/', parse: d => {
     const out = { trails: [], lifts: [] };
     for (const t of all(d, '.trail-title')) { const v = all(t.closest('.g-cols'), '.w-post-elm-value').map(x => clean(x.textContent)), n = clean(t.textContent); if (v.length && !/uphill/i.test(n)) out[/chair|wayback|lift|t-bar|carpet|triple|double|tow/i.test(n) ? 'lifts' : 'trails'].push([n, st(v[0]), /yes/i.test(v[1])]); }
@@ -239,4 +239,18 @@ export const READERS = {
   } },
   stoneham: { url: 'https://ski-stoneham.com/refresh/refresh.php?lang=fr', page: 'https://ski-stoneham.com/montagne/conditions/conditions-generales/', text: true, parse: rcr },
   msa: { url: 'https://mont-sainte-anne.com/refresh/refresh.php?lang=fr', page: 'https://mont-sainte-anne.com/conditions-de-neige-ski-alpin/', text: true, parse: rcr },
+  blacknh: { url: 'https://www.blackmt.com/conditions', parse: d => {
+    // Columns of names are followed by columns of statuses. If the two ever differ in length, the page can't be trusted.
+    const out = { trails: [], lifts: [] }, w = words(d.body); let names = [], stat = [], k = 'lifts';
+    const pair = () => { if (stat.length !== names.length) throw Error('names and statuses do not line up'); names.forEach((n, i) => out[k].push([n, st(stat[i])])); names = []; stat = []; };
+    for (const t of w.slice(w.findIndex(x => /^Trail & Lift Status/i.test(x)) + 1)) {
+      if (!/[a-z0-9]/i.test(t)) continue;
+      if (/^(open|closed|on hold|hold)$/i.test(t)) { stat.push(t); continue; }
+      if (stat.length) pair();
+      if (/^physical address/i.test(t)) break;
+      if (/^lifts$/i.test(t)) continue;
+      if (/^(beginner|intermediate|advanced|experts? only|extreme)/i.test(t)) k = 'trails'; else names.push(t);
+    }
+    return out;
+  } },
 };
