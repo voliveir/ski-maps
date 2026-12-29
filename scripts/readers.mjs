@@ -266,6 +266,29 @@ export const READERS = {
     }
     return out;
   } },
+  patspeak: { url: 'https://wp-api.patspeak.com/api/SnowReport/Status?v=0', page: 'https://www.patspeak.com/the-mountain/mountain-info/snow-report/', json: true, parse: j => {
+    const row = r => [clean(r.Name), r.Status?.Open ? 'open' : 'closed', !!r.Status?.Grooming], on = r => r.Active;
+    const last = [...j.Lifts, ...j.Trails].map(r => r.UpdatedOn || '').sort().pop(); // Eastern time
+    return { trails: j.Trails.filter(r => on(r) && !/park$/i.test(clean(r.Name))).map(row), lifts: j.Lifts.filter(on).map(row), updated: eastern(last?.replace('T', ' ')) };
+  } },
+  tenney: { url: 'https://skitenney.propapps.io/snow-report/', page: 'https://skitenney.com/snow-report/', parse: d => {
+    const out = snowReport(d), text = clean(d.body.textContent), date = t => { const x = new Date(t + ' 12:00 UTC'); return isNaN(x) ? '' : x.toISOString().slice(0, 10); };
+    out.trails = out.trails.filter(t => !/uphill/i.test(t[0]));
+    const u = text.match(/Updated:\s*(\d+):(\d\d)\s*([ap])m,\s*([A-Z][a-z]+ \d+, \d{4})/i);
+    if (u) out.updated = eastern(`${date(u[4])} ${+u[1] % 12 + (/p/i.test(u[3]) ? 12 : 0)}:${u[2]}`);
+    // On a day the resort calls off, such as "suspending operations today, December 29th", the list can still show trails as open.
+    const off = text.match(/(?:suspend\w*|cancel\w*) operations (?:for )?today,?\s*(?:[a-z]+day,?\s*)?([A-Z][a-z]+ \d+)/i), today = new Date().toLocaleString('sv', { timeZone: 'America/New_York' }).slice(0, 10);
+    if (off && date(off[1] + ', ' + today.slice(0, 4)) === today) { out.note = 'Tenney says it is not operating today, so everything shows as closed.'; for (const r of [...out.trails, ...out.lifts]) r[1] = 'closed'; }
+    return out;
+  } },
+  westmountain: { url: 'https://westmountain.com/trail-conditions/', parse: d => {
+    // "Opening Jan. 2 (weather permitting)" is not open yet, so only the exact word counts.
+    const rows = k => all(d, 'table.pp-table-content').filter(t => k.test(clean(t.querySelector('th')?.textContent))).flatMap(t => all(t, 'tbody tr')).map(r => all(r, 'td').map(c => clean(c.textContent))).filter(c => c[0]);
+    const open = s => /^(partially )?open$/i.test(s) ? 'open' : /hold|delay/i.test(s) ? 'hold' : 'closed';
+    const lifts = rows(/^lifts$/i).filter(c => !/tubing/i.test(c[0])).map(c => [c[0].replace(/ \(.*/, ''), open(c[1])]), running = lifts.some(l => l[1] !== 'closed');
+    // Out of season a glade can stay marked open, so no trail counts as open while every lift is closed.
+    return { trails: rows(/^trails$/i).map(c => [c[0], running ? open(c[2]) : 'closed', /\bMG\b/.test(c[3])]), lifts };
+  } },
   massif: { url: 'https://massifdusud.net/fr/ouvertures', text: true, parse: t => {
     // The page carries its data as text. Summer bike trails are in the same place, so only the winter part counts.
     const w = t.replace(/\\"/g, '"').split('"seasonType":').find(p => p.startsWith('"winter"')) || '', trails = [];

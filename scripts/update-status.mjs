@@ -9,8 +9,8 @@ import { track } from './changes.mjs';
 const OUT = new URL('../site/status.json', import.meta.url);
 const FEED = 'https://raw.githubusercontent.com/jacobschulman/ski-run-scraper/main/data/';
 const UA = { 'user-agent': 'personal-trail-map (updates a private ski map a few times a day)' };
-// These sites turn away GitHub's servers, so they are read twice a day in a browser instead (see README).
-const DAILY = ['smuggs', 'whiteface', 'gore', 'belleayre'];
+// These sites turn away GitHub's servers or only work in a browser, so they are read twice a day in one instead (see README).
+const DAILY = ['smuggs', 'whiteface', 'gore', 'belleayre', 'middlebury', 'dartmouth', 'titus', 'blueknob'];
 const CODE = { closed: 0, open: 1, hold: 2 };
 
 async function get(url, json) {
@@ -38,7 +38,7 @@ export async function read(id) {
   const o = r.parse(r.json || r.text ? raw : dom(raw), dom);
   const time = Date.parse(o.updated);
   const row = ([n, s, g]) => [n, CODE[s] ?? 0, g ? 1 : 0];
-  return { page: r.page || r.url, note: r.note, updated: time && /\dT\d/.test(o.updated) ? o.updated : undefined, trails: dedupe(o.trails.map(row)), lifts: dedupe(o.lifts.map(row)) };
+  return { page: r.page || r.url, note: o.note || r.note, updated: time && /\dT\d/.test(o.updated) ? o.updated : undefined, trails: dedupe(o.trails.map(row)), lifts: dedupe(o.lifts.map(row)) };
 }
 
 if (process.argv[1]?.endsWith('update-status.mjs')) {

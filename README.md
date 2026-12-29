@@ -1,6 +1,6 @@
 # My ski trail maps
 
-Trail maps with open and closed status for 67 Epic, Indy and Ski3 mountains. 57 of them also show what is open; the rest have a map only.
+Trail maps with open and closed status for 67 Epic, Indy and Ski3 mountains. 64 of them also show what is open; the rest have a map only.
 
 ## Put it online with automatic updates (about 5 minutes)
 
@@ -21,17 +21,21 @@ Needs Node 22 or newer.
 
 ## Mountains that update twice a day
 
-Smugglers' Notch, Belleayre, Gore and Whiteface turn away GitHub's servers (`HTTP 403`), though their robots.txt allows automated visits. They are read twice a day in a normal browser instead, before the lifts open and after they close:
+Smugglers' Notch, Belleayre, Gore, Whiteface and Blue Knob turn away GitHub's servers (`HTTP 403`), though their robots.txt allows automated visits. Middlebury, Dartmouth and Titus fill in their lists with a script, so they only work in a browser. All eight are read twice a day in a normal browser instead, before the lifts open and after they close:
 
 1. Open each report page and run `scripts/browser-read.js` in it:
    - https://www.smuggs.com/conditions/winter-report/
    - https://whiteface.com/mountain/conditions/
    - https://goremountain.com/the-mountain/conditions/
    - https://www.belleayre.com/mountain/conditions/
+   - https://blueknob.com/trail-map-conditions/
+   - https://ski-middlebury.app.alpinemedia.com/embed/lifts-trails/conditions?resort=middlebury-snowbowl (the list inside https://middleburysnowbowl.com/conditions/)
+   - https://dartmouth-skiway.app.alpinemedia.com/embed/lifts-trails/conditions (the list inside https://dartmouthskiway.com/mountain-2/)
+   - https://www-titusmountain-com.filesusr.com/html/7205d4_700a841aebd9be1a13dc582a5b33dfe6.html (the report inside https://www.titusmountain.com/conditions; if the resort republishes it, this address changes)
 2. Save each result to a file and run `node scripts/save-report.mjs <files>`, which writes `reports/<mountain>.json`.
 3. Commit and push. The site updates by itself.
 
-Whiteface and Gore also say how many trails and lifts they expect to open. The site shows that count until 4 PM Eastern on the day it is for. Smugglers' Notch and Belleayre don't give one in their reports.
+Whiteface and Gore also say how many trails and lifts they expect to open. The site shows that count until 4 PM Eastern on the day it is for. The others don't give one in their reports.
 
 If one of these sites ever shows a block or a human check in the browser, leave it alone and use the official report.
 
@@ -41,7 +45,7 @@ When more than 40 trails are open, the full view shows area names instead of tra
 
 ## Mountains with a map but no live report
 
-10 mountains have a map but no open-trail report: their row says "Map only" and links to the resort (list `W` in `site/index.html`). Pats Peak, Blue Knob, Middlebury, Tenney and West Mountain turn away automatic visits. Titus, Maple Ski Ridge, Dartmouth, McIntyre and Mont Édouard had no trail-by-trail list the updater could read in December 2026. To add a report, give the mountain an entry in `scripts/resorts.mjs` and a reader in `scripts/readers.mjs` (or an Epic feed key).
+3 mountains have a map but no open-trail report: their row says "Map only" and links to the resort (list `W` in `site/index.html`). McIntyre and Mont Édouard only give totals, and Maple Ski Ridge only gives hours and news (December 2026). To add a report, give the mountain an entry in `scripts/resorts.mjs` and a reader in `scripts/readers.mjs` (or an Epic feed key).
 
 To add a new mountain, put its OpenSkiMap area in `scripts/build-maps.py`, add it to the workflow **Actions > Build maps**, and list it in `R`, `W` and `AT` in `site/index.html`.
 

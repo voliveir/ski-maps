@@ -1,6 +1,10 @@
 // Links names in a resort's report to lines on the map. Shared by the page and scripts/check.mjs.
 globalThis.SkiMatch = (() => {
   const ALIAS = { // map name -> report name, per resort, for pairs that no rule can guess
+    middlebury: { 'Magic Carpet': 'Disco Carpet' },
+    titus: { 'Sugar Lou': 'Sweet Sugar Lou', 'Tussyville Express': 'Titusville Express', 'Teddy\'s Magic Carpet': 'Magic carpet' },
+    blueknob: { 'Terrain Park': 'Playground' },
+    westmountain: { 'Holy Mackerel': 'Holy Makerel' },
     blacknh: { Raceway: 'Race Way' },
     saskadena: { '2000\' Quad Chair 1': 'Chair 1' },
     owlshead: { 'Blue Chair': 'Bleue', 'Lake Chair': 'du Lac' },
