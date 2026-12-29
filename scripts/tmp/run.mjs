@@ -1,5 +1,6 @@
-import { execSync } from 'node:child_process';
-const run = c => execSync(c + ' 2>&1 || true', { encoding: 'utf8', maxBuffer: 1e8 }).split('\n').forEach(l => console.log('@@ ' + l));
-run('node scripts/update-status.mjs'); run('V=1 node scripts/check.mjs');
-const S = JSON.parse((await import('node:fs')).readFileSync('site/status.json')).resorts; console.log('@@STATUS ' + JSON.stringify(Object.fromEntries('berkshireeast catamount kingpine ragged saskadena whaleback powderhorn granby blackme bearcreek bigrock mohawk powderridge sunlight sutton owlshead abram camden bousquet stoneham msa blacknh'.split(' ').map(i => [i, S[i]]))));
-const r = await fetch('https://massifdusud.net'), t = await r.text(); const L = [...new Set([...t.matchAll(/href="([^"]+)"/g)].map(x => x[1]))]; console.log('@@ massif ' + L.filter(x => /carte|cond|piste|ouvert/i.test(x)).join(' '), L.length, L.slice(0, 40).join(' '));
+import { READERS } from '../readers.mjs'; import { parseHTML } from 'linkedom';
+const UA = { 'user-agent': 'personal-trail-map (updates a private ski map a few times a day)' };
+const g = async u => { const r = await fetch(u, { headers: UA }); return [r.status, await r.text()]; };
+const [s, t] = await g('https://massifdusud.net/fr/ouvertures'); const k = t.replace(/<style[\s\S]*?<\/style>|<!--[\s\S]*?-->|<svg[\s\S]*?<\/svg>/g, ''), n = k.replace(/<script[\s\S]*?<\/script>/g, '');
+console.log('@@ massif', s, t.length); console.log('@@', n.replace(/<[^>]+>/g, '|').replace(/[|\s]*\|[|\s]*/g, '|').slice(600, 4500)); for (const w of ['Mistrale', 'Nouvelle', 'Chevreuil', 'Remontée']) { const i = n.lastIndexOf(w), j = k.lastIndexOf(w); console.log('@@ ' + w, i, j, (i > 0 ? n : k).slice(Math.max(0, (i > 0 ? i : j) - 700), (i > 0 ? i : j) + 700).replace(/\s+/g, ' ')); }
+const b = (await g('https://www.blackmt.com/conditions'))[1], o = (() => { try { return READERS.blacknh.parse(parseHTML(b).document); } catch (e) { return e.message; } })(); console.log('@@ black', JSON.stringify(o).slice(0, 3500));

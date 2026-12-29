@@ -52,7 +52,20 @@ const eastern = s => { const m = s?.match(/(\d{4}-(\d\d)-(\d\d)) (\d+):(\d\d)/);
 const sutName = r => { const w = words(r.querySelector('.-status').previousElementSibling).filter(t => t[0] !== '['); const n = w[w.length - 1] || ''; return /\(haut/.test(n) ? 'Upper ' + n.replace(/ \(.*/, '') : /\(bas/.test(n) ? 'Lower ' + n.replace(/ \(.*/, '') : n; };
 const title = s => s.toLowerCase().replace(/(^|[\s(+-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 // The visible words and picture labels of a page part, in order
-const words = n => { const out = []; (function walk(e) { for (const c of e.childNodes) { if (c.nodeType === 3) { const t = clean(c.textContent); if (t) out.push(t); } else if (c.nodeType === 1 && !/^(script|style|svg|noscript)$/i.test(c.tagName)) { if (/^img$/i.test(c.tagName)) out.push('[' + clean(c.getAttribute('alt')) + ']'); else walk(c); } } })(n); return out; };
+const words = n => {
+  const out = []; let buf = '';
+  const flush = () => { const t = clean(buf); if (t) out.push(t); buf = ''; }; // the parser splits text at every &amp; or &#39;
+  (function walk(e) {
+    for (const c of e.childNodes) {
+      if (c.nodeType === 3) { buf += c.textContent; continue; }
+      if (c.nodeType !== 1) continue;
+      flush();
+      if (/^img$/i.test(c.tagName)) out.push('[' + clean(c.getAttribute('alt')) + ']'); else if (!/^(script|style|svg|noscript)$/i.test(c.tagName)) walk(c);
+    }
+    flush();
+  })(n);
+  return out;
+};
 
 export const READERS = {
   loveland: { url: 'https://skiloveland.com/trail-lift-report/', note: 'Loveland does not update this page for daily weather or mechanical closures.', parse: d => {
