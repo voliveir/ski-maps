@@ -1,0 +1,1776 @@
+{
+"files": {
+"geo/ski_area_metrics.parquet": "Schema({'ski_area_id': String, 'ski_area_name': String, 'osm_run_convention': String, 'osm_status': String, 'ski_area_uses': List(String), 'country': String, 'region': String, 'locality': String, 'country_code': String, 'country_subdiv_code': String, 'ski_area_websites': List(String), 'ski_area_sources': List(String), 'wikidata_id': String, 'lift_count': UInt32, 'run_count': UInt32, 'coordinate_count': UInt32, 'segment_count': UInt32, 'combined_vertical': Float32, 'combined_distance': Float32, 'latitude': Float64, 'longitude': Float64, 'min_elevation': Float64, 'max_elevation': Float64, 'vertical_drop': Float64, 'solar_irradiation_season': Float32, 'solar_irradiation_solstice': Float32, 'hemisphere': String, 'bearing_mean': Float64, 'bearing_alignment': Float64, 'bearing_magnitude_net': Float64, 'bearing_magnitude_cum': Float64, 'poleward_affinity': Float64, 'eastward_affinity': Float64, 'bearings': List(Struct({'num_bins': Int64, 'bin_index': Int64, 'bin_center': Float64, 'bin_count': Float64, 'bin_proportion': Float64, 'bin_count_easy': Float64, 'bin_count_intermediate': Float64, 'bin_count_advanced': Float64, 'bin_count_other': Float64, 'bin_label': String}))})",
+"geo/lifts.parquet": "Schema({'lift_id': String, 'lift_name': String, 'lift_type': String, 'lift_status': String, 'lift_access': String, 'lift_ref': String, 'lift_ref_fr_cairn': String, 'lift_description': String, 'lift_oneway': Boolean, 'lift_occupancy': Int64, 'lift_capacity': Float64, 'lift_duration': Int64, 'lift_detachable': Boolean, 'lift_bubble': Boolean, 'lift_heating': Boolean, 'lift_tunnel': Boolean, 'ski_area_ids': List(String), 'ski_area_names': List(String), 'country': String, 'country_code': String, 'country_subdiv_code': String, 'region': String, 'locality': String, 'lift_websites': List(String), 'lift_sources': List(String), 'wikidata_id': String, 'lift_geometry_type': String, 'lift_coordinates_raw_count': Int64, 'lift_coordinates_filter_count': Int64, 'coordinate_count': UInt32, 'segment_count': UInt32, 'horizontal_length': Float32, 'inclined_length': Float32, 'latitude': Float64, 'longitude': Float64, 'min_elevation': Float64, 'max_elevation': Float64, 'vertical_rise': Float64, 'lift_coordinates': List(Struct({'index': Int64, 'latitude': Float64, 'longitude': Float64, 'elevation': Float64, 'segment_hash': UInt64, 'distance_vertical': Float32, 'distance_vertical_drop': Float32, 'distance_horizontal': Float32, 'distance_3d': Float32, 'bearing': Float32, 'gradient': Float32, 'slope': Float32}))})",
+"geo/runs.parquet": "Schema({'run_id': String, 'run_name': String, 'run_uses': List(String), 'run_status': String, 'run_difficulty': String, 'run_difficulty_convention': String, 'ski_area_ids': List(String), 'run_sources': List(String), 'run_coordinates_filter_count': Int64, 'run_elevation_profile': List(Float64), 'coordinate_count': UInt32, 'segment_count': UInt32, 'combined_vertical': Float32, 'combined_distance': Float32, 'latitude': Float64, 'longitude': Float64, 'min_elevation': Float64, 'max_elevation': Float64, 'vertical_drop': Float64, 'solar_irradiation_season': Float32, 'solar_irradiation_solstice': Float32, 'run_coordinates_clean': List(Struct({'index': Int64, 'latitude': Float64, 'longitude': Float64, 'elevation': Float64, 'segment_hash': UInt64, 'distance_vertical': Float32, 'distance_vertical_drop': Float32, 'distance_horizontal': Float32, 'distance_3d': Float32, 'bearing': Float32, 'gradient': Float32, 'slope': Float32, 'solar_irradiation_season': Float32, 'solar_irradiation_solstice': Float32, 'solar_cache_version': UInt8}))})"
+},
+"cand": {
+"bearcreek": {
+"3078e997deb12b6686a9f0db8a3865acd3c0b733": {
+"runs": 19,
+"lifts": 6,
+"km": 0.3,
+"names": [
+"Growler",
+"Timberline",
+"Kodiak",
+"Cub Run",
+"Drifter",
+"Teddy Bear",
+"Coaster",
+"Easy Street",
+"Sasquatch",
+"Bear Claw",
+"Grizzly",
+"Homerun",
+"Bear Pass",
+"Extreme"
+],
+"area": "Bear Creek Mountain Resort Ski Slopes"
+}
+},
+"parkcity": {
+"3dad9d62b112c018cb658fd1eb49bcd41c96f257": {
+"runs": 410,
+"lifts": 47,
+"km": 0.3,
+"names": [
+"Fright Gully",
+"Heavy Metal",
+"Gold Finger",
+"Aspen Grove",
+"Road To Thaynes Canyon",
+"Backstreet",
+"Creole",
+"Echo",
+"Tree Time",
+"Silverado",
+"Trance",
+"Georgeanna",
+"Lucky Boy",
+"Quit 'N Time"
+],
+"area": "Park City Mountain Resort"
+},
+"317407e2fb14035f61d6d927530f04e42b3a277b": {
+"runs": 126,
+"lifts": 11,
+"km": 10.0,
+"names": [
+"Bluebell",
+"Sugar Way",
+"Big Dipper",
+"Big Dipper",
+"Sunspot",
+"Vail Ridge",
+"Home Run",
+"Wildcat Bowl",
+"Rock 'n Roll",
+"Keyhole Gulch",
+"Mambo",
+"Shoulder Traverse",
+"Piney Glade",
+"Erosion Gullies"
+],
+"area": "Alta Ski Area"
+},
+"b40e925163e2330550f940711b8571409fafb3a4": {
+"runs": 88,
+"lifts": 9,
+"km": 6.3,
+"names": [
+"Back Door",
+"Tude-Dudes",
+"Wanderer",
+"Wall Street",
+"Postcard",
+"Black Bess",
+"Roller Coaster",
+"Scree slope",
+"Solbright",
+"Paradise",
+"Memorial chutes",
+"Liberty",
+"Mine",
+"Challanger"
+],
+"area": "Solitude Mountain Resort"
+},
+"b7a200210f3dac1b9a5ca7b71429e6205c8c413e": {
+"runs": 352,
+"lifts": 44,
+"km": 3.5,
+"names": [
+"Lost Fawn",
+"Custer",
+"Age of Reason",
+"Sunset",
+"Home Run",
+"Yaup",
+"Clipper",
+"McHenry",
+"Dakota",
+"Seldom Seen",
+"Green Monster",
+"Sunset Glade",
+"Dew Drop",
+"Overlooked"
+],
+"area": "Deer Valley Resort"
+},
+"ab2b5807422f8a412c013e32e73b521f76a65d98": {
+"runs": 89,
+"lifts": 9,
+"km": 6.8,
+"names": [
+"Canyon",
+"Candyland",
+"Majestic Access",
+"Ziggy",
+"Lone Pine",
+"Western Trail",
+"Wren Hollow",
+"Rockin' R",
+"Pee Wee",
+"Canyon",
+"True Grit",
+"My oh My",
+"Mary Back",
+"Canyon"
+],
+"area": "Brighton Resort"
+},
+"8cbbb46cdace32e91492bfe6abd8014ed16328e6": {
+"runs": 124,
+"lifts": 9,
+"km": 12.4,
+"names": [
+"Chip's Bypass",
+"Miner's Road",
+"Chamonix Bowl",
+"Double Down",
+"Sneaky Pete",
+"Primrose Split",
+"Middle Chip's Run",
+"Mid-Baldy Traverse",
+"Lower Chip's",
+"Bassanova",
+"Middle Cirque",
+"Chip's Run",
+"Path To Paradise",
+"Bird's Nest"
+],
+"area": "Snowbird"
+},
+"none": {
+"runs": 2,
+"lifts": 1,
+"km": 9.2,
+"names": [
+"Engen Hill - Historic 1936 Ski Jump Run",
+"Suicide Chute"
+],
+"area": null
+},
+"ffb201067aed5dc556d3f6ab49305749dc39b5a5": {
+"runs": 8,
+"lifts": 5,
+"km": 6.9,
+"names": [
+"Gully",
+"Freeride Training",
+"Moguls Training",
+"Upper Ridge Run",
+"Olympic Hopeful",
+"Alpine Charilift",
+"West Peak Lift",
+"Mighty Mite Tow",
+"Nordic Chairlift",
+"Freestyle Chairlift"
+],
+"area": "Utah Olympic Park"
+},
+"98b38e9df8cb2b9c612ec17532df4a71b93a788d": {
+"runs": 9,
+"lifts": 4,
+"km": 11.9,
+"names": [
+"Easy Rider",
+"Progresion Park 3",
+"Easy Rider",
+"Main Line",
+"Progresion Park 2",
+"Front Line",
+"Main Line",
+"Start Park",
+"Progresion Park 1Progresion Park",
+"T2",
+"T1",
+"Gateway",
+"Hot Laps"
+],
+"area": "Woodward"
+}
+},
+"sunlight": {
+"c4431109a3fd5c562c509e2320a86c169aed0dd7": {
+"runs": 67,
+"lifts": 3,
+"km": 0.1,
+"names": [
+"Peacepipe",
+"Que Pasa",
+"Gnarly Knob",
+"Frying Pan Alley",
+"Dotsero",
+"Grizzly",
+"Fliprock",
+"Lower Defiance",
+"Showdown",
+"White River",
+"Cornice",
+"Crystal",
+"Holiday Hill",
+"Sunburst"
+],
+"area": "Sunlight Mountain Resort"
+}
+},
+"sutton": {
+"67b5c6852f920dd04961d91ab13aa83a9b47c255": {
+"runs": 87,
+"lifts": 9,
+"km": 0.3,
+"names": [
+"2 Coucou",
+"Sous-Bois Youp",
+"8 Ricochet",
+"6 Bee-bop",
+"Detour",
+"Iroquois",
+"Relais",
+"ABC, Barcarole",
+"7 St-Bernard",
+"Sous-bois IV A",
+"Sous-bois Miracle",
+"1 Alleghanys",
+"Attraction",
+"Bou-Bou"
+],
+"area": "Mont Sutton"
+},
+"none": {
+"runs": 10,
+"lifts": 0,
+"km": 1.1,
+"names": [
+"C Séduction",
+"Entonnoir",
+"Bo Real",
+"Crocodile",
+"B Extase",
+"Entonnoir",
+"Bou-Bou",
+"4 Sous-bois Startlet",
+"A Fantaisie",
+"A Fantaisie"
+],
+"area": null
+}
+},
+"sunapee": {
+"8107ea0d4b45b275d05b6566e2cf37be111e1ff7": {
+"runs": 94,
+"lifts": 10,
+"km": 0.1,
+"names": [
+"Ridge Glades",
+"Hansen Chase",
+"Williamson Trail",
+"Upper Ridge",
+"Summit Glades",
+"Old Flying Goose",
+"Flip Flop",
+"Coconut Grove",
+"Ridge Glades",
+"North Peak Pass",
+"Tin Can",
+"Portage",
+"Lime",
+"Elliot Slope"
+],
+"area": "Mount Sunapee"
+},
+"none": {
+"runs": 3,
+"lifts": 0,
+"km": 9.7,
+"names": [
+"And the Carpenter",
+"And the Carpenter",
+"Penacook Path, And the Carpenter"
+],
+"area": null
+}
+},
+"camden": {
+"217767f4b5f73eb3d4c1ab7f5084952516bf912e": {
+"runs": 31,
+"lifts": 4,
+"km": 1.5,
+"names": [
+"Northeaster",
+"Foxy",
+"Mussel Ridge",
+"Spinnaker",
+"Wave Pool",
+"Foxy",
+"Lookout",
+"Chair Line",
+"Mussel Ridge",
+"Clipper",
+"Mizzensail Crossing",
+"Lookout",
+"Northeaster",
+"Topsail Crossing"
+],
+"area": "Camden Snow Bowl"
+}
+},
+"crestedbutte": {
+"c7ba44969ddc615ea94968125fc96d9b584c388f": {
+"runs": 147,
+"lifts": 15,
+"km": 0.2,
+"names": [
+"Flatiron",
+"Meander",
+"Horseshoe Springs",
+"Columbine Hill",
+"T-Bar Road",
+"Belleview",
+"Tower 11 Chutes",
+"Phoenix Bowl",
+"Floresta",
+"Lower Canaan / Family Cross",
+"Homeowner's",
+"Middle Gallowich",
+"Panion's Run",
+"Lower Forest Queen"
+],
+"area": "Crested Butte Mountain Resort"
+}
+},
+"dartmouth": {
+"85d62e305294135550ef07bdfbb7094ec1d9862c": {
+"runs": 55,
+"lifts": 4,
+"km": 0.3,
+"names": [
+"John Meck",
+"Race Finish",
+"Worden's Schuss",
+"Beginner's Slope",
+"Pass-Fail",
+"Post Doc",
+"Juicer",
+"Cum Laude",
+"N.R.O. Glade",
+"John Meck",
+"Upper Thomas",
+"Lyme Drop",
+"N.R.O. Glade",
+"Bypass"
+],
+"area": "Dartmouth Skiway"
+}
+},
+"powderhorn": {
+"none": {
+"runs": 1,
+"lifts": 0,
+"km": 1.8,
+"names": [],
+"area": null
+},
+"ad4b81c2172308bc79a3d488e3908f5663a3059e": {
+"runs": 56,
+"lifts": 5,
+"km": 0.1,
+"names": [
+"Second Thoughts",
+"Bronco",
+"Lower Thunderbird Glade",
+"Whistle Pig",
+"Upper Snowcloud",
+"Racer's Glade",
+"Lower Peacemaker",
+"E-Z",
+"Tenderfoot",
+"Upper Peacemaker",
+"Greenhorn",
+"Powderkeg",
+"Lower Wonderbump",
+"Hooligan"
+],
+"area": "Powderhorn"
+}
+},
+"patspeak": {
+"e43e8b6f95fd0fa7b449d11bdd0aa0df2a18915a": {
+"runs": 40,
+"lifts": 11,
+"km": 0.2,
+"names": [
+"Bluster",
+"Knight Slope",
+"Beginners Area",
+"Duster",
+"Twister",
+"Blast",
+"Backdraft",
+"Tempest",
+"Crosswind",
+"Whisper",
+"Tempest, Tempest (Blue)",
+"Breeze",
+"Crosswind",
+"Vortex"
+],
+"area": "Pats Peak"
+}
+},
+"telluride": {
+"c036edc54d4fe7d4c6f93de5b9f3dcaff34a5a64": {
+"runs": 198,
+"lifts": 20,
+"km": 0.2,
+"names": [
+"Logpile",
+"Sandia",
+"Woozley's Way",
+"Wozzley's Way",
+"Pick'N Gad",
+"Mountain Quail",
+"Jello's Bowl",
+"Dynamo",
+"Majestic",
+"Millions",
+"Sweet Martha",
+"Bushwacker",
+"Marmot",
+"Little Rose"
+],
+"area": "Telluride Ski Area"
+}
+},
+"bigrock": {
+"ebca2bf5e94a323dbf7032c08f0cc1a6bde2fb60": {
+"runs": 33,
+"lifts": 4,
+"km": 0.2,
+"names": [
+"Wendle's Way",
+"Elbow",
+"Free Bird",
+"Upper Comet",
+"Upper Outer Orbit",
+"Milky Way",
+"Bang-a-Gong",
+"School Out",
+"Marie's Mark",
+"Chair Trail",
+"Dream On",
+"Galaxy",
+"Dipper",
+"Hooch"
+],
+"area": "Big Rock Mountain"
+}
+},
+"msa": {
+"c3223bf0f420e74e051ce4b09ea498c8dd80c847": {
+"runs": 84,
+"lifts": 12,
+"km": 0.0,
+"names": [
+"La Passe à Pierrot",
+"La Crête",
+"Le Canyon",
+"L'Écolière",
+"L'Alouette",
+"La Première Neige",
+"La Libériste, Sentier des Bouleaux",
+"La Nipivik",
+"Domino",
+"Sentier des Bouleaux",
+"Le Chemin du Roy",
+"Sentier des Bouleaux",
+"La Quanik",
+"La Paradeuse"
+],
+"area": "Mont-Sainte-Anne"
+},
+"none": {
+"runs": 1,
+"lifts": 0,
+"km": 2.0,
+"names": [
+"La Libériste, La Passe à Gio"
+],
+"area": null
+}
+},
+"powderridge": {
+"fac42701c8f1addc2ed860fcdfd84ef6ee0cab75": {
+"runs": 11,
+"lifts": 8,
+"km": 0.1,
+"names": [
+"Jug Run",
+"Upper Middlefield",
+"Mini Cross",
+"Mini Field",
+"Upper 747 Trail",
+"Lower Middlefield",
+"Viper",
+"Moonshine Crossing",
+"Lower 747 Trail",
+"Dragon's Back",
+"Mini Cross",
+"Tubing Lift",
+"747 Lift",
+"Riglet Carpet"
+],
+"area": "Powder Ridge Ski Area"
+}
+},
+"edouard": {
+"376ba1fb724275ccb68f0e6871c6fd0c9cfe97c0": {
+"runs": 35,
+"lifts": 2,
+"km": 9.5,
+"names": [
+"La Rigodon",
+"LA Beluga",
+"Nord-Est",
+"La Buse",
+"La Suprenante",
+"Vallée des Bouleaux",
+"La Delinquante",
+"Le Tunnel",
+"La Facine",
+"La Cluzaz",
+"La Saint-Fiacre",
+"L'Eternite",
+"La Sauvage",
+"L'Anjeanoise"
+],
+"area": "Station de ski Mont-Édouard"
+},
+"c7d16053a0f8182fa9cb8c6afd37819247cbb4b9": {
+"runs": 7,
+"lifts": 0,
+"km": 11.3,
+"names": [],
+"area": "Ski Saguenay"
+}
+},
+"attitash": {
+"513237f93d127ca8e5cdbcd527ac3c99cef7c6ed": {
+"runs": 87,
+"lifts": 8,
+"km": 0.2,
+"names": [
+"Bear Notch Pass",
+"Cathedral",
+"Bearback",
+"Far Out",
+"Moat",
+"Avenger",
+"White Horse",
+"Lower Saco",
+"Wandering Skis",
+"Tilt",
+"Straight Shot",
+"Upper Kachina",
+"Homeward Bound",
+"Upper Saco"
+],
+"area": "Attitash Mountain Resort"
+},
+"79a1ebea9bb231f8530b4764afc74ab3ef061c24": {
+"runs": 65,
+"lifts": 5,
+"km": 10.8,
+"names": [
+"Valley View",
+"Roller Coaster",
+"Beauty Loop",
+"Sugarbush",
+"Runaway",
+"Black Diamond",
+"Big Dipper",
+"Jubilee",
+"T2",
+"Sun Valley",
+"Never Ending Trail",
+"Little Dipper",
+"Sugar Glades",
+"Diamond Cut"
+],
+"area": "Black Mountain"
+},
+"0ca8f9b88fbe461e372112f839f21ba8d01e27af": {
+"runs": 60,
+"lifts": 8,
+"km": 9.9,
+"names": [
+"Gibson Chutes",
+"Lower Hurricane",
+"Gibson",
+"Split Decision",
+"Macaroni",
+"Red Pine Glades",
+"Gibson Pitch",
+"Arlberg",
+"Outta Luck",
+"Jughandle",
+"Roundabout",
+"Lower Beginner's Luck",
+"Schneider",
+"Competition Slope"
+],
+"area": "Cranmore Mountain Resort"
+},
+"none": {
+"runs": 14,
+"lifts": 0,
+"km": 8.2,
+"names": [
+"Champagne Problems",
+"East Branch",
+"B & M",
+"Intervale Dream",
+"Blackout",
+"Spine",
+"Roger That",
+"PBR",
+"Twister",
+"No. 3",
+"Backout",
+"Poma Line"
+],
+"area": null
+},
+"f684ce796c0ffe437d8a47f9e19e460ddf197118": {
+"runs": 0,
+"lifts": 1,
+"km": 10.0,
+"names": [],
+"area": null
+}
+},
+"blacknh": {
+"513237f93d127ca8e5cdbcd527ac3c99cef7c6ed": {
+"runs": 87,
+"lifts": 8,
+"km": 10.8,
+"names": [
+"Bear Notch Pass",
+"Cathedral",
+"Bearback",
+"Far Out",
+"Moat",
+"Avenger",
+"White Horse",
+"Lower Saco",
+"Wandering Skis",
+"Tilt",
+"Straight Shot",
+"Upper Kachina",
+"Homeward Bound",
+"Upper Saco"
+],
+"area": "Attitash Mountain Resort"
+},
+"79a1ebea9bb231f8530b4764afc74ab3ef061c24": {
+"runs": 65,
+"lifts": 5,
+"km": 0.1,
+"names": [
+"Valley View",
+"Roller Coaster",
+"Beauty Loop",
+"Sugarbush",
+"Runaway",
+"Black Diamond",
+"Big Dipper",
+"Jubilee",
+"T2",
+"Sun Valley",
+"Never Ending Trail",
+"Little Dipper",
+"Sugar Glades",
+"Diamond Cut"
+],
+"area": "Black Mountain"
+},
+"0df6f2636ac79f4cfabf19a4d6954d6b8e00d01a": {
+"runs": 50,
+"lifts": 4,
+"km": 9.8,
+"names": [
+"CAt-Catofe",
+"Lift-Lion",
+"Alls-Folly",
+"Cheetah",
+"Alley-Cat",
+"Upper-Wildcat",
+"Upper Polecat",
+"Lynx-Connection",
+"Middle Catapult",
+"Upper-Catapult",
+"Middle wildcat",
+"Cougar",
+"Upper Polecat",
+"Snowcat Slope"
+],
+"area": "Wildcat Mountain"
+},
+"0ca8f9b88fbe461e372112f839f21ba8d01e27af": {
+"runs": 43,
+"lifts": 7,
+"km": 13.2,
+"names": [
+"Lower Hurricane",
+"Split Decision",
+"Macaroni",
+"Red Pine Glades",
+"Arlberg",
+"Jughandle",
+"Roundabout",
+"Schneider",
+"Competition Slope",
+"The Alley",
+"Rattlesnake",
+"Kandahar",
+"Koessler",
+"Lower Kandahar"
+],
+"area": "Cranmore Mountain Resort"
+},
+"none": {
+"runs": 34,
+"lifts": 0,
+"km": 1.0,
+"names": [
+"Gully #5",
+"Champagne Problems",
+"Southern Snowfields",
+"East Branch",
+"B & M",
+"Intervale Dream",
+"Gully #3",
+"Southern Snowfields",
+"Main Gully",
+"Gully #2",
+"Blackout",
+"Spine",
+"Southern Snowfields",
+"Roger That"
+],
+"area": null
+},
+"f684ce796c0ffe437d8a47f9e19e460ddf197118": {
+"runs": 0,
+"lifts": 1,
+"km": 13.7,
+"names": [],
+"area": null
+}
+},
+"wildcat": {
+"79a1ebea9bb231f8530b4764afc74ab3ef061c24": {
+"runs": 65,
+"lifts": 5,
+"km": 10.0,
+"names": [
+"Valley View",
+"Roller Coaster",
+"Beauty Loop",
+"Sugarbush",
+"Runaway",
+"Black Diamond",
+"Big Dipper",
+"Jubilee",
+"T2",
+"Sun Valley",
+"Never Ending Trail",
+"Little Dipper",
+"Sugar Glades",
+"Diamond Cut"
+],
+"area": "Black Mountain"
+},
+"0df6f2636ac79f4cfabf19a4d6954d6b8e00d01a": {
+"runs": 50,
+"lifts": 4,
+"km": 0.4,
+"names": [
+"CAt-Catofe",
+"Lift-Lion",
+"Alls-Folly",
+"Cheetah",
+"Alley-Cat",
+"Upper-Wildcat",
+"Upper Polecat",
+"Lynx-Connection",
+"Middle Catapult",
+"Upper-Catapult",
+"Middle wildcat",
+"Cougar",
+"Upper Polecat",
+"Snowcat Slope"
+],
+"area": "Wildcat Mountain"
+},
+"none": {
+"runs": 27,
+"lifts": 0,
+"km": 0.9,
+"names": [
+"Gully #5",
+"Champagne Problems",
+"Southern Snowfields",
+"Gully #3",
+"Southern Snowfields",
+"Main Gully",
+"Gully #2",
+"Blackout",
+"Southern Snowfields",
+"Boot Spur Fingers",
+"Thompson Brook Trail",
+"Thompson Brook Trail",
+"Backout",
+"Southern Snowfields"
+],
+"area": null
+},
+"ed858fa343c4a39c72875c957873815a5ad77cee": {
+"runs": 15,
+"lifts": 0,
+"km": 5.9,
+"names": [
+"The Chute-North Variation",
+"The Chute",
+"Center Gully",
+"The Lip",
+"Lobster Claw",
+"Right Gully",
+"The Chute-South Variation",
+"The Icefall",
+"Left Gully",
+"Lobster Claw",
+"The Sluice",
+"Lion Head Gully"
+],
+"area": "Tuckerman Ravine"
+}
+},
+"massif": {
+"955991488460cf202d88f0ab82b53e8042291b25": {
+"runs": 34,
+"lifts": 2,
+"km": 0.0,
+"names": [
+"La Nouvelle",
+"La Boisé",
+"La Chevreuil",
+"La Mistrale",
+"La Cathédrale",
+"La Merveille",
+"Le Septième Ciel",
+"L'Écolière",
+"La Panoramique",
+"Loin-Loin",
+"Le Défi",
+"La Villageoise",
+"La Délinquante",
+"La Volte-Face"
+],
+"area": "Station touristique du Massif du Sud"
+},
+"none": {
+"runs": 2,
+"lifts": 0,
+"km": 3.4,
+"names": [
+"Zone de l'Érablière",
+"L'Enclave - ligne principale"
+],
+"area": null
+},
+"27b1158d252e5288629a2e025e5d682ee4826fd7": {
+"runs": 6,
+"lifts": 0,
+"km": 11.7,
+"names": [],
+"area": "Montagne Grande-Coulée – Parc des Appalaches"
+}
+},
+"abram": {
+"5e39ee03c92ff9381445a5956d47332e8182cddc": {
+"runs": 47,
+"lifts": 5,
+"km": 0.2,
+"names": [
+"Boris Badenov",
+"Lallypalooza",
+"Snidley Whiplash",
+"Natasha's",
+"Pat's Pass",
+"Egomainieh",
+"Gidney's Gulch",
+"Bullwinkle's Horn",
+"Dudley-Do-Right",
+"The Cliff",
+"Peabody's Pass",
+"Mahoosuc Meadow",
+"Presto",
+"Skyline Drive"
+],
+"area": "Mount Abram"
+}
+},
+"crotched": {
+"414efa2c476272bdab8a3fa83688a01a1b3b3600": {
+"runs": 25,
+"lifts": 5,
+"km": 0.6,
+"names": [
+"Meteor (FIS Trail)",
+"Velocity",
+"Launch Pad",
+"Shooting Star",
+"Retro",
+"Eclipse",
+"Milky Way",
+"Magnitude",
+"Equinox",
+"Super Nova",
+"Zero-G Progression Park",
+"Moon Walk",
+"UFO",
+"Blastoff"
+],
+"area": "Crotched Mountain Ski & Ride"
+},
+"none": {
+"runs": 0,
+"lifts": 1,
+"km": 1.0,
+"names": [],
+"area": null
+}
+},
+"ragged": {
+"79a1940e13ccae5bf38fb38169f1a70236b06eec": {
+"runs": 51,
+"lifts": 5,
+"km": 0.6,
+"names": [
+"Flying Yankee",
+"Main Street",
+"Town Meeting",
+"Sweepstakes",
+"Barnyard",
+"Lower Exhibition",
+"Lower Crewcut",
+"Wild Ride",
+"Wanna Be Wild",
+"Turnpike",
+"Big Rock",
+"Headwall",
+"Showboat",
+"Sunnyside"
+],
+"area": "Ragged Mountain Resort"
+},
+"6e484493acae09d7e2f5cbc717ef37e76a07fa8b": {
+"runs": 19,
+"lifts": 3,
+"km": 12.9,
+"names": [
+"Upper Wilderness",
+"RIP Trail",
+"Woodpecker Alley",
+"Cliff Hanger",
+"Wilderness Extension",
+"Hidden Rock",
+"Ian's Folly",
+"Lower Race",
+"Chute",
+"Porcupine",
+"Lower Wilderness",
+"Old Flaghole",
+"J Trail",
+"Upper Colby's"
+],
+"area": "Veterans Memorial Ski Area"
+},
+"26167f9cfa83551ff16d7bed9d32255180d6d022": {
+"runs": 5,
+"lifts": 2,
+"km": 6.6,
+"names": [
+"Doc's Run",
+"Blackwater Trail",
+"Burden Trail"
+],
+"area": "Proctor Ski area"
+}
+},
+"titus": {
+"30bdb26aafeede97f796dd60b7fd2c735c4eb778": {
+"runs": 37,
+"lifts": 9,
+"km": 0.8,
+"names": [
+"Sunset",
+"Lift Lane",
+"Verns View",
+"Learning Center",
+"Pine Run",
+"Hickory Lane",
+"Tussyville Express",
+"Meadow Mountain",
+"Paul's Way",
+"Sugar Lou",
+"Ravine Run",
+"Bernardi's Party",
+"Outer Edge",
+"Abby Lou Lane"
+],
+"area": "Titus Mountain"
+}
+},
+"blackme": {
+"3e195ef86e8d0357faac23bea3775f9af661d8d5": {
+"runs": 32,
+"lifts": 3,
+"km": 7.5,
+"names": [
+"Moxie",
+"Upper Androscogin",
+"Magalloway",
+"St John",
+"Rangeley",
+"Ellis",
+"Lower Sunday",
+"Bagaduce",
+"Saco",
+"Lower Androscogin",
+"Penobscot",
+"Allagash",
+"Lower Rapid",
+"Aroostook"
+],
+"area": "Black Mountain of Maine"
+},
+"none": {
+"runs": 2,
+"lifts": 0,
+"km": 7.9,
+"names": [
+"Lower Sunday"
+],
+"area": null
+}
+},
+"tenney": {
+"7d26be88853e89f3377b2050201f439ebe390a0d": {
+"runs": 66,
+"lifts": 4,
+"km": 0.0,
+"names": [
+"EZ Street",
+"Morning Glory",
+"Blushing Bunny",
+"Black Fly Glade",
+"Cheryl’s Chute",
+"Lower Racer",
+"Black Sheep",
+"Deuce's Wild Glade",
+"Snowshoe Hare",
+"Sunflower",
+"Switchback",
+"Sweet William",
+"Lights Out",
+"Hardhack"
+],
+"area": "Tenney Mountain Resort"
+}
+},
+"blueknob": {
+"bb999437b96b0531dd23d01aff6bf9462cf94e3c": {
+"runs": 31,
+"lifts": 5,
+"km": 0.1,
+"names": [
+"Short Cut",
+"Lower Expressway",
+"Laurel Run Glades",
+"Lower Shortway",
+"Forever Glades",
+"D Trail",
+"Edgeset",
+"Knee Bend",
+"Upper High Hopes",
+"Lower Route 66",
+"Extrovert",
+"Stembogan",
+"Upper Mambo Alley",
+"Upper Expressway"
+],
+"area": "Blue Knob"
+}
+},
+"owlshead": {
+"bf2acdeaa2a1f3d3bd04ac406819c73b6165a33c": {
+"runs": 36,
+"lifts": 6,
+"km": 1.2,
+"names": [
+"Upward Trail",
+"Kamikaze",
+"Fleur de Lys",
+"Newport Express",
+"Peak",
+"Lower Standard",
+"Lake View",
+"Kandahar",
+"Link",
+"Porc Épic",
+"Home Run",
+"Kaboul",
+"Bambi Crossing",
+"Nice & Easy"
+],
+"area": "Owl's Head"
+}
+},
+"stoneham": {
+"be5907f3a0e595753c3c944ee9f9957d9a2cd11d": {
+"runs": 62,
+"lifts": 6,
+"km": 0.4,
+"names": [
+"Bon Vivant",
+"La Randonnée",
+"Les Pionniers",
+"La Casimir",
+"La Chouette",
+"La Gonnet",
+"Toosey-Chandler",
+"La St-Adolphe",
+"L'Urubu",
+"Wapiti",
+"Tewkesbury",
+"Les Cantons",
+"Yéti",
+"La Rock 'n Roll"
+],
+"area": "Station touristique Stoneham"
+},
+"12b42e95a8502f0786f21ea0733356b7f1674685": {
+"runs": 38,
+"lifts": 7,
+"km": 11.6,
+"names": [
+"La Débutante",
+"Le mirador",
+"La vertigineuse",
+"L'expert sous-bois",
+"La Banane",
+"La promenade",
+"Le Premier Défi",
+"La Balade",
+"Dorothée",
+"La Familiale",
+"jonction Qui-Sais-Tout et Laurent Bernier",
+"Jean-Claude Tremblay, Dorothée",
+"Le Grand Sous-Bois",
+"Suzanne Proteau-Blais"
+],
+"area": "Centre de Ski Le Relais"
+},
+"none": {
+"runs": 2,
+"lifts": 1,
+"km": 2.3,
+"names": [],
+"area": null
+}
+},
+"catamount": {
+"693e9c8d76f05e298edc758bb6c41d7879498a1f": {
+"runs": 21,
+"lifts": 10,
+"km": 12.9,
+"names": [
+"Pied Piper",
+"Main Street",
+"Freewheeler",
+"Chute",
+"Upper Applejack",
+"Cruiser",
+"Lucifer's Leap",
+"Uptown",
+"West Way",
+"Dipsy",
+"Paddy's",
+"Crosstown",
+"Whip",
+"Lower Applejack"
+],
+"area": "Ski Butternut"
+},
+"cb083bf97c150cb981c781367693cfc615b98d51": {
+"runs": 46,
+"lifts": 7,
+"km": 0.1,
+"names": [
+"Mountain View",
+"Upper Glade",
+"On Stage",
+"Lower Sidewinder",
+"Upper Alley Cat",
+"Christopher's Leap",
+"Kelli's Run",
+"Turnpike",
+"Echo's Run",
+"Ripper",
+"Lookout",
+"Fisher's Fluke",
+"Off Stage",
+"Upper Bobcat"
+],
+"area": "Catamount Mountain Resort"
+}
+},
+"mapleski": {
+"749e8b9f166b6d5a504853b3b71df405d413ee05": {
+"runs": 21,
+"lifts": 5,
+"km": 6.9,
+"names": [
+"Snake Path",
+"D-13",
+"Sunset",
+"Number Nine",
+"Whipback",
+"Beginner Area",
+"Hemlock",
+"Fox Run",
+"Woestina",
+"Flying Dutchman",
+"Pine Top",
+"Hemlock",
+"Town Line",
+"Crossover"
+],
+"area": "Eagle Mountain"
+},
+"d2a1487e12b6070aa90b7b76966675e9498fe0e3": {
+"runs": 12,
+"lifts": 4,
+"km": 0.3,
+"names": [
+"Upper Ridge Run",
+"Bunny Hill",
+"Turtle Trax",
+"Spruce Run",
+"Lower Spruce Run",
+"Upper Spruce Run",
+"Lower Hickory Way",
+"Ash Dash",
+"Upper Hickory Way",
+"Lower Ridge Run",
+"Turkey Run",
+"The Chute",
+"Handle Tow",
+"Double Chair"
+],
+"area": "Maple Ski Ridge"
+}
+},
+"roundtop": {
+"67139981d789d29cdb4da8f3c4818ab3b10e579e": {
+"runs": 30,
+"lifts": 9,
+"km": 0.1,
+"names": [
+"Lower Exhibition",
+"Powderhorn",
+"Recruit",
+"Minuteman",
+"Upper Lafeyette Leap",
+"Upper Exhibition",
+"Barrett's trail",
+"Lower Gunbarrel",
+"Half Pipe",
+"Upper Exhibition",
+"Drummer Boy",
+"Fanny Hill",
+"Lower Lafeyette Leap",
+"Bunker Hill"
+],
+"area": "Roundtop Mountain Resort"
+}
+},
+"berkshireeast": {
+"67e7df96a02813bdeb573bf9e852ab856505192e": {
+"runs": 41,
+"lifts": 7,
+"km": 0.1,
+"names": [
+"Minnie Dole",
+"Thunder",
+"Bear Run",
+"Katie's Run",
+"Grizzly",
+"Deer Run",
+"Big Chief",
+"U Mass",
+"Beast",
+"Flying Cloud",
+"Snowdance",
+"Roy's Way",
+"Tomahawk",
+"Outback"
+],
+"area": "Berkshire East Ski Resort"
+}
+},
+"saskadena": {
+"8966d0ea45002cbef23efd6b912df21d0e428822": {
+"runs": 39,
+"lifts": 3,
+"km": 1.2,
+"names": [
+"Bunny's Boulevard",
+"Skyline",
+"Milky Way",
+"Duane's Drop",
+"Mid Face",
+"Bee Line",
+"Perley's Peril",
+"Pomfret Plunge",
+"The Glade",
+"Backdoor",
+"Back Scratcher",
+"Double Dip",
+"Standard",
+"Jug Handle"
+],
+"area": "Saskadena Six"
+},
+"322b5dcbed64160e4c4126c4d02ce26e5c7ab21f": {
+"runs": 21,
+"lifts": 3,
+"km": 6.7,
+"names": [
+"Dewey's Drop",
+"Little King's Highway",
+"Little King's Highway",
+"Quechee Express",
+"Little Kings Highway",
+"Water Line",
+"Plateau",
+"Terrain Park",
+"Mel's Run",
+"Face",
+"Stagecoach",
+"Maple Trail",
+"Clean Break",
+"T-Bar"
+],
+"area": "Ski Quechee"
+},
+"092463d421049fdd9ac6d59a8b5b41cd9c0a5df6": {
+"runs": 12,
+"lifts": 0,
+"km": 7.3,
+"names": [
+"1",
+"3B",
+"4",
+"2",
+"5",
+"3A"
+],
+"area": "Twin Farms Ski Hill"
+},
+"none": {
+"runs": 0,
+"lifts": 1,
+"km": 6.5,
+"names": [],
+"area": null
+}
+},
+"mcintyre": {
+"e7bdf3f0770b5330ef22f507b3c5b445550bd296": {
+"runs": 17,
+"lifts": 5,
+"km": 0.9,
+"names": [
+"Exit 8",
+"Little Mac",
+"Uncle Gus' Trail",
+"Mac Pac Terrain Park",
+"Gilman Race Trail",
+"The Queen's Trail",
+"Weston",
+"The Quarry",
+"Mighty Mac",
+"The Ledge",
+"Sandler's Trail",
+"170' Carpet",
+"250' Carpet",
+"East Double"
+],
+"area": "McIntyre Ski Area"
+}
+},
+"bousquet": {
+"c72edda705173b26fcdc210933239a43de5fc7b9": {
+"runs": 15,
+"lifts": 0,
+"km": 13.7,
+"names": [
+"Riptide",
+"Azalea Path",
+"West Way",
+"Lower Glade",
+"connector to west way",
+"Upper Exhibition",
+"Glider",
+"North Glade",
+"Upper Liftline",
+"Round-A-Bout",
+"Whitetail",
+"Jericho",
+"Left Bank",
+"Outback"
+],
+"area": "Jiminy Peak Resort"
+},
+"031a23bc9ebb837beed75b7c4237a2d966bb1684": {
+"runs": 19,
+"lifts": 4,
+"km": 0.2,
+"names": [
+"East Slope",
+"Upper Beeline",
+"Grand Slalom",
+"Parker Trail",
+"Main Street",
+"Nikki's Run",
+"Russell Slope",
+"Jewett",
+"Yokun Slope",
+"Roberto's Chute",
+"North Slope",
+"Easy Rider",
+"Icicles",
+"Dino's Chute"
+],
+"area": "Bousquet Mountain"
+}
+},
+"middlebury": {
+"0589077799a0fce5af4bc382569b143114eafd5f": {
+"runs": 27,
+"lifts": 4,
+"km": 0.2,
+"names": [
+"Ross Glades",
+"Meredith",
+"Carpet Run",
+"Voter",
+"Laforce",
+"The Funnel",
+"S-Turn",
+"Panther",
+"RTA",
+"Fletcher",
+"Proctor Glades",
+"Proctor",
+"Upper Loop",
+"Lang"
+],
+"area": "Middlebury College Snow Bowl"
+}
+},
+"westmountain": {
+"9aa9eb2e7e4946a91f4fef6e021de4cc353742df": {
+"runs": 25,
+"lifts": 6,
+"km": 0.6,
+"names": [
+"Go-Go",
+"Crossover",
+"Melon Patch",
+"Brandt Pass",
+"Banister",
+"Frolic",
+"Front Yard",
+"Race Face",
+"The Meadows",
+"Evergreen Pass",
+"Turtle Back",
+"Gnar Wall",
+"Slip Thru",
+"Alley"
+],
+"area": "West Mountain Ski Resort"
+},
+"dc7c16248971346e21605174f3e50d2c2c09a3d3": {
+"runs": 3,
+"lifts": 2,
+"km": 11.7,
+"names": [
+"Robb Run",
+"Gwen's Fun Run",
+"Chairlift",
+"Carpet"
+],
+"area": "Double H Ranch (Hidden Valley)"
+},
+"none": {
+"runs": 0,
+"lifts": 1,
+"km": 8.4,
+"names": [
+"Sky Ride"
+],
+"area": null
+}
+},
+"whaleback": {
+"c8c26f11a3b39a1171cc899d67435d90c997e76e": {
+"runs": 40,
+"lifts": 5,
+"km": 0.1,
+"names": [
+"Upper Face",
+"Jonahs Revenge",
+"Upper Whaletail",
+"Fluke",
+"Blow Hole",
+"Upper Ivory Run",
+"Flipper",
+"Lower Face",
+"Blubber",
+"Dorsal",
+"Leviathan",
+"Scrimshaw",
+"Lower Whaletail",
+"Upper Spout"
+],
+"area": "Whaleback Mountain"
+},
+"bb0bfca0a88b5e164849d1ecbca1aafd91c3894e": {
+"runs": 4,
+"lifts": 1,
+"km": 6.7,
+"names": [
+"Back Trail",
+"Main Trail"
+],
+"area": "Storrs Hill Ski Area"
+}
+},
+"mohawk": {
+"6092f3086c206feb2645543b0e5283b23754e8b8": {
+"runs": 25,
+"lifts": 7,
+"km": 0.3,
+"names": [
+"Nutmeg",
+"Ledges",
+"Lower Mohawk",
+"Victor's Way",
+"Chute",
+"Cut Back",
+"Wildwood",
+"Arrow Head",
+"Patrol Loop",
+"Lift Line",
+"Deer Run",
+"Timber",
+"Route 100",
+"The Rapids"
+],
+"area": "Mohawk Mountain Ski Area"
+}
+},
+"kingpine": {
+"686d876607619cc6e0181728511173270b7429c8": {
+"runs": 17,
+"lifts": 5,
+"km": 0.1,
+"names": [
+"Pine Slalom",
+"Knotty Pine",
+"Red Pine",
+"Jack Pine",
+"Pine Brule",
+"White Pine",
+"Pitch Pine",
+"West Slope",
+"Pine Spills",
+"Pine Board",
+"Scotch Pine",
+"Pine Cone",
+"King Pine",
+"Crooked Pine"
+],
+"area": "King Pine"
+},
+"38e1f5f6494575df69ecd632d214e26634277dc7": {
+"runs": 0,
+"lifts": 1,
+"km": 10.4,
+"names": [
+"Whittier Mountain Gondola (abandoned)"
+],
+"area": "Mount Whittier"
+}
+},
+"granby": {
+"9153444372de6ac1b7b4c41695defb5ee00eff1c": {
+"runs": 40,
+"lifts": 6,
+"km": 0.2,
+"names": [
+"Speculator",
+"Drifter",
+"High Roller",
+"Desperado",
+"Spider's Web",
+"Jackpot",
+"Cornfield",
+"Striker",
+"Rod's Way",
+"Pioneer",
+"Desert",
+"Ace",
+"Ghost Rider",
+"Jackalope"
+],
+"area": "Granby Ranch"
+}
+}
+},
+"feed": [
+"_templates",
+"abasin",
+"aftonalps",
+"aggregates",
+"alpinevalley",
+"alta",
+"aspenhighlands",
+"aspenmountain",
+"attitash",
+"banff",
+"beavercreek",
+"bigboulder",
+"bigsky",
+"blue",
+"bostonmills",
+"brandywine",
+"breckenridge",
+"briefs-index.json",
+"buttermilk",
+"copper",
+"coverage.json",
+"crestedbutte",
+"crotched",
+"crystal",
+"cypressmountain",
+"debug.js",
+"deervalley",
+"fallscreek",
+"headline-history.json",
+"heavenly",
+"hiddenvalley",
+"hotham",
+"hunter",
+"icons",
+"index.html",
+"index.json",
+"jackfrost",
+"jacksonhole",
+"junemountain",
+"keystone",
+"killington",
+"kirkwood",
+"lakelouise",
+"latest-briefs.json",
+"latest-lifts.json",
+"latest-snow.json",
+"latest.json",
+"laurelmountain",
+"liberty",
+"lift-archive-notice.js",
+"lift.js",
+"live-vail.html",
+"loon",
+"madrivermountain",
+"mammoth",
+"manifest.json",
+"mountsnow",
+"mountsunapee",
+"mtbrighton",
+"norquay",
+"northstar",
+"okemo",
+"palisades",
+"paolipeaks",
+"parkcity",
+"perisher",
+"pulse.html",
+"pwa.js",
+"resort-watch.json",
+"resort.js",
+"revelstoke",
+"roundtop",
+"rules-reference.json",
+"season-pages.js",
+"sevensprings",
+"snowbird",
+"snowcreek",
+"solitude",
+"steamboat",
+"stevenspass",
+"stowe",
+"stratton",
+"styles.css",
+"sugarbush",
+"sugarloaf",
+"sundayriver",
+"sw.js",
+"taos",
+"telluride",
+"trail.js",
+"tremblant",
+"vail",
+"whistlerblackcomb",
+"whitetail",
+"wildcat",
+"wilmot"
+]
+}
