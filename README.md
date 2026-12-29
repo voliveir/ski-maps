@@ -40,6 +40,10 @@ Whiteface and Gore also say how many trails and lifts they expect to open. The s
 
 If one of these sites ever shows a block or a human check in the browser, leave it alone and use the official report.
 
+## Indy Pass reservations
+
+Berkshire East, Catamount, Greek Peak, Magic, Pats Peak and Smugglers' Notch require a reservation for Indy Pass visits (2026-27, checked December 29, 2026). The mountain list says so, and each mountain's page links to where to reserve. The list is `RESERVE` in `site/index.html`. It does not update by itself, so compare it with https://www.indyskipass.com/blackout-dates-reservations now and then.
+
 ## Crowded mountains
 
 When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic and Killington reports; mountains without them show fewer names until you zoom.
