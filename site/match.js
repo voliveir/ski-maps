@@ -1,6 +1,11 @@
 // Links names in a resort's report to lines on the map. Shared by the page and scripts/check.mjs.
 globalThis.SkiMatch = (() => {
   const ALIAS = { // map name -> report name, per resort, for pairs that no rule can guess
+    blacknh: { Raceway: 'Race Way' },
+    saskadena: { '2000\' Quad Chair 1': 'Chair 1' },
+    owlshead: { 'Blue Chair': 'Bleue', 'Lake Chair': 'du Lac' },
+    abram: { 'Upper Wassomatta U': 'Wassomata U', 'Lower Wassomatta U': 'Wassomata U' },
+    bearcreek: { Homerun: 'Home Run' },
     roundtop: { 'Upper Lafeyette Leap': 'Upper Lafayette', 'Lower Lafeyette Leap': 'Lower Lafayette' },
     parkcity: { '100 turns': 'One Hundred Turns', '002': 'OO2', 'Ninety-Nine 90 Express': '9990 Express' },
     crestedbutte: { 'The High Lift': 'High Lift T-Bar' },
@@ -40,7 +45,7 @@ globalThis.SkiMatch = (() => {
   // Returns, for each map name, the indexes of the report rows that describe it.
   function link(mapNames, rows, lift, id) {
     const R = rows.map((r, i) => ({ i, ...parse(r[0], lift) })), used = new Set(), out = mapNames.map(() => []);
-    const M = mapNames.map((n, i) => ({ i, n, ...parse((ALIAS[id] || {})[n] || n, lift) }));
+    const M = mapNames.map((n, i) => ({ i, n, ...parse((ALIAS[id] || {})[n] || (id === 'sutton' ? n.replace(/^\d+\w? /, '') : n), lift) })); // Mont Sutton's map numbers its trails
     const take = (m, rs) => { if (rs.length) { out[m.i] = rs.map(r => r.i); rs.forEach(r => used.add(r.i)); } };
     const left = () => M.filter(m => m.n && !out[m.i].length);
     for (const m of left()) take(m, R.filter(r => r.full === m.full).slice(0, 1));
