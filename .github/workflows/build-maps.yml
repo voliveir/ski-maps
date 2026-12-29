@@ -12,8 +12,9 @@ jobs:
       - run: pip install polars numpy scipy opencv-python-headless
       - run: |
           git clone -q --depth 1 --filter=blob:none --no-checkout -b data https://github.com/dhimmel/openskistats data
-          git -C data ls-tree -r -l HEAD | tee scripts/tmp/tree.txt
-          git -C data checkout HEAD
+          git -C data ls-tree -r --name-only HEAD > scripts/tmp/tree.txt
+          grep -c . scripts/tmp/tree.txt; grep parquet scripts/tmp/tree.txt
+          git -C data checkout HEAD -- $(grep -E '(runs|lifts|ski_areas?)[^/]*\.parquet$' scripts/tmp/tree.txt)
           mkdir -p geo; find data -name '*.parquet' -exec cp {} geo/ \;
       - run: python scripts/tmp/find.py
       - run: |
