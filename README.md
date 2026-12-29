@@ -1,6 +1,6 @@
 # My ski trail maps
 
-Trail maps with open and closed status for 26 Epic, Indy and Ski3 mountains.
+Trail maps with open and closed status for 67 Epic, Indy and Ski3 mountains. 34 of them also show what is open; the rest have a map only.
 
 ## Put it online with automatic updates (about 5 minutes)
 
@@ -39,9 +39,11 @@ If one of these sites ever shows a block or a human check in the browser, leave 
 
 When more than 40 trails are open, the full view shows area names instead of trail names. Trail names come in as you zoom, and picking an area fades the rest of the mountain. Areas come from the Epic reports; mountains without them show fewer names until you zoom.
 
-## Mountains without a map
+## Mountains with a map but no live report
 
-The list `N` in `site/index.html` holds mountains that have no map or trail report yet; they link to the resort's site. To add one fully, it needs an entry in `scripts/build-maps.py`, `scripts/resorts.mjs`, a reader in `scripts/readers.mjs` (or an Epic feed key), and the lists `R` and `AT` in `site/index.html`.
+33 mountains have a map but no open-trail report: their row says "Map only" and links to the resort (list `W` in `site/index.html`). To add a report, give the mountain an entry in `scripts/resorts.mjs` and a reader in `scripts/readers.mjs` (or an Epic feed key).
+
+To add a new mountain, put its OpenSkiMap area in `scripts/build-maps.py`, add it to the workflow **Actions > Build maps**, and list it in `R`, `W` and `AT` in `site/index.html`.
 
 ## Shortest drives
 
