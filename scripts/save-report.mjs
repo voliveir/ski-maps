@@ -14,6 +14,7 @@ function when(s) {
 }
 // "December 29" is the date nearest to today, kept only for yesterday to two days ahead
 function near(d) {
+  if (!d) return; // no date in the report (Date.parse would read "undefined" as January 1)
   const now = Date.now(), y = new Date(now).getUTCFullYear();
   const t = [y - 1, y, y + 1].map(v => Date.parse(`${d}, ${v} 12:00 UTC`)).filter(Boolean).sort((a, b) => Math.abs(a - now) - Math.abs(b - now))[0];
   return t && t > now - 1.5 * 864e5 && t < now + 2.5 * 864e5 ? new Date(t).toISOString().slice(0, 10) : undefined;
