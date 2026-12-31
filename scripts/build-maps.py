@@ -11,8 +11,12 @@ ids=[x for v in A.values() for x in v]
 R=pl.scan_parquet(G+'runs.parquet').filter(pl.col('ski_area_ids').list.eval(pl.element().is_in(ids)).list.any()).select('run_name','run_uses','run_status','run_difficulty','ski_area_ids','run_coordinates_clean').collect().to_dicts()
 L=pl.scan_parquet(G+'lifts.parquet').filter(pl.col('ski_area_ids').list.eval(pl.element().is_in(ids)).list.any()).select('lift_name','lift_type','lift_status','lift_ref','ski_area_ids','lift_coordinates').collect().to_dicts()
 D={'novice':'g','easy':'g','intermediate':'b','advanced':'k','expert':'x','extreme':'x','freeride':'x'}
-# Colors OpenStreetMap has wrong, corrected from the resort's own report (Whiteface checked December 31, 2026)
-FIX={'whiteface':{'Wolf':'g','Wolf Run':'g',"Danny's Bridge":'g','Brookside':'g','Valvehouse Road':'g','Broadway':'b','Off Broadway':'b','Lower Mackenzie':'b','On Ramp':'b','2,200 Road':'b','Lookout Below':'x',"Blazer's Bluff":'x'}}
+# Colors OpenStreetMap has wrong, corrected from the resort's own report (checked December 31, 2026)
+FIX={'whiteface':{'Wolf':'g','Wolf Run':'g',"Danny's Bridge":'g','Brookside':'g','Valvehouse Road':'g','Broadway':'b','Off Broadway':'b','Lower Mackenzie':'b','On Ramp':'b','2,200 Road':'b','Lookout Below':'x',"Blazer's Bluff":'x'},
+     'gore':{'Upper Sleighride':'b','Potluck':'b','Jibland':'g','Wild Air':'b','Forever Wild':'b','46er':'x','Darby Woods':'k'},
+     'belleayre':{'Chinook':'g','Cathedral Brook':'k','Mohawk Upper':'k','Mohawk Lower':'b','Belleayre Run Upper':'k','Belleayre Run Lower':'b','Onteora Upper':'x','Onteora Lower':'b','Peekamoose Upper':'k','Peekamoose Lower':'b','Wanatuska Upper':'k','Wanatuska Lower':'b','Dot Nebel Upper':'k','Dot Nebel Lower':'b','Seneca Upper':'x','Seneca Lower':'b','Yahoo Upper':'x','Yahoo Lower':'b','Algonquin Upper':'k','Algonquin Lower':'b','Tongora Upper':'x','Tongora Lower':'b'}}
+# Trails OpenStreetMap draws in two parts under one name, but the resort rates as Upper and Lower
+SPLIT={'belleayre':['Mohawk','Belleayre Run','Onteora','Peekamoose','Wanatuska','Dot Nebel','Seneca','Yahoo','Algonquin','Tongora']}
 def simp(p,e):
     q=cv2.approxPolyDP(np.array(p,np.float32).reshape(-1,1,2),e,False).reshape(-1,2); return q
 only=sys.argv[1:]
@@ -61,9 +65,12 @@ for rid,aid in A.items():
     alpine=rid in('vail','beavercreek','breckenridge','keystone','loveland','crestedbutte','telluride')
     enc=lambda p,e=1.1:(lambda q:'M'+' '.join(f'{x:.0f},{y:.0f}' for x,y in q))(simp(p[:,:2],e))
     tr=defaultdict(lambda:{'d':[], 'p':[]})
+    tops=defaultdict(lambda:-1e9)
+    for r,p in zip(rs,P): n=(r['run_name'] or '').strip();tops[n]=max(tops[n],p[0][2],p[-1][2])
     for r,p in zip(rs,P):
         if p[0][2]<p[-1][2]: p=p[::-1]
         nm=(r['run_name'] or '').strip()
+        if nm in SPLIT.get(rid,[]): nm+=' Upper' if p[0][2]==tops[nm] else ' Lower'
         for x in ([nm] if nm else ['']):
             tr[x]['d'].append((D.get(r['run_difficulty'],''),len(p)));tr[x]['p'].append(enc(p))
     trails=[[k,FIX.get(rid,{}).get(k) or max(v['d'],key=lambda t:(t[0]!='',t[1]))[0],v['p']] for k,v in tr.items()]
