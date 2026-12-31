@@ -11,6 +11,8 @@ ids=[x for v in A.values() for x in v]
 R=pl.scan_parquet(G+'runs.parquet').filter(pl.col('ski_area_ids').list.eval(pl.element().is_in(ids)).list.any()).select('run_name','run_uses','run_status','run_difficulty','ski_area_ids','run_coordinates_clean').collect().to_dicts()
 L=pl.scan_parquet(G+'lifts.parquet').filter(pl.col('ski_area_ids').list.eval(pl.element().is_in(ids)).list.any()).select('lift_name','lift_type','lift_status','lift_ref','ski_area_ids','lift_coordinates').collect().to_dicts()
 D={'novice':'g','easy':'g','intermediate':'b','advanced':'k','expert':'x','extreme':'x','freeride':'x'}
+# Colors OpenStreetMap has wrong, corrected from the resort's own report (Whiteface checked December 31, 2026)
+FIX={'whiteface':{'Wolf':'g','Wolf Run':'g',"Danny's Bridge":'g','Brookside':'g','Valvehouse Road':'g','Broadway':'b','Off Broadway':'b','Lower Mackenzie':'b','On Ramp':'b','2,200 Road':'b','Lookout Below':'x',"Blazer's Bluff":'x'}}
 def simp(p,e):
     q=cv2.approxPolyDP(np.array(p,np.float32).reshape(-1,1,2),e,False).reshape(-1,2); return q
 only=sys.argv[1:]
@@ -64,7 +66,7 @@ for rid,aid in A.items():
         nm=(r['run_name'] or '').strip()
         for x in ([nm] if nm else ['']):
             tr[x]['d'].append((D.get(r['run_difficulty'],''),len(p)));tr[x]['p'].append(enc(p))
-    trails=[[k,max(v['d'],key=lambda t:(t[0]!='',t[1]))[0],v['p']] for k,v in tr.items()]
+    trails=[[k,FIX.get(rid,{}).get(k) or max(v['d'],key=lambda t:(t[0]!='',t[1]))[0],v['p']] for k,v in tr.items()]
     lifts=[[ (l['lift_name'] or l['lift_ref'] or '').strip(),l['lift_type'],enc(q if q[0][2]<q[-1][2] else q[::-1],.8)] for l,q in zip(ls,Q)]
     zz=al[:,2]
     json.dump({'w':w,'h':h,'m':round(1/W,3),'g':g,'nx':nx,'ny':ny,'z0':round(zlo,1),'z1':round(zhi,1),'face':round(float(n0),2),'wood':3480 if alpine else 99999,'hgt':hb,'land':ab,'north':round(-math.degrees(th),1),'top':round(zz.max()*3.28084),'base':round(zz.min()*3.28084),'trails':trails,'lifts':lifts},open(OUT+rid+'.json','w'),ensure_ascii=False,separators=(',',':'))
